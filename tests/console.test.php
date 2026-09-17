@@ -175,6 +175,35 @@ PHP);
         ->and($output)->toContain('transaction covers models');
 });
 
+test('the react theme ships a flat eslint config matched to a pinned eslint major', function () {
+    $theme = dirname(__DIR__) . '/src/Commands/themes/react';
+    $source = file_get_contents(dirname(__DIR__) . '/src/Commands/ViewInstallCommand.php');
+
+    // eslint 9 dropped .eslintrc.*; a scaffold shipping one lints nothing
+    expect(file_exists("$theme/eslint.config.js"))->toBeTrue()
+        ->and(glob("$theme/.eslintrc*"))->toBe([]);
+
+    $config = file_get_contents("$theme/eslint.config.js");
+
+    // every package the flat config imports must be in the react install line, pinned
+    // to the majors the config was written against (an unpinned eslint resolves to a
+    // major the react plugin rejects and the whole npm step ERESOLVEs)
+    preg_match_all("/from '([^']+)'/", $config, $imports);
+    preg_match('/npm\(\)->install\(\'-D [^\']*eslint@[^\']+\'\)/', $source, $reactDevTools);
+
+    expect($reactDevTools)->not->toBeEmpty();
+
+    foreach ($imports[1] as $import) {
+        $package = preg_replace('#^(@[^/]+/[^/]+|[^/]+).*$#', '$1', $import);
+
+        expect($reactDevTools[0])->toContain(" $package");
+    }
+
+    foreach (['eslint@^9', '@eslint/js@^9', 'eslint-plugin-react@^7', 'eslint-plugin-react-hooks@^7'] as $pin) {
+        expect(preg_match('/ ' . preg_quote($pin, '/') . '[ \']/', $reactDevTools[0]))->toBe(1);
+    }
+});
+
 test('global CLI commands get a helpful hint instead of a bare not-found', function () {
     [$exit, $output] = mvc($this->sandbox, 'deploy');
 

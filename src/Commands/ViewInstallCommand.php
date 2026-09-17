@@ -73,9 +73,9 @@ class ViewInstallCommand extends Command
             return 1;
         }
 
-        sprout()
-            ->process('npm install -D tailwindcss-animate prettier prettier-plugin-organize-imports prettier-plugin-tailwindcss eslint eslint-config-prettier eslint-plugin-prettier eslint-plugin-react eslint-plugin-react-hooks')
-            ->run();
+        if (!sprout()->npm()->install('-D tailwindcss-animate prettier prettier-plugin-organize-imports prettier-plugin-tailwindcss eslint@^9 @eslint/js@^9 globals eslint-config-prettier eslint-plugin-prettier eslint-plugin-react@^7 eslint-plugin-react-hooks@^7')->isSuccessful()) {
+            $this->writeln('⚠️  <comment>Could not install the dev tools (prettier, eslint). Run `npm run lint` later to see what npm reported.</comment>');
+        }
 
         $this->writeln("\n✅  <info>React installed successfully</info>");
         $this->writeln("🧱  <info>Setting up Leaf React server bridge...</info>\n");
@@ -95,6 +95,8 @@ class ViewInstallCommand extends Command
         $package['type'] = 'module';
         $package['scripts']['dev'] = 'vite';
         $package['scripts']['build'] = 'vite build';
+        $package['scripts']['lint'] = 'eslint app/views/js';
+
         file_put_contents("$directory/package.json", json_encode($package, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
         if (\Leaf\FS\File::exists("$directory/vite.config.js")) {
