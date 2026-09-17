@@ -2,7 +2,9 @@
 
 namespace Leaf;
 
-Database::connect();
+if (!Database::$capsule) {
+    Database::connect();
+}
 
 class Model extends \Illuminate\Database\Eloquent\Model
 {
