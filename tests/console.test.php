@@ -176,9 +176,25 @@ PHP);
 });
 
 test('global CLI commands get a helpful hint instead of a bare not-found', function () {
-    [$exit, $output] = mvc($this->sandbox, 'install auth');
+    [$exit, $output] = mvc($this->sandbox, 'deploy');
 
     expect($exit)->toBe(1)
         ->and($output)->toContain('global Leaf CLI command')
-        ->and($output)->toContain('leaf install');
+        ->and($output)->toContain('leaf deploy');
+});
+
+test('install and context are registered in the project console', function () {
+    [$exit, $output] = mvc($this->sandbox, 'list');
+
+    expect($exit)->toBe(0)
+        ->and($output)->toContain('install')
+        ->and($output)->toContain('context');
+});
+
+test('context prints a project map', function () {
+    file_put_contents($this->sandbox . '/composer.json', json_encode(['name' => 'acme/app', 'require' => ['leafs/leaf' => '^5.0']]));
+    [$exit, $output] = mvc($this->sandbox, 'context');
+
+    expect($exit)->toBe(0)
+        ->and($output)->toContain('leafs/leaf');
 });

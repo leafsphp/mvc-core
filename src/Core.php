@@ -443,6 +443,8 @@ class Core
                 \Leaf\Commands\AppUpCommand::class,
                 \Leaf\Commands\InteractCommand::class,
                 \Leaf\Commands\ServeCommand::class,
+                \Leaf\Commands\InstallCommand::class,
+                \Leaf\Commands\ContextCommand::class,
 
                 // Aloe Commands
                 \Leaf\Commands\DevToolsCommand::class,
@@ -522,7 +524,7 @@ class Core
 
             $console->on('command.notFound', function ($event) {
                 $commandName = $event->getData()['commandName'] ?? '';
-                $globalCommands = ['create', 'install', 'uninstall', 'context', 'up', 'deploy', 'update', 'test'];
+                $globalCommands = ['create', 'uninstall', 'up', 'deploy', 'update', 'test'];
 
                 echo "Command not found: $commandName\n";
 
