@@ -6,6 +6,13 @@ namespace Leaf\Commands;
 
 use Leaf\Sprout\Command;
 
+/**
+ * Project-console copy of the global CLI's context command, so `php leaf context`
+ * works without the Leaf CLI installed.
+ *
+ * The original lives in leafs/cli (src/ContextCommand.php). Keep the two in
+ * sync: a fix made in one belongs in the other.
+ */
 class ContextCommand extends Command
 {
     protected $signature = 'context
