@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Leaf\Console;
+namespace Leaf\Commands;
 
 use Leaf\Sprout\Command;
 
