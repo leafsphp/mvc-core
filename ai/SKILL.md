@@ -107,7 +107,7 @@ echo 'export PATH="$PATH:$HOME/.composer/vendor/bin"' >> ~/.bashrc && source ~/.
 echo 'export PATH="$PATH:$HOME/.composer/vendor/bin"' >> ~/.zshrc && source ~/.zshrc
 ```
 
-**Use the global `leaf` CLI (no `php` prefix) whenever it is installed.** Check with `which leaf`. It carries its own commands (`create`, `install`, `uninstall`, `context`, `up`, `update`) and forwards anything else (`db:*`, `g:*`, `scaffold:*`, ...) into the project's own console automatically, so `leaf g:controller Posts` and `leaf db:migrate` just work. If `leaf` is not installed, run the same command as `php leaf <command>` from the project root. `php leaf install` and `php leaf context` work there too in current MVC and API projects. On an older project where they are missing, `leaf install auth` becomes `composer require leafs/auth`. `create`, `uninstall`, `up` and `update` exist only in the global CLI, which installs with `composer global require leafs/cli`.
+**Always use the global `leaf` CLI (no `php` prefix) for everything.** It carries its own commands (`create`, `install`, `uninstall`, `context`, `up`, `update`) and forwards anything else (`db:*`, `g:*`, `scaffold:*`, ...) into the project's own console automatically, so `leaf g:controller Posts` and `leaf db:migrate` just work. `php leaf`, by contrast, runs only the project console, so `php leaf install` and `php leaf context` fail with "not found". Only fall back to `php leaf <command>` when the global CLI isn't installed, and then `leaf install auth` becomes `composer require leafs/auth`.
 
 | Command | Description |
 |---|---|
@@ -249,7 +249,7 @@ Read the relevant file before generating code for that area:
 
 | Topic | File |
 |---|---|
-Reference files ship with the framework at `vendor/leafs/mvc-core/ai/references/<name>.md`, so read them from disk first. Only if that path is missing, fetch `https://leafphp.dev/ai/references/<name>.md` raw.
+All reference files live at `https://leafphp.dev/ai/references/<name>.md`, fetch them raw from there.
 
 | Lite apps: the manual setup contract (db, views, Vite, schema) | `references/lite.md` |
 | Routing (methods, groups, dynamic routes, constraints) | `references/routing.md` |
@@ -290,7 +290,7 @@ Read this before writing code, each entry is a mistake real agents have made:
 - **Seed rows may set `created_at`** (leafs/schema 5.1+). Backdate the real column with `@tick.subtract(...)`; don't invent a `happened_at` column to hold a date the row already has.
 - **Scheduled work lives in the queue module.** A job's `schedule()` method (`$this->cron(...)`, `$this->every('day')`) runs under `leaf queue:work`. Before writing "the app has no scheduler" into a decision, read `references/advanced.md`.
 - **Use the PHP that installed `vendor/`.** A lock resolved on PHP 8.4+ will not install on an 8.2 `php`. In the Leaf desktop app the runtime is `~/.leaf/runtime/php` (on PATH as `~/.leaf/bin/php`); elsewhere check `php -v` against `vendor/composer/platform_check.php` before assuming the project is broken.
-- **Tests**: run them with `composer run test` (Alchemy wires Pest, files are `tests/*.test.php`). Ad-hoc `tests/foo.php` scripts are invisible to the runner and to CI.
+- **Tests**: check how the project runs them before adding any (a `test` script in `composer.json`, a `tests/` folder, `alchemy.yml`). A fresh MVC app has no test setup; if you add one, wire it so `composer run test` works and put checks in that suite, never in loose `tests/foo.php` scripts nothing runs.
 - **To run application code headlessly** (scripts, diagnosis), `require vendor/autoload.php` then `\Leaf\Core::loadApplicationEnv()` and `\Leaf\Core::loadApplicationConfig()`, `leaf interact` is an interactive REPL and can't be scripted.
 - **"Add React/Vue/Svelte" does not mean "build a separate SPA."** When a user asks for a JS frontend in an existing Leaf app, reach for `leaf view:install` and the Inertia bridge. Never scaffold a standalone SPA with its own hand-written JSON API unless the user explicitly asks for a separate frontend, agents with SPA priors rebuild the bridge from scratch and lose auth sharing, routing, and validation for free.
 - **Fetch this skill and its reference files RAW** (curl or an equivalent that returns the file verbatim). Summarizing fetch tools have been observed inventing plausible-but-nonexistent Leaf APIs (usually Laravel-shaped ones) that then fail at runtime. If you can only see a summary, treat any API you haven't seen verbatim as unverified.
