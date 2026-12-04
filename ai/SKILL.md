@@ -107,7 +107,7 @@ echo 'export PATH="$PATH:$HOME/.composer/vendor/bin"' >> ~/.bashrc && source ~/.
 echo 'export PATH="$PATH:$HOME/.composer/vendor/bin"' >> ~/.zshrc && source ~/.zshrc
 ```
 
-**Always use the global `leaf` CLI (no `php` prefix) for everything.** It carries its own commands (`create`, `install`, `uninstall`, `context`, `up`, `update`) and forwards anything else (`db:*`, `g:*`, `scaffold:*`, ...) into the project's own console automatically, so `leaf g:controller Posts` and `leaf db:migrate` just work. `php leaf`, by contrast, runs only the project console, so `php leaf install` and `php leaf context` fail with "not found". Only fall back to `php leaf <command>` when the global CLI isn't installed, and then `leaf install auth` becomes `composer require leafs/auth`.
+**Use the global `leaf` CLI (no `php` prefix) whenever it is installed.** Check with `which leaf`. It carries its own commands (`create`, `install`, `uninstall`, `context`, `up`, `update`) and forwards anything else (`db:*`, `g:*`, `scaffold:*`, ...) into the project's own console automatically, so `leaf g:controller Posts` and `leaf db:migrate` just work. If `leaf` is not installed, run the same command as `php leaf <command>` from the project root. `php leaf install` and `php leaf context` work there too in current MVC and API projects. On an older project where they are missing, `leaf install auth` becomes `composer require leafs/auth`. `create`, `uninstall`, `up` and `update` exist only in the global CLI, which installs with `composer global require leafs/cli`.
 
 | Command | Description |
 |---|---|

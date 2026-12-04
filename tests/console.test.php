@@ -186,9 +186,19 @@ test('global CLI commands get a helpful hint instead of a bare not-found', funct
 test('install and context are registered in the project console', function () {
     [$exit, $output] = mvc($this->sandbox, 'list');
 
+    // match the command names at the start of a line (after any colour code),
+    // so `view:install` and `devtools:install` cannot satisfy the check on their own
     expect($exit)->toBe(0)
-        ->and($output)->toContain('install')
-        ->and($output)->toContain('context');
+        ->and($output)->toMatch('/^\s*(\e\[[\d;]*m)*install\s/m')
+        ->and($output)->toMatch('/^\s*(\e\[[\d;]*m)*context\s/m');
+});
+
+test('install runs in the project console', function () {
+    // the sandbox has no composer.json, so a bare install stops before composer runs
+    [$exit, $output] = mvc($this->sandbox, 'install');
+
+    expect($exit)->toBe(1)
+        ->and($output)->toContain('No composer.json found');
 });
 
 test('context prints a project map', function () {
