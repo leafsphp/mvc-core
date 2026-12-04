@@ -11,13 +11,21 @@ class ServeCommand extends Command
         {--t|path? : Path to your app}
         {--s|host=localhost : Your application host}
         {--c|clean? : Run PHP server without Vite/Redis/queue processes}
-        {--w|no-env-watch? : Run PHP server without automatic .env file watching}';
+        {--w|no-env-watch? : Run PHP server without automatic .env file watching}
+        {--no-eien? : Use the built-in PHP server even when Eien is installed}
+        {--prod? : With Eien installed, serve the way production does}';
     protected $description = 'Start the leaf development server';
     protected $help = 'Run your Leaf app on PHP\'s local development server';
 
     protected $host;
     protected $port;
     protected $path;
+
+    /**
+     * The command that starts Eien, when Eien is serving the app
+     * @var string|null
+     */
+    protected $eien;
 
     /**
      * Companion processes (vite, redis, queue worker) running beside the server
@@ -77,7 +85,9 @@ class ServeCommand extends Command
             });
         }
 
-        if (!$this->option('clean')) {
+        $this->eien = $this->prepareEien();
+
+        if (!$this->option('clean') && !($this->eien && $this->option('prod'))) {
             if ($viteDetected) {
                 $this->writeln('<info> > </info>Vite detected → starting Vite server alongside');
                 $this->startCompanion('vite', 'npm run dev', '0;35');
@@ -293,11 +303,47 @@ class ServeCommand extends Command
     }
 
     /**
+     * Eien takes over as the server once it is installed in the app
+     * (leaf install eien), unless --no-eien asks for PHP's built-in one.
+     * Returns the command to run, or null to stay on the built-in server.
+     */
+    protected function prepareEien(): ?string
+    {
+        if ($this->option('no-eien') || !class_exists('Leaf\Eien\Runner') || !\Leaf\Eien\Runtime::supported()) {
+            return null;
+        }
+
+        try {
+            $command = \Leaf\Eien\Runner::command([
+                'root' => getcwd(),
+                'docroot' => $this->path,
+                'port' => $this->port,
+                'host' => $this->host,
+                'prod' => (bool) $this->option('prod'),
+            ], function (string $line) {
+                $this->writeln("<info> > </info>$line");
+            });
+        } catch (\Throwable $e) {
+            $this->writeln("<info> > </info>Eien could not start ({$e->getMessage()}) → using PHP's built-in server");
+
+            return null;
+        }
+
+        $this->writeln('<info> > </info>Eien detected → serving in ' . ($this->option('prod') ? 'production mode' : 'worker mode, restarting on file changes'));
+
+        return $command;
+    }
+
+    /**
      * Build PHP server command with proper escaping for the platform
      */
     protected function buildPhpServerCommand()
     {
         $prefix = DIRECTORY_SEPARATOR === '\\' ? '' : 'exec ';
+
+        if ($this->eien) {
+            return $prefix . $this->eien;
+        }
 
         return "{$prefix}php -S {$this->host}:{$this->port} -t " . escapeshellarg($this->path);
     }
