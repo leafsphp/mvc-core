@@ -57,6 +57,34 @@ class Database
         if (php_sapi_name() === 'cli' && class_exists('Leaf\Schema')) {
             Schema::setDbConnection(static::$capsule);
         }
+
+        // a worker keeps these connections open between requests: a transaction
+        // the request never finished must not stay open for the next one
+        if (\defined('LEAF_WORKER') && \LEAF_WORKER && \method_exists('Leaf\App', 'afterWorkerRequest')) {
+            App::afterWorkerRequest(function () {
+                static::rollBackOpenTransactions();
+            });
+        }
+    }
+
+    /**
+     * Roll back every transaction that is still open on a model connection
+     */
+    public static function rollBackOpenTransactions()
+    {
+        if (!static::$capsule) {
+            return;
+        }
+
+        foreach (static::$capsule->getDatabaseManager()->getConnections() as $connection) {
+            try {
+                if ($connection->transactionLevel() > 0) {
+                    $connection->rollBack(0);
+                }
+            } catch (\Throwable $e) {
+                // the connection is already gone, and its transaction with it
+            }
+        }
     }
 
     /**
@@ -91,12 +119,24 @@ class Database
                 foreach (array_keys($config['connections']) as $name) {
                     $connectionName = $config['default'] === $name ? 'default' : $name;
 
-                    db()->connectionResolver(function () use ($connectionName) {
+                    $resolved = false;
+
+                    db()->connectionResolver(function () use ($connectionName, &$resolved) {
                         if (!static::$capsule) {
                             static::connect();
                         }
 
-                        return static::$capsule->getConnection($connectionName)->getPdo();
+                        $connection = static::$capsule->getConnection($connectionName);
+
+                        // Leaf Db only asks again after it dropped a dead or closed
+                        // connection, so hand it a fresh one
+                        if ($resolved) {
+                            $connection->reconnect();
+                        }
+
+                        $resolved = true;
+
+                        return $connection->getPdo();
                     }, $connectionName);
                 }
             }
