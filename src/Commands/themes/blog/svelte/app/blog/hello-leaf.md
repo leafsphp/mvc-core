@@ -23,7 +23,7 @@ The post then appears at `/blog/my-post`. There is no database and no admin pane
 ## Where things live
 
 - `app/blog` holds the posts
-- `app/views/pages/blog` holds the two pages
-- `app/views/layouts/blog.blade.php` holds the header, footer and styles
+- `app/views/js/pages/blog` holds the two pages
+- `app/views/js/layouts/blog-layout.svelte` holds the header and footer they share
 
 > The newest post always sits at the top of the blog page.
