@@ -69,24 +69,15 @@ const currentPath = computed(() => page.url.split(/[?#]/)[0]);
             <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
                 <p class="inline-flex h-10 items-center rounded-md border px-4 text-[15px]">Last updated {{ updated }}</p>
 
-                <div class="max-w-4xl">
+                <div>
                     <p class="mt-8 text-lg leading-[1.75]">{{ lead }}</p>
 
-                    <section v-for="section in sections" :id="section.id" :key="section.id" class="mt-12 scroll-mt-[88px]">
-                        <h2 class="text-[26px] font-medium leading-[1.15] tracking-[-0.02em]">{{ section.title }}</h2>
+                    <section v-for="(section, index) in sections" :id="section.id" :key="section.id"
+                        class="mt-16 scroll-mt-[88px]">
+                        <h2 class="text-[30px] font-normal leading-[1.15] tracking-[-0.02em]">{{ index + 1 }}. {{ section.title }}</h2>
 
-                        <!-- A section you still need to write. Remove todo: true from the section once you have. -->
-                        <div v-if="section.todo" class="mt-3.5 rounded-md border border-dashed border-muted-foreground px-[18px] py-4">
-                            <strong class="block text-xs font-semibold uppercase leading-[1.75] tracking-[0.06em] text-muted-foreground">
-                                To write
-                            </strong>
-                            <p class="mt-1.5">{{ section.text }}</p>
-                        </div>
-
-                        <!-- A written section can hold HTML, such as a link -->
-                        <p v-else
-                            class="mt-3 text-[17px] text-muted-foreground [&_a]:text-link [&_a]:underline [&_a]:underline-offset-[3px]"
-                            v-html="section.text"></p>
+                        <!-- The text can hold HTML, such as a link -->
+                        <p class="mt-5 text-lg leading-[1.75] text-foreground/80 [&_a]:underline [&_a]:underline-offset-[3px]" v-html="section.text"></p>
                     </section>
                 </div>
             </div>
