@@ -21,122 +21,140 @@
 
     {{--
         The legal pages carry their own styles, so they work in any app, with or without Tailwind.
-        They are plain on purpose: black, white and grey, set like a document. Change the values here to restyle them.
+        They are set to look like the landing page: the same bar, colours and footer.
+        The colours match the app theme in app/views/css/app.css. Change them here to restyle these pages.
     --}}
     <style>
         :root {
             color-scheme: light;
-            --page: #ffffff; --text: #111111; --muted: #6b6b6b; --line: #e7e7e7; --box: #fafafa;
+            --page: #ffffff; --text: #120e0b; --muted: #5a524a; --line: #f0ebe4; --hover: #f7f4ef; --link: #c2561f;
         }
         @media (prefers-color-scheme: dark) {
             :root {
                 color-scheme: dark;
-                --page: #0f0f0f; --text: #ededed; --muted: #9b9b9b; --line: #272727; --box: #161616;
+                --page: #120e0b; --text: #f7f4ef; --muted: #b5aba0; --line: rgba(255, 255, 255, 0.08); --hover: #231d19; --link: #f0955f;
             }
         }
         *, *::before, *::after { box-sizing: border-box; margin: 0; }
-        html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+        html { scroll-behavior: smooth; scroll-padding-top: 88px; }
         body { background: var(--page); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
         h1, h2 { font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
         p { text-wrap: pretty; }
         a { color: inherit; text-decoration: none; }
-        .shell { max-width: 760px; min-height: 100svh; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; }
+        .wrap { width: 100%; max-width: 1152px; margin: 0 auto; padding: 0 16px; }
+        @media (min-width: 640px) { .wrap { padding: 0 24px; } }
 
-        .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--line); }
-        .brand { display: flex; align-items: center; gap: 10px; font-family: "Bricolage Grotesque", sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
-        .brand img { width: 28px; height: 28px; }
-        .switch { display: flex; gap: 20px; font-size: 14px; }
-        .switch a { padding: 4px 0; color: var(--muted); border-bottom: 1px solid transparent; transition: color .15s; }
-        .switch a:hover { color: var(--text); }
-        .switch a[aria-current="page"] { color: var(--text); border-bottom-color: var(--text); }
+        .bar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--page) 85%, transparent); backdrop-filter: blur(12px); }
+        .bar .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
+        @media (min-width: 640px) { .bar .wrap { gap: 32px; } }
+        .brand { display: flex; align-items: center; gap: 10px; font-family: "Bricolage Grotesque", sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+        .brand img { width: 32px; height: 32px; }
+        .bar nav { display: flex; gap: 4px; }
+        .bar nav a { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--muted); transition: background .15s, color .15s; }
+        .bar nav a:hover { background: var(--hover); color: var(--text); }
+        .bar nav a[aria-current="page"] { color: var(--text); }
+        .home { margin-left: auto; display: none; align-items: center; white-space: nowrap; height: 36px; padding: 0 16px; border-radius: 10px; background: var(--text); color: var(--page); font-size: 14px; font-weight: 600; transition: opacity .15s; }
+        .home:hover { opacity: 0.85; }
+        @media (min-width: 640px) { .home { display: inline-flex; } }
 
-        main { flex: 1; padding: 64px 0 96px; }
-        .updated { font-size: 14px; color: var(--muted); }
-        h1 { margin-top: 10px; font-size: 44px; font-weight: 600; }
-        @media (min-width: 640px) { h1 { font-size: 56px; } }
-        .lead { margin-top: 20px; font-size: 19px; line-height: 1.6; color: var(--muted); }
+        .head { border-bottom: 1px solid var(--line); padding: 40px 0 64px; }
+        .crumbs { display: flex; gap: 10px; font-size: 15px; color: var(--muted); }
+        .crumbs span[aria-hidden] { opacity: 0.5; }
+        .head h1 { margin-top: 24px; font-size: 40px; font-weight: 500; }
+        @media (min-width: 640px) { .head h1 { font-size: 56px; } }
 
-        .contents { margin-top: 48px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-        .contents ol { list-style: none; padding: 0; display: grid; gap: 6px 32px; counter-reset: item; font-size: 15px; }
-        @media (min-width: 640px) { .contents ol { grid-template-columns: 1fr 1fr; } }
-        .contents li { counter-increment: item; }
-        .contents a { display: flex; gap: 12px; color: var(--muted); transition: color .15s; }
-        .contents a::before { content: counter(item, decimal-leading-zero); font-variant-numeric: tabular-nums; }
-        .contents a:hover { color: var(--text); }
-
-        .sections { counter-reset: section; margin-top: 56px; }
-        .sections section { counter-increment: section; }
-        .sections section + section { margin-top: 48px; }
-        .sections h2 { display: flex; gap: 14px; font-size: 24px; font-weight: 600; }
-        .sections h2::before { content: counter(section, decimal-leading-zero); color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
-        .sections section > p { margin-top: 12px; font-size: 17px; }
-        .sections a { text-decoration: underline; text-underline-offset: 3px; }
+        main { padding: 64px 0 112px; }
+        .updated { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; }
+        .text { max-width: 56rem; }
+        .lead { margin-top: 32px; font-size: 18px; }
+        .sections section { margin-top: 48px; }
+        .sections h2 { font-size: 26px; font-weight: 500; }
+        .sections section > p { margin-top: 12px; font-size: 17px; color: var(--muted); }
+        .sections a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 
         /* A section you still need to write. Remove 'todo' => true from the section once you have. */
-        .todo { margin-top: 14px; padding: 16px 18px; border: 1px dashed var(--muted); border-radius: 8px; background: var(--box); }
+        .todo { margin-top: 14px; padding: 16px 18px; border: 1px dashed var(--muted); border-radius: 10px; }
         .todo strong { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
         .todo p { margin-top: 6px; font-size: 16px; }
 
-        footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 24px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
-        footer nav { display: flex; gap: 20px; }
+        footer { border-top: 1px solid var(--line); }
+        footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-top: 32px; padding-bottom: 32px; font-size: 14px; color: var(--muted); }
+        footer .brand { font-size: 16px; color: var(--text); }
+        footer .brand img { width: 24px; height: 24px; }
+        footer nav { display: flex; gap: 24px; }
         footer a:hover { color: var(--text); }
     </style>
 </head>
 
 <body>
-    <div class="shell">
-        <header class="bar">
+    <header class="bar">
+        <div class="wrap">
             <a class="brand" href="/">
                 <img src="https://leafphp.dev/logo-circle.png" alt="">
                 <span>{{ $appName }}</span>
             </a>
 
-            <nav class="switch" aria-label="Legal pages">
+            <nav aria-label="Legal pages">
                 @foreach ($pages as $href => $label)
                     <a href="{{ $href }}" @if ($currentPath === $href) aria-current="page" @endif>{{ $label }}</a>
                 @endforeach
             </nav>
-        </header>
 
-        <main>
-            <p class="updated">Last updated {{ $updated }}</p>
+            <a class="home" href="/">Back to home</a>
+        </div>
+    </header>
+
+    <div class="head">
+        <div class="wrap">
+            <p class="crumbs">
+                <span>Legal</span>
+                <span aria-hidden="true">/</span>
+                <span>{{ $title }}</span>
+            </p>
             <h1>{{ $title }}</h1>
-            <p class="lead">{{ $lead }}</p>
+        </div>
+    </div>
 
-            <nav class="contents" aria-label="On this page">
-                <ol>
+    <main>
+        <div class="wrap">
+            <p class="updated">Last updated {{ $updated }}</p>
+
+            <div class="text">
+                <p class="lead">{{ $lead }}</p>
+
+                <div class="sections">
                     @foreach ($sections as $section)
-                        <li><a href="#{{ $section['id'] }}">{{ $section['title'] }}</a></li>
+                        <section id="{{ $section['id'] }}">
+                            <h2>{{ $section['title'] }}</h2>
+
+                            @if ($section['todo'] ?? false)
+                                <div class="todo">
+                                    <strong>To write</strong>
+                                    <p>{{ $section['text'] }}</p>
+                                </div>
+                            @else
+                                <p>{!! $section['text'] !!}</p>
+                            @endif
+                        </section>
                     @endforeach
-                </ol>
-            </nav>
-
-            <div class="sections">
-                @foreach ($sections as $section)
-                    <section id="{{ $section['id'] }}">
-                        <h2>{{ $section['title'] }}</h2>
-
-                        @if ($section['todo'] ?? false)
-                            <div class="todo">
-                                <strong>To write</strong>
-                                <p>{{ $section['text'] }}</p>
-                            </div>
-                        @else
-                            <p>{!! $section['text'] !!}</p>
-                        @endif
-                    </section>
-                @endforeach
+                </div>
             </div>
-        </main>
+        </div>
+    </main>
 
-        <footer>
-            <span>&copy; {{ date('Y') }} {{ $appName }}</span>
+    <footer>
+        <div class="wrap">
+            <a class="brand" href="/">
+                <img src="https://leafphp.dev/logo-circle.png" alt="">
+                <span>{{ $appName }}</span>
+            </a>
             <nav aria-label="Legal">
                 <a href="/privacy">Privacy</a>
                 <a href="/terms">Terms</a>
             </nav>
-        </footer>
-    </div>
+            <span>&copy; {{ date('Y') }} {{ $appName }}</span>
+        </div>
+    </footer>
 </body>
 
 </html>
