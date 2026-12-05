@@ -1,62 +1,54 @@
-<!-- EDIT ME: this is a starting point, not legal advice. Review every section
-     and adapt it to your product before launch. -->
 <script>
-    const { appName, contactEmail, updated } = $props();
+    import LegalLayout from "@/layouts/legal-layout.svelte";
+
+    const { appName, contactEmail } = $props();
+
+    // A section marked `todo` shows as a box asking you to write it.
+    // Replace its text with your own and remove the `todo` line.
+    const sections = $derived([
+        {
+            id: "account",
+            title: "Your account",
+            todo: true,
+            text: "Set out what an account holder is responsible for: giving accurate information, keeping their password safe, and meeting a minimum age if you have one.",
+        },
+        {
+            id: "use",
+            title: "Acceptable use",
+            todo: true,
+            text: "Say what people may not do, such as abusing other users, posting illegal content, trying to break the service or reselling it without permission.",
+        },
+        {
+            id: "payments",
+            title: "Payments and refunds",
+            todo: true,
+            text: "Describe the billing cycle, how to cancel and your refund policy. Delete this section if the service is free.",
+        },
+        {
+            id: "termination",
+            title: "Ending an account",
+            todo: true,
+            text: "Say when you may suspend or close an account, and what happens to the account holder's data afterwards.",
+        },
+        {
+            id: "liability",
+            title: "Disclaimers and liability",
+            todo: true,
+            text: 'State that the service is provided "as is", and limit your liability as far as your jurisdiction allows. Have a lawyer review this section in particular.',
+        },
+        {
+            id: "contact",
+            title: "Contact",
+            text: `Questions about these terms? Write to us at <a href="mailto:${contactEmail}">${contactEmail}</a>.`,
+        },
+    ]);
 </script>
 
-<svelte:head>
-    <title>Terms of Service</title>
-</svelte:head>
-
-<div class="min-h-screen bg-stone-50 text-stone-950 dark:bg-stone-950 dark:text-stone-50">
-    <div class="max-w-2xl mx-auto px-6 py-14 leading-relaxed">
-        <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-stone-600 dark:text-stone-400">
-            <span class="opacity-50">//</span> legal
-        </p>
-        <h1 class="text-3xl font-bold mt-2 mb-1">Terms of Service</h1>
-        <span class="block font-mono text-xs text-stone-600 dark:text-stone-400 mb-6">
-            Last updated: {updated}
-        </span>
-
-        <p class="my-3 text-stone-600 dark:text-stone-400">
-            These terms govern your use of {appName}. By using the service, you
-            agree to them.
-        </p>
-
-        <h2 class="text-xl font-bold mt-8 mb-2">Your account</h2>
-        <p class="my-3 text-stone-600 dark:text-stone-400">
-            EDIT ME: account responsibilities, accurate information, keeping
-            credentials safe, minimum age if applicable.
-        </p>
-
-        <h2 class="text-xl font-bold mt-8 mb-2">Acceptable use</h2>
-        <p class="my-3 text-stone-600 dark:text-stone-400">
-            EDIT ME: what users may not do (abuse, illegal content, attempts to
-            break the service, reselling without permission).
-        </p>
-
-        <h2 class="text-xl font-bold mt-8 mb-2">Payments and refunds</h2>
-        <p class="my-3 text-stone-600 dark:text-stone-400">
-            EDIT ME: billing cycle, cancellation, and your refund policy. Delete
-            this section if the service is free.
-        </p>
-
-        <h2 class="text-xl font-bold mt-8 mb-2">Termination</h2>
-        <p class="my-3 text-stone-600 dark:text-stone-400">
-            EDIT ME: when you may suspend or close accounts, and what happens to
-            user data afterwards.
-        </p>
-
-        <h2 class="text-xl font-bold mt-8 mb-2">Disclaimers and liability</h2>
-        <p class="my-3 text-stone-600 dark:text-stone-400">
-            EDIT ME: the service is provided "as is"; limit liability to the
-            extent your jurisdiction allows. Have a lawyer review this section
-            in particular.
-        </p>
-
-        <h2 class="text-xl font-bold mt-8 mb-2">Contact</h2>
-        <p class="my-3 text-stone-600 dark:text-stone-400">
-            Questions about these terms? Reach us at {contactEmail}.
-        </p>
-    </div>
-</div>
+<!-- Change the `updated` date whenever you change the terms -->
+<LegalLayout
+    {appName}
+    title="Terms of Service"
+    lead={`These terms cover your use of ${appName}. By using the service, you agree to them.`}
+    updated="1 January 2026"
+    {sections}
+/>
