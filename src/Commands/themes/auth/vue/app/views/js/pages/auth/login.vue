@@ -1,69 +1,47 @@
 <script setup>
-import { useForm, Link, Head } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import { useForm, Link } from '@inertiajs/vue3';
+import AuthLayout from '@/layouts/auth-layout.vue';
 import { Button } from '@/components/form/button';
-import { Input, InputError } from '@/components/form/input';
+import { Input, InputError, Label } from '@/components/form/input';
 
 const form = useForm({
-    email: "",
-    password: "",
-    remember: false,
+    email: '',
+    password: '',
 });
 
-const submit = (e) => {
-    form.post("/auth/login", {
-        onFinish: () => form.reset("password"),
+const emailError = computed(() => form.errors.email || form.errors.auth);
+
+const submit = () => {
+    form.post('/auth/login', {
+        onFinish: () => form.reset('password'),
     });
 };
 </script>
 
 <template>
-    <div
-        class="bg-background flex relative z-30 flex-col justify-center w-screen min-h-screen items-stretch sm:items-center sm:py-10">
-
-        <Head title="Log in" />
-
-        <div
-            class="flex relative top-0 z-20 flex-col justify-center items-stretch px-10 py-8 w-full h-screen bg-white border-gray-200 sm:top-auto sm:h-full sm:border sm:rounded-xl sm:max-w-md text-black">
-            <div class="flex flex-col sm:mx-auto sm:w-full mb-5 sm:max-w-md items-center text-black">
-                <Link href="/">
-                <img src="/favicon.ico" alt="Logo" class="size-10" />
-                </Link>
-                <h1 class="mt-5 mb-1 text-2xl lg:text-3xl font-semibold">
-                    Welcome back
-                </h1>
-                <h2 class="text-sm">Sign in to your account</h2>
+    <AuthLayout title="Sign in" heading="Welcome back" description="Sign in to your account">
+        <form @submit.prevent="submit" class="grid gap-5">
+            <div class="grid gap-2">
+                <Label for="email">Email</Label>
+                <Input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" autofocus required
+                    :aria-invalid="emailError ? 'true' : undefined" v-model="form.email" />
+                <InputError :message="emailError" />
             </div>
 
-            <form @submit.prevent="submit" class="space-y-4 w-full">
-                <div>
-                    <Input id="email" type="email" name="email" placeholder="Email"
-                        class="mt-1 block w-full bg-white border-gray-300 rounded-md focus:border-indigo-300"
-                        autoComplete="username" :isFocused="true" v-model="form.email" />
-
-                    <InputError :message="form.errors.email || form.errors?.auth" class="mt-2" />
-                </div>
-
-                <div>
-                    <Input id="password" type="password" name="password" placeholder="Password"
-                        class="mt-1 block w-full bg-white border-gray-300 rounded-md focus:border-indigo-300"
-                        autoComplete="current-password" v-model="form.password" />
-
-                    <InputError :message="form.errors?.password" class="mt-2" />
-                </div>
-
-                <Button class="w-full bg-black hover:bg-gray-900 text-white" :disabled="form.processing">
-                    Log in
-                </Button>
-            </form>
-
-            <div class="mt-3 space-x-0.5 text-sm leading-5 text-left text-gray-950">
-                <span class="opacity-[60%]">
-                    Don't have an account?
-                </span>
-                <Link class="underline cursor-pointer opacity-[75%] hover:opacity-[85%]" href="/auth/register">
-                Sign up
-                </Link>
+            <div class="grid gap-2">
+                <Label for="password">Password</Label>
+                <Input id="password" type="password" name="password" autocomplete="current-password" required
+                    :aria-invalid="form.errors.password ? 'true' : undefined" v-model="form.password" />
+                <InputError :message="form.errors.password" />
             </div>
-        </div>
-    </div>
+
+            <Button class="w-full" :disabled="form.processing">Sign in</Button>
+        </form>
+
+        <p class="mt-6 text-sm text-muted-foreground">
+            Don't have an account?
+            <Link class="font-medium text-link underline-offset-4 hover:underline" href="/auth/register">Sign up</Link>
+        </p>
+    </AuthLayout>
 </template>

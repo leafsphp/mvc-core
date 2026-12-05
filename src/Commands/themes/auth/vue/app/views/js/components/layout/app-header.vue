@@ -36,13 +36,14 @@ defineProps({
 });
 
 const page = usePage();
+const appName = import.meta.env.VITE_APP_NAME || 'Leaf MVC';
 const auth = computed(() => page.props.auth);
 
 const isCurrentRoute = (url) => {
     return page.url === url;
 };
 
-const activeItemStyles = computed(() => (url) => (isCurrentRoute(url) ? 'text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100' : ''));
+const activeItemStyles = computed(() => (url) => (isCurrentRoute(url) ? 'bg-accent text-accent-foreground' : ''));
 
 const mainNavItems = [
     {
@@ -80,8 +81,9 @@ const rightNavItems = [
                         </SheetTrigger>
                         <SheetContent side="left" class="w-[300px] p-6">
                             <SheetTitle class="sr-only">Navigation Menu</SheetTitle>
-                            <SheetHeader class="flex justify-start text-left">
-                                LOGO
+                            <SheetHeader class="flex flex-row items-center justify-start gap-2 text-left">
+                                <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-8 shrink-0" />
+                                <span class="font-display text-base font-semibold">{{ appName }}</span>
                             </SheetHeader>
                             <div class="flex h-full flex-1 flex-col justify-between space-y-4 py-6">
                                 <nav class="-mx-3 space-y-1">
@@ -105,7 +107,10 @@ const rightNavItems = [
                     </Sheet>
                 </div>
 
-                <Link href="/dashboard" class="flex items-center gap-x-2">LOGO</Link>
+                <Link href="/dashboard" class="flex items-center gap-x-2">
+                    <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-8 shrink-0" />
+                    <span class="font-display text-base font-semibold">{{ appName }}</span>
+                </Link>
 
                 <!-- Desktop Menu -->
                 <div class="hidden h-full lg:flex lg:flex-1">
@@ -121,7 +126,7 @@ const rightNavItems = [
                                 </NavigationMenuLink>
                                 </Link>
                                 <div
-                                    class="absolute bottom-0 left-0 h-0.5 w-full translate-y-px bg-black dark:bg-white">
+                                    class="absolute bottom-0 left-0 h-0.5 w-full translate-y-px bg-primary">
                                 </div>
                             </NavigationMenuItem>
                         </NavigationMenuList>
@@ -166,7 +171,7 @@ const rightNavItems = [
                                     <AvatarImage v-if="auth.user.avatar" :src="auth.user.avatar"
                                         :alt="auth.user.name" />
                                     <AvatarFallback
-                                        class="rounded-lg bg-neutral-200 font-semibold text-black dark:bg-neutral-700 dark:text-white">
+                                        class="rounded-md bg-secondary text-xs font-medium text-foreground">
                                         {{ getInitials(auth.user?.name) }}
                                     </AvatarFallback>
                                 </Avatar>
@@ -181,7 +186,7 @@ const rightNavItems = [
         </div>
 
         <div v-if="breadcrumbs.length > 1" class="flex w-full border-b border-sidebar-border/70">
-            <div class="mx-auto flex h-12 w-full items-center justify-start px-4 text-neutral-500 md:max-w-7xl">
+            <div class="mx-auto flex h-12 w-full items-center justify-start px-4 text-muted-foreground md:max-w-7xl">
                 <Breadcrumbs :breadcrumbs="breadcrumbs" />
             </div>
         </div>
@@ -192,7 +197,10 @@ const rightNavItems = [
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton size="lg" as-child>
-                        <Link href="/">LOGO</Link>
+                        <Link href="/dashboard">
+                            <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-8 shrink-0" />
+                            <span class="font-display text-base font-semibold">{{ appName }}</span>
+                        </Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
@@ -221,7 +229,7 @@ const rightNavItems = [
                     <SidebarMenu data-sidebar="group-content" class="w-full text-sm">
                         <SidebarMenuItem v-for="item in rightNavItems" :key="item.title">
                             <SidebarMenuButton
-                                class="text-neutral-600 hover:text-neutral-800 dark:text-neutral-300 dark:hover:text-neutral-100"
+                                class="text-muted-foreground hover:text-foreground"
                                 as-child>
                                 <a :href="item.href" target="_blank" rel="noopener noreferrer">
                                     <component :is="item.icon" />
@@ -242,7 +250,7 @@ const rightNavItems = [
                                 <Avatar class="h-8 w-8 overflow-hidden rounded-lg">
                                     <AvatarImage v-if="auth.user.avatar" :src="auth.user.avatar"
                                         :alt="auth.user.name" />
-                                    <AvatarFallback class="rounded-lg text-black dark:text-white">
+                                    <AvatarFallback class="rounded-md bg-secondary text-xs font-medium text-foreground">
                                         {{ getInitials(auth.user.name) }}
                                     </AvatarFallback>
                                 </Avatar>

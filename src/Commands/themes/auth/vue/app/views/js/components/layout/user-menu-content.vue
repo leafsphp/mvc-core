@@ -22,7 +22,7 @@ defineProps({
         <div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
             <Avatar class="h-8 w-8 overflow-hidden rounded-lg">
                 <AvatarImage v-if="showAvatar" :src="user.avatar" :alt="user.name" />
-                <AvatarFallback class="rounded-lg text-black dark:text-white">
+                <AvatarFallback class="rounded-md bg-secondary text-xs font-medium text-foreground">
                     {{ getInitials(user.name) }}
                 </AvatarFallback>
             </Avatar>

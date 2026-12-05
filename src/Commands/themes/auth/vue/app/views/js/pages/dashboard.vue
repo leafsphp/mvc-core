@@ -1,6 +1,8 @@
 <script setup>
 import Layout from '@/layouts/app-layout.vue';
-import { Head } from '@inertiajs/vue3';
+import { Head, usePage } from '@inertiajs/vue3';
+
+const user = usePage().props.auth?.user;
 </script>
 
 <template>
@@ -12,9 +14,10 @@ import { Head } from '@inertiajs/vue3';
             href: '/dashboard',
         },
     ]">
-        <div class="py-4 px-4">
-            <div class="overflow-hidden shadow-sm sm:rounded-lg bg-black">
-                <div class="p-6 text-gray-100">You're logged in!</div>
+        <div class="p-4 md:p-6">
+            <div class="rounded-lg border bg-card p-6">
+                <h1 class="text-xl font-semibold">Welcome{{ user?.name ? `, ${user.name}` : '' }}</h1>
+                <p class="mt-1 text-sm text-muted-foreground">You're signed in.</p>
             </div>
         </div>
     </Layout>
