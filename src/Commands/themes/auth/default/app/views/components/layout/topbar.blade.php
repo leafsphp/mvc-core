@@ -1,14 +1,6 @@
 @php
     $user = auth()->user();
     $initial = strtoupper(substr($user->name ?? '?', 0, 1));
-
-    // Add a page to the menu by adding it to this list.
-    $links = [
-        ['href' => '/dashboard', 'label' => 'Dashboard'],
-        ['href' => '/settings/profile', 'label' => 'Profile'],
-    ];
-
-    $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 @endphp
 
 <header class="mx-auto flex w-full max-w-6xl items-center gap-4 px-4 pt-4 sm:px-6 sm:pt-6">

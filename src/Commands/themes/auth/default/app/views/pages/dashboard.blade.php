@@ -17,7 +17,7 @@
         [
             'id' => 'menu',
             'title' => 'Add a link to the menu',
-            'file' => 'app/views/components/layout/topbar.blade.php',
+            'file' => 'app/views/layouts/app-layout.blade.php',
         ],
         [
             'id' => 'theme',
@@ -128,7 +128,7 @@
                 Put a route in the same group to protect it too.
             </p>
 
-            <pre class="mt-6 flex-1 overflow-x-auto font-mono text-[13px] leading-relaxed"><code><span class="text-[#8f867b]">// app/routes/_auth.php</span>
+            <pre class="mt-6 flex-1 whitespace-pre-wrap break-words font-mono text-xs leading-relaxed"><code><span class="text-[#8f867b]">// app/routes/_auth.php</span>
 app()->group(<span class="text-[#f5b731]">'/dashboard'</span>, [
     <span class="text-[#f5b731]">'middleware'</span> => <span class="text-[#f0955f]">'auth.required'</span>,
     function () {
