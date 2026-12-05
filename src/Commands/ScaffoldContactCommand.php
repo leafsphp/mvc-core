@@ -7,7 +7,8 @@ use Leaf\Sprout\Command;
 class ScaffoldContactCommand extends Command
 {
     protected $signature = 'scaffold:contact
-        {--s|scaffold=default : Which scaffold to use for your contact form (default/react/vue/svelte)}';
+        {--s|scaffold=default : Which scaffold to use for your contact form (default/react/vue/svelte)}
+        {--corporate? : Scaffold the corporate form, which also asks for a job title and company}';
     protected $description = 'Scaffold a contact form wired to leaf mail';
     protected $help = 'Create a contact page, controller and mailer';
 
@@ -33,6 +34,18 @@ class ScaffoldContactCommand extends Command
             }
         }
 
+        $theme = __DIR__ . '/themes/contact/' . $scaffold;
+
+        if ($this->option('corporate')) {
+            $theme = __DIR__ . '/themes/contact/corporate/' . $scaffold;
+
+            if (!is_dir($theme)) {
+                $this->error("The corporate contact form is not available for the $scaffold scaffold yet.");
+
+                return 1;
+            }
+        }
+
         if (!class_exists('Leaf\Mail')) {
             $this->comment('Installing leaf mail...');
 
@@ -52,7 +65,7 @@ class ScaffoldContactCommand extends Command
         }
 
         \Leaf\FS\Directory::copy(
-            __DIR__ . '/themes/contact/' . $scaffold,
+            $theme,
             getcwd(),
             ['recursive' => true]
         );
