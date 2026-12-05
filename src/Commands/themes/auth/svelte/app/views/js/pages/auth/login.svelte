@@ -47,6 +47,7 @@
             <Label for="password">Password</Label>
             <Input
                 id="password"
+                placeholder="Your password"
                 type="password"
                 name="password"
                 autocomplete="current-password"

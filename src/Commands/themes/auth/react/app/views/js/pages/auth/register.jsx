@@ -35,6 +35,7 @@ export default function Register() {
                     <Label htmlFor="name">Name</Label>
                     <Input
                         id="name"
+                        placeholder="Ada Mensah"
                         name="name"
                         value={data.name}
                         autoComplete="name"
@@ -66,6 +67,7 @@ export default function Register() {
                     <Label htmlFor="password">Password</Label>
                     <Input
                         id="password"
+                        placeholder="At least 8 characters"
                         type="password"
                         name="password"
                         value={data.password}
@@ -81,6 +83,7 @@ export default function Register() {
                     <Label htmlFor="confirmPassword">Confirm password</Label>
                     <Input
                         id="confirmPassword"
+                        placeholder="Repeat your password"
                         type="password"
                         name="confirmPassword"
                         value={data.confirmPassword}

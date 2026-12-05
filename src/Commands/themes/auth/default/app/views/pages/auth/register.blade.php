@@ -10,6 +10,7 @@
 
         @include('components.form.field', [
             'name' => 'name',
+            'placeholder' => 'Ada Mensah',
             'label' => 'Name',
             'autocomplete' => 'name',
             'value' => $name ?? '',
@@ -28,6 +29,7 @@
 
         @include('components.form.field', [
             'name' => 'password',
+            'placeholder' => 'At least 8 characters',
             'label' => 'Password',
             'type' => 'password',
             'autocomplete' => 'new-password',
@@ -36,6 +38,7 @@
 
         @include('components.form.field', [
             'name' => 'confirmPassword',
+            'placeholder' => 'Repeat your password',
             'label' => 'Confirm password',
             'type' => 'password',
             'autocomplete' => 'new-password',

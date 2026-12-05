@@ -114,6 +114,7 @@
                         <Label for="name">Name</Label>
                         <Input
                             id="name"
+                            placeholder="Ada Mensah"
                             name="name"
                             autocomplete="name"
                             required
@@ -132,6 +133,7 @@
                         <Label for="email">Email</Label>
                         <Input
                             id="email"
+                            placeholder="you@example.com"
                             type="email"
                             name="email"
                             autocomplete="email"

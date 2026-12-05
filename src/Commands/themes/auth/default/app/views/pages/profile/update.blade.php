@@ -59,6 +59,7 @@
                 <div class="grid gap-5 px-6 pb-8 sm:grid-cols-2 sm:px-8">
                     @include('components.form.field', [
                         'name' => 'name',
+                        'placeholder' => 'Ada Mensah',
                         'label' => 'Name',
                         'autocomplete' => 'name',
                         'value' => $name ?? '',
@@ -67,6 +68,7 @@
 
                     @include('components.form.field', [
                         'name' => 'email',
+                        'placeholder' => 'you@example.com',
                         'label' => 'Email',
                         'type' => 'email',
                         'autocomplete' => 'email',

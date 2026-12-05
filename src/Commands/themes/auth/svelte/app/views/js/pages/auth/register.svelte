@@ -36,6 +36,7 @@
             <Label for="name">Name</Label>
             <Input
                 id="name"
+                placeholder="Ada Mensah"
                 name="name"
                 autocomplete="name"
                 required
@@ -66,6 +67,7 @@
             <Label for="password">Password</Label>
             <Input
                 id="password"
+                placeholder="At least 8 characters"
                 type="password"
                 name="password"
                 autocomplete="new-password"
@@ -81,6 +83,7 @@
             <Label for="confirmPassword">Confirm password</Label>
             <Input
                 id="confirmPassword"
+                placeholder="Repeat your password"
                 type="password"
                 name="confirmPassword"
                 autocomplete="new-password"

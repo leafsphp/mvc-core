@@ -50,6 +50,7 @@ export default function Login() {
                     <Label htmlFor="password">Password</Label>
                     <Input
                         id="password"
+                        placeholder="Your password"
                         type="password"
                         name="password"
                         value={data.password}

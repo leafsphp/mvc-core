@@ -26,7 +26,7 @@ const submit = () => {
         <form @submit.prevent="submit" class="grid gap-5">
             <div class="grid gap-2">
                 <Label for="name">Name</Label>
-                <Input id="name" name="name" autocomplete="name" autofocus required
+                <Input id="name" placeholder="Ada Mensah" name="name" autocomplete="name" autofocus required
                     :aria-invalid="form.errors.name ? 'true' : undefined" v-model="form.name" />
                 <InputError :message="form.errors.name" />
             </div>
@@ -40,14 +40,14 @@ const submit = () => {
 
             <div class="grid gap-2">
                 <Label for="password">Password</Label>
-                <Input id="password" type="password" name="password" autocomplete="new-password" required
+                <Input id="password" placeholder="At least 8 characters" type="password" name="password" autocomplete="new-password" required
                     :aria-invalid="form.errors.password ? 'true' : undefined" v-model="form.password" />
                 <InputError :message="form.errors.password" />
             </div>
 
             <div class="grid gap-2">
                 <Label for="confirmPassword">Confirm password</Label>
-                <Input id="confirmPassword" type="password" name="confirmPassword" autocomplete="new-password" required
+                <Input id="confirmPassword" placeholder="Repeat your password" type="password" name="confirmPassword" autocomplete="new-password" required
                     :aria-invalid="form.errors.confirmPassword ? 'true' : undefined" v-model="form.confirmPassword" />
                 <InputError :message="form.errors.confirmPassword" />
             </div>

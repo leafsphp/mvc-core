@@ -31,7 +31,7 @@ const submit = () => {
 
             <div class="grid gap-2">
                 <Label for="password">Password</Label>
-                <Input id="password" type="password" name="password" autocomplete="current-password" required
+                <Input id="password" placeholder="Your password" type="password" name="password" autocomplete="current-password" required
                     :aria-invalid="form.errors.password ? 'true' : undefined" v-model="form.password" />
                 <InputError :message="form.errors.password" />
             </div>

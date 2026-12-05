@@ -131,6 +131,7 @@ export default function Profile({ name, email, saved }) {
                                 </Label>
                                 <Input
                                     id="name"
+                                    placeholder="Ada Mensah"
                                     name="name"
                                     value={data.name}
                                     autoComplete="name"
@@ -154,6 +155,7 @@ export default function Profile({ name, email, saved }) {
                                 </Label>
                                 <Input
                                     id="email"
+                                    placeholder="you@example.com"
                                     name="email"
                                     type="email"
                                     value={data.email}

@@ -87,14 +87,14 @@ const submit = () => {
                     <div class="grid gap-5 px-6 pb-8 sm:grid-cols-2 sm:px-8">
                         <div class="grid gap-2">
                             <Label for="name">Name</Label>
-                            <Input id="name" name="name" autocomplete="name" required
+                            <Input id="name" placeholder="Ada Mensah" name="name" autocomplete="name" required
                                 :aria-invalid="nameError ? 'true' : undefined" v-model="form.name" />
                             <InputError :message="nameError" />
                         </div>
 
                         <div class="grid gap-2">
                             <Label for="email">Email</Label>
-                            <Input id="email" name="email" type="email" autocomplete="email" required
+                            <Input id="email" placeholder="you@example.com" name="email" type="email" autocomplete="email" required
                                 :aria-invalid="form.errors.email ? 'true' : undefined" v-model="form.email" />
                             <InputError :message="form.errors.email" />
                         </div>

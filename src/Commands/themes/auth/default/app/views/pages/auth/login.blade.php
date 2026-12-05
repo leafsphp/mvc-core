@@ -20,6 +20,7 @@
 
         @include('components.form.field', [
             'name' => 'password',
+            'placeholder' => 'Your password',
             'label' => 'Password',
             'type' => 'password',
             'autocomplete' => 'current-password',
