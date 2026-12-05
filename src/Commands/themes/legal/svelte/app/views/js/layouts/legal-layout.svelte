@@ -11,129 +11,149 @@
         { href: "/terms", label: "Terms" },
     ];
 
-    // 1 becomes "01", the way the contents list and the headings are numbered
-    const number = (index) => String(index + 1).padStart(2, "0");
-
-    // The legal pages are plain on purpose: black, white and grey, set like a document.
-    // They do not use the app theme. Change the values here to restyle them.
-    const text = "text-[#111111] dark:text-[#ededed]";
-    const muted = "text-[#6b6b6b] dark:text-[#9b9b9b]";
-    const line = "border-[#e7e7e7] dark:border-[#272727]";
-    const quietLink = `${muted} transition-colors hover:text-[#111111] dark:hover:text-[#ededed]`;
+    const wrap = "mx-auto w-full max-w-6xl px-4 sm:px-6";
 </script>
 
 <svelte:head>
     <title>{title} - {appName}</title>
 </svelte:head>
 
-<div class="bg-white leading-[1.75] dark:bg-[#0f0f0f] {text}">
-    <div class="mx-auto flex min-h-svh max-w-[760px] flex-col px-6">
-        <header
-            class="flex items-center justify-between gap-4 border-b py-6 {line}"
-        >
+<!--
+    The legal pages are set to look like the landing page: the same bar, colours and footer.
+    The colours come from the app theme in app/views/css/app.css, so these pages follow the rest of your app.
+-->
+<div class="bg-background leading-[1.75] text-foreground">
+    <header
+        class="sticky top-0 z-10 border-b border-border bg-background/85 backdrop-blur-md"
+    >
+        <div class="{wrap} flex h-16 items-center gap-3 sm:gap-8">
             <Link
                 href="/"
-                class="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight"
+                class="flex items-center gap-2.5 font-display text-xl font-semibold tracking-[-0.02em]"
             >
                 <img
                     src="https://leafphp.dev/logo-circle.png"
                     alt=""
-                    class="size-7"
+                    class="size-8"
                 />
                 <span>{appName}</span>
             </Link>
 
-            <nav class="flex gap-5 text-sm" aria-label="Legal pages">
+            <nav class="flex gap-1" aria-label="Legal pages">
                 {#each pages as item (item.href)}
                     <Link
                         href={item.href}
                         aria-current={currentPath === item.href
                             ? "page"
                             : undefined}
-                        class="border-b py-1 transition-colors {currentPath ===
+                        class="inline-flex h-9 items-center rounded-[10px] px-3 text-sm font-medium transition-colors hover:bg-accent hover:text-foreground {currentPath ===
                         item.href
-                            ? `border-[#111111] dark:border-[#ededed] ${text}`
-                            : `border-transparent ${quietLink}`}"
+                            ? 'text-foreground'
+                            : 'text-muted-foreground'}"
                     >
                         {item.label}
                     </Link>
                 {/each}
             </nav>
-        </header>
 
-        <main class="flex-1 pb-24 pt-16">
-            <p class="text-sm {muted}">Last updated {updated}</p>
+            <Link
+                href="/"
+                class="ml-auto hidden h-9 items-center whitespace-nowrap rounded-[10px] bg-foreground px-4 text-sm font-semibold text-background transition-opacity hover:opacity-85 sm:inline-flex"
+            >
+                Back to home
+            </Link>
+        </div>
+    </header>
+
+    <div class="border-b border-border pb-16 pt-10">
+        <div class={wrap}>
+            <p class="flex gap-2.5 text-[15px] text-muted-foreground">
+                <span>Legal</span>
+                <span class="opacity-50" aria-hidden="true">/</span>
+                <span>{title}</span>
+            </p>
             <h1
-                class="mt-2.5 text-[44px] font-semibold leading-[1.15] sm:text-[56px]"
+                class="mt-6 text-[40px] font-medium leading-[1.15] tracking-[-0.02em] sm:text-[56px]"
             >
                 {title}
             </h1>
-            <p class="mt-5 text-[19px] leading-[1.6] {muted}">{lead}</p>
+        </div>
+    </div>
 
-            <nav class="mt-12 border-y py-6 {line}" aria-label="On this page">
-                <ol class="grid gap-x-8 gap-y-1.5 text-[15px] sm:grid-cols-2">
-                    {#each sections as section, index (section.id)}
-                        <li>
-                            <a href={`#${section.id}`} class="flex gap-3 {quietLink}">
-                                <span class="tabular-nums">{number(index)}</span>
+    <main class="pb-28 pt-16">
+        <div class={wrap}>
+            <p
+                class="inline-flex h-10 items-center rounded-[10px] border border-border px-4 text-[15px]"
+            >
+                Last updated {updated}
+            </p>
+
+            <div class="max-w-4xl">
+                <p class="mt-8 text-lg leading-[1.75]">{lead}</p>
+
+                <div>
+                    {#each sections as section (section.id)}
+                        <section id={section.id} class="mt-12 scroll-mt-[88px]">
+                            <h2
+                                class="text-[26px] font-medium leading-[1.15] tracking-[-0.02em]"
+                            >
                                 {section.title}
-                            </a>
-                        </li>
-                    {/each}
-                </ol>
-            </nav>
+                            </h2>
 
-            <div class="mt-14 grid gap-12">
-                {#each sections as section, index (section.id)}
-                    <section id={section.id} class="scroll-mt-6">
-                        <h2
-                            class="flex gap-3.5 text-2xl font-semibold leading-[1.15]"
-                        >
-                            <span class="font-normal tabular-nums {muted}"
-                                >{number(index)}</span
-                            >
-                            {section.title}
-                        </h2>
-
-                        {#if section.todo}
-                            <!-- A section you still need to write. Remove `todo: true` from the section once you have. -->
-                            <div
-                                class="mt-3.5 rounded-[8px] border border-dashed border-[#6b6b6b] bg-[#fafafa] px-[18px] py-4 dark:border-[#9b9b9b] dark:bg-[#161616]"
-                            >
-                                <strong
-                                    class="block text-xs font-semibold uppercase tracking-[0.06em] {muted}"
-                                    >To write</strong
+                            {#if section.todo}
+                                <!-- A section you still need to write. Remove `todo: true` from the section once you have. -->
+                                <div
+                                    class="mt-3.5 rounded-[10px] border border-dashed border-muted-foreground px-[18px] py-4"
                                 >
-                                <p class="mt-1.5 text-base">{section.text}</p>
-                            </div>
-                        {:else}
-                            <p
-                                class="mt-3 text-[17px] [&_a]:underline [&_a]:underline-offset-[3px]"
-                            >
-                                {@html section.text}
-                            </p>
-                        {/if}
-                    </section>
-                {/each}
+                                    <strong
+                                        class="block text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground"
+                                        >To write</strong
+                                    >
+                                    <p class="mt-1.5 text-base leading-[1.75]">
+                                        {section.text}
+                                    </p>
+                                </div>
+                            {:else}
+                                <p
+                                    class="mt-3 text-[17px] leading-[1.75] text-muted-foreground [&_a]:text-link [&_a]:underline [&_a]:underline-offset-[3px]"
+                                >
+                                    {@html section.text}
+                                </p>
+                            {/if}
+                        </section>
+                    {/each}
+                </div>
             </div>
-        </main>
+        </div>
+    </main>
 
-        <footer
-            class="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t py-6 text-sm {line} {muted}"
+    <footer class="border-t border-border">
+        <div
+            class="{wrap} flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-8 text-sm text-muted-foreground"
         >
-            <span>&copy; {year} {appName}</span>
-            <nav class="flex gap-5" aria-label="Legal">
+            <Link
+                href="/"
+                class="flex items-center gap-2.5 font-display text-base font-semibold tracking-[-0.02em] text-foreground"
+            >
+                <img
+                    src="https://leafphp.dev/logo-circle.png"
+                    alt=""
+                    class="size-6"
+                />
+                <span>{appName}</span>
+            </Link>
+            <nav class="flex gap-6" aria-label="Legal">
                 <Link
                     href="/privacy"
-                    class="transition-colors hover:text-[#111111] dark:hover:text-[#ededed]"
+                    class="transition-colors hover:text-foreground"
                     >Privacy</Link
                 >
                 <Link
                     href="/terms"
-                    class="transition-colors hover:text-[#111111] dark:hover:text-[#ededed]"
-                    >Terms</Link
+                    class="transition-colors hover:text-foreground">Terms</Link
                 >
             </nav>
-        </footer>
-    </div>
+            <span>&copy; {year} {appName}</span>
+        </div>
+    </footer>
 </div>
