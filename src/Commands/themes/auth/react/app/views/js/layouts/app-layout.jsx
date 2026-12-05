@@ -1,63 +1,63 @@
-import { useState } from "react";
-import { Breadcrumbs } from "@/components/shared/breadcrumbs";
-import {
-    SidebarProvider,
-    SidebarInset,
-    SidebarTrigger,
-} from "../components/layout/sidebar";
-import { AppHeader } from "../components/layout/header";
+import { Head, Link } from "@inertiajs/react";
 
-export default function AppLayout({
-    children,
-    breadcrumbs,
-    variant = "sidebar",
-    ...props
-}) {
-    const [isOpen, setIsOpen] = useState(() =>
-        typeof window !== "undefined"
-            ? localStorage.getItem("sidebar") !== "false"
-            : true,
-    );
+import AccountMenu from "@/components/layout/account-menu";
+import BottomNav from "@/components/layout/bottom-nav";
+import Sidebar from "@/components/layout/sidebar";
+import Topbar from "@/components/layout/topbar";
 
-    const handleSidebarChange = (open) => {
-        setIsOpen(open);
-
-        if (typeof window !== "undefined") {
-            localStorage.setItem("sidebar", String(open));
-        }
-    };
-
-    if (variant === "header") {
-        return (
-            <div className="flex min-h-screen w-full flex-col">
-                <AppHeader breadcrumbs={breadcrumbs} />
-                <main
-                    className="mx-auto flex h-full w-full max-w-7xl flex-1 flex-col gap-4 rounded-xl"
-                    {...props}
-                >
-                    {children}
-                </main>
-            </div>
-        );
-    }
-
+// 'sidebar' puts the menu down the left side. 'header' puts it in a bar across the top.
+// A page picks one with <Layout variant="header" title="...">.
+// To add a page to the menu, add it to the list in components/layout/links.js.
+export default function AppLayout({ variant = "sidebar", title, children }) {
     return (
-        <SidebarProvider
-            defaultOpen={isOpen}
-            open={isOpen}
-            onOpenChange={handleSidebarChange}
-        >
-            <AppHeader variant="sidebar" breadcrumbs={breadcrumbs} />
-            <SidebarInset variant="sidebar" {...props}>
-                <header className="border-sidebar-border/50 flex h-16 shrink-0 items-center gap-2 border-b px-6 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 md:px-4">
-                    <div className="flex items-center gap-2">
-                        <SidebarTrigger className="-ml-1 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0" />
-                        <Breadcrumbs breadcrumbs={breadcrumbs} />
-                    </div>
-                </header>
+        <div className="min-h-svh bg-sidebar">
+            <Head title={title} />
 
-                {children}
-            </SidebarInset>
-        </SidebarProvider>
+            {variant === "header" ? (
+                <>
+                    <Topbar />
+
+                    <main className="mx-auto w-full max-w-7xl px-4 pb-24 pt-8 sm:px-6 md:pb-16">
+                        <h1 className="sr-only">{title}</h1>
+
+                        {children}
+                    </main>
+                </>
+            ) : (
+                <>
+                    <Sidebar />
+
+                    <div className="lg:pl-60">
+                        <main className="mx-auto w-full max-w-6xl px-4 pb-24 pt-6 sm:px-8 lg:pb-12 lg:pt-10">
+                            <div className="mb-8 flex items-center justify-between gap-4">
+                                <div className="flex min-w-0 items-center gap-3">
+                                    <Link
+                                        href="/dashboard"
+                                        className="shrink-0 lg:hidden"
+                                        aria-label="Dashboard"
+                                    >
+                                        <img
+                                            src="https://leafphp.dev/logo-circle.png"
+                                            alt=""
+                                            className="size-9"
+                                        />
+                                    </Link>
+                                    <h1 className="truncate text-3xl font-semibold lg:text-4xl">
+                                        {title}
+                                    </h1>
+                                </div>
+
+                                <AccountMenu withName />
+                            </div>
+
+                            {children}
+                        </main>
+                    </div>
+                </>
+            )}
+
+            {/* Phones get the menu as a bar along the bottom, whichever variant is in use */}
+            <BottomNav variant={variant} />
+        </div>
     );
 }
