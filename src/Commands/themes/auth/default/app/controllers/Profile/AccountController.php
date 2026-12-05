@@ -10,6 +10,7 @@ class AccountController extends Controller
 
         return response()->view('pages.profile.update', [
             'errors' => flash()->display('errors') ?? [],
+            'saved' => flash()->display('saved') ?? false,
             'name' => $user->name ?? null,
             'email' => $user->email ?? null,
         ]);
@@ -36,6 +37,8 @@ class AccountController extends Controller
                 ->redirect('/settings/profile');
         }
 
-        return response()->redirect('/dashboard');
+        return response()
+            ->withFlash('saved', true)
+            ->redirect('/settings/profile');
     }
 }
