@@ -10,8 +10,8 @@ class ContactController extends Controller
     {
         response()->inertia('contact', [
             'sent' => request()->get('sent') === '1',
+            'contactEmail' => _env('CONTACT_EMAIL', _env('MAIL_SENDER_EMAIL')),
             'errors' => flash()->display('errors') ?? [],
-            'old' => flash()->display('old') ?? [],
         ]);
     }
 
@@ -26,7 +26,6 @@ class ContactController extends Controller
         if (!$data) {
             return response()
                 ->withFlash('errors', request()->errors())
-                ->withFlash('old', request()->body())
                 ->redirect('/contact', 303);
         }
 
