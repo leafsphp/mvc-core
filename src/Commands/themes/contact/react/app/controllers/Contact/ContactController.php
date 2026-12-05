@@ -8,10 +8,12 @@ class ContactController extends Controller
 {
     public function show()
     {
+        $sent = flash()->display('sent') ?? false;
+        $contactEmail = _env('CONTACT_EMAIL', _env('MAIL_SENDER_EMAIL'));
+
         response()->inertia('contact', [
-            'sent' => flash()->display('sent') ?? false,
-            'errors' => flash()->display('error') ?? [],
-            'old' => flash()->display('form') ?? [],
+            'sent' => $sent,
+            'contactEmail' => $contactEmail,
         ]);
     }
 
@@ -23,10 +25,10 @@ class ContactController extends Controller
             'message' => 'string|min:10',
         ]);
 
+        // Inertia hands whatever is flashed as 'errors' to the form on the next page
         if (!$data) {
             return response()
-                ->withFlash('form', request()->body())
-                ->withFlash('error', request()->errors())
+                ->withFlash('errors', request()->errors())
                 ->redirect('/contact', 303);
         }
 
