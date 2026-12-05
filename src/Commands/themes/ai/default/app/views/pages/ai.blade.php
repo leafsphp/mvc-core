@@ -65,7 +65,7 @@
         .starters button:hover { border-color: var(--flame); background: var(--tint); }
         .starters svg { flex-shrink: 0; color: var(--muted); }
 
-        .msg { max-width: 85%; padding: 12px 16px; border: 1px solid var(--line); border-radius: 18px 18px 18px 6px; background: var(--card); white-space: pre-wrap; overflow-wrap: anywhere; }
+        .msg { align-self: flex-start; max-width: 85%; padding: 12px 16px; border: 1px solid var(--line); border-radius: 18px 18px 18px 6px; background: var(--card); white-space: pre-wrap; overflow-wrap: anywhere; }
         .msg.mine { align-self: flex-end; border-color: transparent; border-radius: 18px 18px 6px 18px; background: var(--ink); color: var(--on-ink); }
         .msg.failed { border-color: transparent; background: var(--danger-tint); color: var(--danger); }
         .dots { display: inline-flex; gap: 5px; padding: 8px 0; }
