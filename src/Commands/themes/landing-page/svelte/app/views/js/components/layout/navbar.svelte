@@ -1,90 +1,70 @@
 <script>
-    import { Link } from "@inertiajs/svelte";
-    import Button from "@/components/form/button.svelte";
+    import { Link, page } from "@inertiajs/svelte";
 
-    const {
-        logo = {
-            url: "/",
-            src: "#",
-            alt: "logo",
-            title: "LOGO",
-        },
-        menu = [
-            {
-                title: "Pricing",
-                url: "/pricing",
-            },
-            {
-                title: "FAQs",
-                url: "#",
-            },
-        ],
-        auth,
-    } = $props();
+    import { hasAuth } from "@/utils/has-auth";
+
+    const { appName } = $props();
+
+    // The links in the middle of the bar. Add a page by adding it to this list.
+    const links = [
+        { href: "/#features", label: "Features" },
+        { href: "/#customers", label: "Customers" },
+        { href: "/pricing", label: "Pricing" },
+    ];
+
+    // The sign-in links only show when Leaf Auth is installed
+    const canSignIn = $derived(hasAuth($page.props.auth));
+    const signedIn = $derived(!!$page.props.auth?.user);
+
+    const quiet =
+        "h-9 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground";
+    const ink =
+        "inline-flex h-9 items-center rounded-md bg-foreground px-4 text-sm font-semibold text-background transition-colors hover:bg-foreground/85";
 </script>
 
 <header
-    class="py-4 fixed top-0 left-0 w-full bg-background shadow-xs dark:shadow-primary-orange/20 z-50 backdrop-blur-2xl backdrop-opacity-20 flex justify-center items-center"
+    class="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-md"
 >
-    <div class="container">
-        <!-- Desktop Menu -->
-        <nav class="hidden justify-between lg:flex">
-            <div class="flex items-center gap-6">
-                <a href={logo.url} class="flex items-center gap-2">
-                    <img src={logo.src} class="size-5" alt={logo.alt} />
-                    <span class="text-lg font-semibold">
-                        {logo.title}
-                    </span>
-                </a>
-                <div class="flex items-center">
-                    <nav
-                        aria-label="Main"
-                        data-orientation="horizontal"
-                        dir="ltr"
-                        class="relative z-10 flex max-w-max flex-1 items-center justify-center"
-                    >
-                        <div style="position: relative;">
-                            <ul
-                                data-orientation="horizontal"
-                                class="group flex flex-1 list-none items-center justify-center space-x-1"
-                                dir="ltr"
-                            >
-                                {#each menu as item}
-                                    <a
-                                        class="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-accent-foreground"
-                                        href={item.url}>{item.title}</a
-                                    >
-                                {/each}
-                            </ul>
-                        </div>
-                        <div
-                            class="absolute left-0 top-full flex justify-center"
-                        ></div>
-                    </nav>
-                </div>
-            </div>
-            <div class="flex gap-2">
-                {#if auth.user}
-                    <Button asChild variant="outline" size="sm">
-                        <Link href="/dashboard">Dashboard</Link>
-                    </Button>
+    <div
+        class="mx-auto flex h-16 w-full max-w-6xl items-center gap-8 px-4 sm:px-6"
+    >
+        <Link href="/" class="flex shrink-0 items-center gap-2.5">
+            <img
+                src="https://leafphp.dev/logo-circle.png"
+                alt=""
+                class="size-8"
+            />
+            <span class="font-display text-xl font-semibold tracking-tight"
+                >{appName}</span
+            >
+        </Link>
+
+        <nav aria-label="Main" class="hidden items-center gap-1 md:flex">
+            {#each links as link (link.href)}
+                <!-- A link to a part of a page is a plain link, so the browser scrolls to it -->
+                {#if link.href.includes("#")}
+                    <a href={link.href} class="inline-flex {quiet}">
+                        {link.label}
+                    </a>
                 {:else}
-                    <Button asChild variant="outline" size="sm">
-                        <Link href="/auth/login">Login</Link>
-                    </Button>
-                    <Button
-                        asChild
-                        size="sm"
-                        class="bg-primary-red hover:bg-primary-red/80 text-white"
-                    >
-                        <Link href="/auth/register">Sign up</Link>
-                    </Button>
+                    <Link href={link.href} class="inline-flex {quiet}">
+                        {link.label}
+                    </Link>
                 {/if}
-            </div>
+            {/each}
         </nav>
-        <!-- Mobile Menu -->
-        <div class="block lg:hidden">
-            Mobile Menu
+
+        <div class="ml-auto flex items-center gap-2">
+            {#if signedIn}
+                <Link href="/dashboard" class={ink}>Dashboard</Link>
+            {:else if canSignIn}
+                <Link href="/auth/login" class="hidden sm:inline-flex {quiet}">
+                    Log in
+                </Link>
+                <Link href="/auth/register" class={ink}>Get started</Link>
+            {:else}
+                <Link href="/pricing" class={ink}>See pricing</Link>
+            {/if}
         </div>
     </div>
 </header>
