@@ -65,17 +65,11 @@
 
         main { padding: 64px 0 112px; }
         .updated { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; }
-        .text { max-width: 56rem; }
         .lead { margin-top: 32px; font-size: 18px; }
-        .sections section { margin-top: 48px; }
-        .sections h2 { font-size: 26px; font-weight: 500; }
-        .sections section > p { margin-top: 12px; font-size: 17px; color: var(--muted); }
-        .sections a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
-
-        /* A section you still need to write. Remove 'todo' => true from the section once you have. */
-        .todo { margin-top: 14px; padding: 16px 18px; border: 1px dashed var(--muted); border-radius: 10px; }
-        .todo strong { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-        .todo p { margin-top: 6px; font-size: 16px; }
+        .sections section { margin-top: 64px; }
+        .sections h2 { font-size: 30px; font-weight: 400; }
+        .sections section > p { margin-top: 20px; font-size: 18px; color: color-mix(in srgb, var(--text) 82%, transparent); }
+        .sections a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
         footer { border-top: 1px solid var(--line); }
         footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-top: 32px; padding-bottom: 32px; font-size: 14px; color: var(--muted); }
@@ -125,16 +119,8 @@
                 <div class="sections">
                     @foreach ($sections as $section)
                         <section id="{{ $section['id'] }}">
-                            <h2>{{ $section['title'] }}</h2>
-
-                            @if ($section['todo'] ?? false)
-                                <div class="todo">
-                                    <strong>To write</strong>
-                                    <p>{{ $section['text'] }}</p>
-                                </div>
-                            @else
-                                <p>{!! $section['text'] !!}</p>
-                            @endif
+                            <h2>{{ $loop->iteration }}. {{ $section['title'] }}</h2>
+                            <p>{!! $section['text'] !!}</p>
                         </section>
                     @endforeach
                 </div>
