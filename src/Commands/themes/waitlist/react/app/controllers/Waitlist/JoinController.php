@@ -10,8 +10,11 @@ class JoinController extends Controller
     {
         $data = request()->validate(['email' => 'email']);
 
+        // Inertia hands whatever is flashed as 'errors' to the form on the next page
         if (!$data) {
-            return response()->withFlash('error', request()->errors());
+            return response()
+                ->withFlash('errors', request()->errors())
+                ->redirect('/', 303);
         }
 
         if (WaitlistEmail::where('email', $data['email'])->exists()) {

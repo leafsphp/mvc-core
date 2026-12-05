@@ -1,104 +1,84 @@
-import { useForm, usePage } from "@inertiajs/react";
+import { useForm } from "@inertiajs/react";
 
-import Input from "@/components/form/input";
-import Button from "@/components/form/button";
-
-const WaitlistForm = () => {
-    const auth = usePage().props.auth;
-    const { data, setData, post, processing, reset, recentlySuccessful } =
-        useForm({
-            email: "",
-        });
+export default function WaitlistForm() {
+    const { data, setData, post, errors, processing, wasSuccessful } = useForm({
+        email: "",
+    });
 
     const submit = (e) => {
         e.preventDefault();
 
-        post("/waitlist", {
-            onFinish: () => reset("email"),
-        });
+        post("/waitlist");
     };
 
-    if (auth.user) {
-        return null;
+    if (wasSuccessful) {
+        return (
+            <div
+                role="status"
+                className="flex items-center gap-4 rounded-xl border bg-card p-5 text-left dark:bg-white/[0.04]"
+            >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-success/10 text-success">
+                    <svg
+                        className="size-5"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    >
+                        <path d="M20 6 9 17l-5-5"></path>
+                    </svg>
+                </span>
+                <div>
+                    <p className="font-medium">You're on the list.</p>
+                    <p className="text-sm text-muted-foreground">
+                        Watch your inbox. Your invite will arrive there.
+                    </p>
+                </div>
+            </div>
+        );
     }
 
     return (
-        <div className="fixed left-1/2 -translate-x-1/2 bottom-8 z-50">
-            <div className="bg-background backdrop-blur-md rounded-xl border-4 dark:border-white/[0.015] py-2 px-2 shadow-[0_8px_32px_-4px_rgba(0,0,0,0.3)] animate-float hover:animate-none">
-                <div className="w-full flex flex-col sm:flex-row items-center gap-3">
-                    {!recentlySuccessful ? (
-                        <form
-                            className="w-full flex flex-col sm:flex-row items-center gap-3"
-                            onSubmit={submit}
-                        >
-                            <Input
-                                id="email"
-                                type="email"
-                                className="block w-full sm:w-80 border-0 outline-0 focus-visible:ring-0 focus-visible:ring-offset-0 text-primary"
-                                value={data.email}
-                                onChange={(e) =>
-                                    setData("email", e.target.value)
-                                }
-                                required
-                                autoComplete="username"
-                                placeholder="Email address"
-                            />
+        <form onSubmit={submit}>
+            <div className="flex items-center gap-2 rounded-full border border-input bg-card p-1.5 pl-5 transition-colors focus-within:border-ring dark:bg-white/[0.04]">
+                <label htmlFor="email" className="sr-only">
+                    Email address
+                </label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    required
+                    autoComplete="email"
+                    value={data.email}
+                    onChange={(e) => setData("email", e.target.value)}
+                    aria-invalid={errors.email ? "true" : undefined}
+                    aria-describedby={errors.email ? "email-error" : undefined}
+                    className="h-10 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground/70"
+                />
 
-                            <Button loading={processing} disabled={processing}>
-                                Join Waitlist
-                            </Button>
-                        </form>
-                    ) : (
-                        <div className="h-9 px-4 flex items-center">
-                            <p className="text-sm text-primary inline-flex items-center gap-2">
-                                <svg
-                                    className="w-4 h-4"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M5 13l4 4L19 7"
-                                    ></path>
-                                </svg>
-                                Thanks for joining!
-                            </p>
-                        </div>
-                    )}
-
-                    {/* <Transition
-                        show={recentlySuccessful}
-                        enter="transition ease-in-out"
-                        enterFrom="opacity-0"
-                        leave="transition ease-in-out"
-                        leaveTo="opacity-0"
-                    >
-                        <div className="h-9 px-4 flex items-center">
-                            <p className="text-white/90 text-sm inline-flex items-center gap-2">
-                                <svg
-                                    className="w-4 h-4 text-[#7C3AED]"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        d="M5 13l4 4L19 7"
-                                    ></path>
-                                </svg>
-                                Thanks for joining!
-                            </p>
-                        </div>
-                    </Transition> */}
-                </div>
+                <button
+                    type="submit"
+                    disabled={processing}
+                    className="inline-flex h-10 shrink-0 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50"
+                >
+                    Join the waitlist
+                </button>
             </div>
-        </div>
-    );
-};
 
-export default WaitlistForm;
+            {errors.email ? (
+                <p id="email-error" className="mt-3 text-sm text-destructive">
+                    {errors.email}
+                </p>
+            ) : (
+                <p className="mt-3 text-sm text-muted-foreground">
+                    One email when we open. Nothing else.
+                </p>
+            )}
+        </form>
+    );
+}
