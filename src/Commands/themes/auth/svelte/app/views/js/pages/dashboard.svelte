@@ -1,9 +1,13 @@
 <script>
+    import { page } from "@inertiajs/svelte";
+
     import Layout from "@/layouts/app-layout.svelte";
+
+    const user = $page.props.auth?.user;
 </script>
 
 <svelte:head>
-  <title>Dashboard</title>
+    <title>Dashboard</title>
 </svelte:head>
 
 <Layout
@@ -14,9 +18,12 @@
         },
     ]}
 >
-    <div class="py-4 px-4">
-        <div class="overflow-hidden shadow-sm sm:rounded-lg bg-black">
-            <div class="p-6 text-gray-100">You're logged in!</div>
+    <div class="p-4 md:p-6">
+        <div class="rounded-lg border bg-card p-6">
+            <h1 class="text-xl font-semibold">
+                Welcome{user?.name ? `, ${user.name}` : ""}
+            </h1>
+            <p class="mt-1 text-sm text-muted-foreground">You're signed in.</p>
         </div>
     </div>
 </Layout>

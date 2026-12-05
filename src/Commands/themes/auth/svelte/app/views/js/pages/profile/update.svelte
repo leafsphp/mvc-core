@@ -25,7 +25,7 @@
 </script>
 
 <svelte:head>
-    <title>Profile Settings</title>
+    <title>Profile settings</title>
 </svelte:head>
 
 <Layout
@@ -36,48 +36,44 @@
         },
     ]}
 >
-    <div class="space-y-6 px-4 py-4">
+    <div class="space-y-6 p-4 md:p-6">
         <HeadingSmall
-            title="Profile information"
-            description="Update your name and email address"
+            title="Update profile"
+            description="Update your account information."
         />
 
-        <form onsubmit={submit} class="space-y-6 max-w-xl">
+        <form onsubmit={submit} class="grid max-w-xl gap-5">
             <div class="grid gap-2">
                 <Label for="name">Name</Label>
 
                 <Input
                     id="name"
-                    class="mt-1 block w-full"
                     value={$form.name}
-                    onchange={(e) => $form.name = e.target.value}
+                    oninput={(e) => ($form.name = e.target.value)}
                     required
-                    autoComplete="name"
-                    placeholder="Full name"
+                    autocomplete="name"
                 />
 
-                <InputError class="mt-2" message={$form.errors.name} />
+                <InputError message={$form.errors.name} />
             </div>
 
             <div class="grid gap-2">
-                <Label for="email">Email address</Label>
+                <Label for="email">Email</Label>
 
                 <Input
                     id="email"
                     type="email"
-                    class="mt-1 block w-full"
                     value={$form.email}
-                    onChange={(e) => $form.email = e.target.value}
+                    oninput={(e) => ($form.email = e.target.value)}
                     required
-                    autoComplete="username"
-                    placeholder="Email address"
+                    autocomplete="email"
                 />
 
-                <InputError class="mt-2" message={$form.errors.email} />
+                <InputError message={$form.errors.email} />
             </div>
 
             <div class="flex items-center gap-4">
-                <Button disabled={$form.processing}>Save</Button>
+                <Button disabled={$form.processing}>Update account</Button>
             </div>
         </form>
     </div>

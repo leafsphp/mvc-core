@@ -58,7 +58,10 @@
             class="flex items-center gap-x-2"
             href="/dashboard"
         >
-            LOGO
+            <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-8 shrink-0" />
+            <span class="font-display text-base font-semibold"
+                >{import.meta.env.VITE_APP_NAME || "Leaf MVC"}</span
+            >
         </a>
         <!-- Desktop Menu -->
         <div class="hidden h-full lg:flex lg:flex-1">
@@ -121,7 +124,7 @@
                                 > Dashboard</a
                             >
                             <div
-                                class="absolute bottom-0 left-0 h-0.5 w-full translate-y-px bg-black dark:bg-white"
+                                class="absolute bottom-0 left-0 h-0.5 w-full translate-y-px bg-primary"
                             ></div>
                         </li>
                     </ul>
@@ -171,7 +174,7 @@
                         />
                     {:else}
                         <span
-                            class="rounded-lg bg-neutral-200 font-semibold text-black dark:bg-neutral-700 dark:text-white"
+                            class="rounded-md bg-secondary text-xs font-medium text-foreground"
                             >{getInitials(user.name)}</span
                         >
                     {/if}

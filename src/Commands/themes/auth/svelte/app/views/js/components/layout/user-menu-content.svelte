@@ -41,7 +41,7 @@
                             />
                         {:else}
                             <span
-                                class="rounded-lg bg-neutral-200 font-semibold text-black dark:bg-neutral-700 dark:text-white"
+                                class="rounded-md bg-secondary text-xs font-medium text-foreground"
                                 >{getInitials(user.name)}</span
                             >
                         {/if}

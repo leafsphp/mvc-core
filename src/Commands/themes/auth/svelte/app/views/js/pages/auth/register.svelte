@@ -1,10 +1,11 @@
 <script>
     import { Link, useForm } from "@inertiajs/svelte";
 
+    import AuthLayout from "@/layouts/auth-layout.svelte";
+    import Button from "@/components/form/button.svelte";
     import Input from "@/components/form/input.svelte";
     import InputError from "@/components/form/input-error.svelte";
-    import Button from "@/components/form/button.svelte";
-    // import Label from "@/components/form/label.svelte";
+    import Label from "@/components/form/label.svelte";
 
     const { request } = $props();
 
@@ -25,117 +26,82 @@
     };
 </script>
 
-<svelte:head>
-    <title>Register</title>
-</svelte:head>
-
-<div
-    class="bg-background flex relative z-30 flex-col justify-center w-screen min-h-screen items-stretch sm:items-center sm:py-10"
+<AuthLayout
+    title="Create an account"
+    heading="Get started"
+    description="Create your account"
 >
-    <div
-        class="flex relative top-0 z-20 flex-col justify-center items-stretch px-10 py-8 w-full h-screen bg-white border-gray-200 sm:top-auto sm:h-full sm:border sm:rounded-xl sm:max-w-md text-black"
-    >
-        <div
-            class="flex flex-col sm:mx-auto sm:w-full mb-5 sm:max-w-md items-center text-black"
+    <form onsubmit={submit} class="grid gap-5">
+        <div class="grid gap-2">
+            <Label for="name">Name</Label>
+            <Input
+                id="name"
+                name="name"
+                autocomplete="name"
+                required
+                aria-invalid={$form.errors.name ? "true" : undefined}
+                value={$form.name}
+                oninput={(e) => ($form.name = e.target.value)}
+            />
+            <InputError message={$form.errors.name} />
+        </div>
+
+        <div class="grid gap-2">
+            <Label for="email">Email</Label>
+            <Input
+                id="email"
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+                aria-invalid={$form.errors.email || $form.errors.auth ? "true" : undefined}
+                value={$form.email}
+                oninput={(e) => ($form.email = e.target.value)}
+            />
+            <InputError message={$form.errors.email || $form.errors.auth} />
+        </div>
+
+        <div class="grid gap-2">
+            <Label for="password">Password</Label>
+            <Input
+                id="password"
+                type="password"
+                name="password"
+                autocomplete="new-password"
+                required
+                aria-invalid={$form.errors.password ? "true" : undefined}
+                value={$form.password}
+                oninput={(e) => ($form.password = e.target.value)}
+            />
+            <InputError message={$form.errors.password} />
+        </div>
+
+        <div class="grid gap-2">
+            <Label for="confirmPassword">Confirm password</Label>
+            <Input
+                id="confirmPassword"
+                type="password"
+                name="confirmPassword"
+                autocomplete="new-password"
+                required
+                aria-invalid={$form.errors.confirmPassword ? "true" : undefined}
+                value={$form.confirmPassword}
+                oninput={(e) => ($form.confirmPassword = e.target.value)}
+            />
+            <InputError message={$form.errors.confirmPassword} />
+        </div>
+
+        <Button class="w-full" disabled={$form.processing}>
+            Create account
+        </Button>
+    </form>
+
+    <p class="mt-6 text-sm text-muted-foreground">
+        Already have an account?
+        <Link
+            class="font-medium text-link underline-offset-4 hover:underline"
+            href="/auth/login">Sign in</Link
         >
-            <Link href="/">
-                <img
-                    src="/favicon.ico"
-                    alt="Logo"
-                    class="size-10"
-                />
-            </Link>
-            <h1 class="mt-5 mb-1 text-2xl lg:text-3xl font-semibold">
-                Hello there
-            </h1>
-            <h2 class="text-sm">Create your account</h2>
-        </div>
-
-        <form onsubmit={submit} class="space-y-4 w-full">
-            <div>
-                <Input
-                    id="name"
-                    type="text"
-                    name="name"
-                    placeholder="Name"
-                    class="mt-1 block w-full bg-white border-gray-300 rounded-md focus:border-indigo-300"
-                    autoComplete="name"
-                    isFocused={true}
-                    value={$form.name}
-                    onchange={(e) => $form.name = e.target.value}
-                />
-
-                <InputError message={$form.errors.name} class="mt-2" />
-            </div>
-
-            <div>
-                <Input
-                    id="email"
-                    type="email"
-                    name="email"
-                    placeholder="Email"
-                    class="mt-1 block w-full bg-white border-gray-300 rounded-md focus:border-indigo-300"
-                    autoComplete="username"
-                    isFocused={true}
-                    value={$form.email}
-                    onchange={(e) => $form.email = e.target.value}
-                />
-
-                <InputError
-                    message={$form.errors.email || $form.errors?.auth}
-                    class="mt-2"
-                />
-            </div>
-
-            <div>
-                <Input
-                    id="password"
-                    type="password"
-                    name="password"
-                    placeholder="Password"
-                    class="mt-1 block w-full bg-white border-gray-300 rounded-md focus:border-indigo-300"
-                    autoComplete="new-password"
-                    value={$form.password}
-                    onchange={(e) => $form.password = e.target.value}
-                />
-
-                <InputError message={$form.errors?.password} class="mt-2" />
-            </div>
-
-            <div>
-                <Input
-                    id="confirmPassword"
-                    type="password"
-                    name="confirmPassword"
-                    placeholder="Confirm Password"
-                    class="mt-1 block w-full bg-white border-gray-300 rounded-md focus:border-indigo-300"
-                    autoComplete="new-password"
-                    value={$form.confirmPassword}
-                    onchange={(e) => $form.confirmPassword = e.target.value}
-                />
-
-                <InputError
-                    message={$form.errors?.confirmPassword}
-                    class="mt-2"
-                />
-            </div>
-
-            <Button
-                class="w-full bg-background hover:bg-primary-light text-white"
-                disabled={$form.processing}
-            >
-                Sign up
-            </Button>
-        </form>
-
-        <div class="mt-3 space-x-0.5 text-sm leading-5 text-left text-gray-950">
-            <span class="opacity-[60%]"> Already have an account? </span>
-            <Link
-                class="underline cursor-pointer opacity-[75%] hover:opacity-[85%]"
-                href="/auth/login"
-            >
-                Sign In
-            </Link>
-        </div>
-    </div>
-</div>
+    </p>
+</AuthLayout>

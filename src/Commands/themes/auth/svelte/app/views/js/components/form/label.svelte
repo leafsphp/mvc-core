@@ -9,6 +9,6 @@ const { class: className, children, ...props } = $props();
     );
 </script>
 
-<label {...props} class={cn(labelVariants, className)}>
+<label {...props} class={cn(labelVariants(), className)}>
     {@render children()}
 </label>
