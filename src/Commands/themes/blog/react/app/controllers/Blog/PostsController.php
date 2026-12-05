@@ -22,7 +22,19 @@ class PostsController extends Controller
         $post = $this->parse($file);
         $post['html'] = (new \Parsedown())->setSafeMode(true)->text($post['body']);
 
-        response()->inertia('blog/post', ['post' => $post]);
+        // about 200 words a minute, never less than one
+        $words = str_word_count(strip_tags($post['html']));
+        $post['minutes'] = max(1, (int) ceil($words / 200));
+
+        // the posts either side of this one, for the links at the bottom of the page
+        $posts = $this->posts();
+        $position = array_search($post['slug'], array_column($posts, 'slug'));
+
+        response()->inertia('blog/post', [
+            'post' => $post,
+            'newer' => $posts[$position - 1] ?? null,
+            'older' => $posts[$position + 1] ?? null,
+        ]);
     }
 
     /**

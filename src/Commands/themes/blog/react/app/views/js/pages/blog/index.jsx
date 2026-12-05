@@ -1,39 +1,69 @@
-import { Head, Link } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
+
+import BlogLayout, { formatDate } from "@/layouts/blog-layout";
+
+const appName = import.meta.env.VITE_APP_NAME || "Leaf MVC";
 
 export default function BlogIndex({ posts = [] }) {
     return (
-        <>
-            <Head title="Blog" />
+        <BlogLayout title="Blog">
+            <h1 className="text-[44px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[56px]">
+                Blog
+            </h1>
+            <p className="mt-3 text-lg text-muted-foreground">
+                News and notes from the {appName} team.
+            </p>
 
-            <main className="min-h-screen bg-stone-50 text-stone-950 dark:bg-stone-950 dark:text-stone-50">
-                <div className="max-w-2xl mx-auto px-6 py-14 leading-relaxed">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-stone-600 dark:text-stone-400">
-                        <span className="opacity-50">{"// "}</span>blog
-                    </p>
-                    <h1 className="text-3xl font-bold tracking-tight mt-2 mb-10">
-                        Latest posts
-                    </h1>
-
+            {posts.length === 0 ? (
+                <p className="mt-12 rounded-[18px] border border-dashed border-input px-7 py-10 text-center text-muted-foreground dark:border-border">
+                    No posts yet. Add a markdown file to app/blog to publish
+                    one.
+                </p>
+            ) : (
+                <ul className="mt-12 grid gap-4">
                     {posts.map((post) => (
-                        <article
-                            key={post.slug}
-                            className="py-5 border-t border-stone-950/10 dark:border-stone-50/10"
-                        >
-                            <Link href={`/blog/${post.slug}`}>
-                                <h2 className="text-xl font-semibold hover:text-[#E8753A] transition-colors">
+                        <li key={post.slug}>
+                            <Link
+                                href={`/blog/${post.slug}`}
+                                className="group block rounded-[18px] border border-input bg-card p-7 transition-colors hover:border-primary dark:border-border dark:bg-white/[0.04] dark:hover:border-primary"
+                            >
+                                <time
+                                    className="text-sm text-muted-foreground"
+                                    dateTime={post.date}
+                                >
+                                    {formatDate(post.date)}
+                                </time>
+                                <h2 className="mt-2 text-[26px] font-semibold leading-[1.15] tracking-[-0.02em]">
                                     {post.title}
                                 </h2>
+                                {post.description && (
+                                    <p className="mt-2 text-muted-foreground">
+                                        {post.description}
+                                    </p>
+                                )}
+                                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-link">
+                                    Read post
+                                    <svg
+                                        className="transition-transform group-hover:translate-x-[3px]"
+                                        width="16"
+                                        height="16"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M5 12h14"></path>
+                                        <path d="m13 6 6 6-6 6"></path>
+                                    </svg>
+                                </span>
                             </Link>
-                            <p className="mt-1.5 text-stone-600 dark:text-stone-400">
-                                {post.description}
-                            </p>
-                            <span className="font-mono text-xs text-stone-600 dark:text-stone-400">
-                                {post.date}
-                            </span>
-                        </article>
+                        </li>
                     ))}
-                </div>
-            </main>
-        </>
+                </ul>
+            )}
+        </BlogLayout>
     );
 }
