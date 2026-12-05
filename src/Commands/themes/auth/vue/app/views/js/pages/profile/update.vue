@@ -1,18 +1,42 @@
 <script setup>
+import { computed } from 'vue';
+import { Link, useForm, usePage } from '@inertiajs/vue3';
+import { Check } from 'lucide-vue-next';
 import Layout from '@/layouts/app-layout.vue';
-import { Head, useForm, usePage } from '@inertiajs/vue3';
-import HeadingSmall from '@/components/shared/heading-small.vue';
-import { TransitionRoot } from '@headlessui/vue';
 import { Button } from '@/components/form/button';
 import { Input, InputError, Label } from '@/components/form/input';
 
+const props = defineProps({
+    saved: {
+        type: Boolean,
+        default: false,
+    },
+});
+
 const page = usePage();
-const user = page.props.auth.user;
+const user = computed(() => page.props.auth.user);
+const initial = computed(() => (user.value?.name || '?').charAt(0).toUpperCase());
+
+const joined = computed(() => {
+    if (!user.value?.created_at) return null;
+
+    const date = new Date(String(user.value.created_at).replace(' ', 'T'));
+
+    if (isNaN(date)) return null;
+
+    const parts = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(date);
+    const { day, month, year } = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+
+    return `${day} ${month} ${year}`;
+});
 
 const form = useForm({
-    name: user.name,
-    email: user.email,
+    name: user.value.name,
+    email: user.value.email,
 });
+
+const nameError = computed(() => form.errors.name || form.errors.auth);
+const wasSaved = computed(() => props.saved || form.recentlySuccessful);
 
 const submit = () => {
     form.patch('/settings/profile', {
@@ -22,39 +46,66 @@ const submit = () => {
 </script>
 
 <template>
-    <Head title="Profile settings" />
+    <Layout title="Profile settings">
+        <div class="grid gap-4 *:min-w-0 lg:grid-cols-6">
+            <!-- Who is signed in -->
+            <div class="grid content-start gap-4 lg:col-span-2">
+                <section class="rounded-xl bg-primary/10 p-6 sm:p-8" aria-label="Your account">
+                    <span class="flex size-20 items-center justify-center rounded-full bg-primary font-display text-4xl font-semibold text-primary-foreground"
+                        aria-hidden="true">{{ initial }}</span>
 
-    <Layout variant="sidebar" :breadcrumbs="[
-        {
-            title: 'Profile settings',
-            href: '/settings/profile',
-        },
-    ]">
-        <div class="space-y-6 p-4 md:p-6">
-            <HeadingSmall title="Update profile" description="Update your account information." />
+                    <p class="mt-8 truncate font-display text-2xl font-semibold tracking-tight">{{ user.name }}</p>
+                    <p class="truncate text-sm text-muted-foreground">{{ user.email }}</p>
 
-            <form @submit.prevent="submit" class="grid max-w-xl gap-5">
-                <div class="grid gap-2">
-                    <Label for="name">Name</Label>
-                    <Input id="name" v-model="form.name" required autocomplete="name" />
-                    <InputError :message="form.errors.name" />
+                    <p v-if="joined" class="mt-6 text-sm text-muted-foreground">Joined {{ joined }}</p>
+                </section>
+
+                <section class="flex items-center justify-between gap-4 rounded-xl border bg-card p-6 dark:bg-white/[0.04] sm:px-8"
+                    aria-label="Session">
+                    <p class="text-sm text-muted-foreground">Done for now?</p>
+                    <Link method="post" as="button" href="/auth/logout"
+                        class="inline-flex h-9 items-center rounded-md border border-input px-3 text-sm font-medium transition-colors hover:border-foreground/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                        Log out
+                    </Link>
+                </section>
+            </div>
+
+            <!-- The form -->
+            <section class="flex flex-col rounded-xl border bg-card dark:bg-white/[0.04] lg:col-span-4" aria-labelledby="profile">
+                <div class="p-6 sm:p-8">
+                    <h2 id="profile" class="text-2xl font-semibold">Your details</h2>
+                    <p class="mt-1 text-sm text-muted-foreground">Change the name and email on your account.</p>
+
+                    <p v-if="wasSaved" role="status"
+                        class="mt-6 flex items-center gap-2.5 rounded-md bg-success/10 px-3.5 py-2.5 text-sm font-medium text-success">
+                        <Check class="size-4 shrink-0" :stroke-width="2.5" />
+                        Your profile was updated.
+                    </p>
                 </div>
 
-                <div class="grid gap-2">
-                    <Label for="email">Email</Label>
-                    <Input id="email" type="email" v-model="form.email" required autocomplete="email" />
-                    <InputError :message="form.errors.email" />
-                </div>
+                <form @submit.prevent="submit" class="flex flex-1 flex-col">
+                    <div class="grid gap-5 px-6 pb-8 sm:grid-cols-2 sm:px-8">
+                        <div class="grid gap-2">
+                            <Label for="name">Name</Label>
+                            <Input id="name" name="name" autocomplete="name" required
+                                :aria-invalid="nameError ? 'true' : undefined" v-model="form.name" />
+                            <InputError :message="nameError" />
+                        </div>
 
-                <div class="flex items-center gap-4">
-                    <Button :disabled="form.processing">Update account</Button>
+                        <div class="grid gap-2">
+                            <Label for="email">Email</Label>
+                            <Input id="email" name="email" type="email" autocomplete="email" required
+                                :aria-invalid="form.errors.email ? 'true' : undefined" v-model="form.email" />
+                            <InputError :message="form.errors.email" />
+                        </div>
+                    </div>
 
-                    <TransitionRoot :show="form.recentlySuccessful" enter="transition ease-in-out"
-                        enter-from="opacity-0" leave="transition ease-in-out" leave-to="opacity-0">
-                        <p class="text-sm text-muted-foreground">Saved.</p>
-                    </TransitionRoot>
-                </div>
-            </form>
+                    <div class="mt-auto flex flex-wrap items-center justify-between gap-4 border-t px-6 py-4 sm:px-8">
+                        <p class="text-sm text-muted-foreground">You sign in with this email.</p>
+                        <Button :disabled="form.processing">Save changes</Button>
+                    </div>
+                </form>
+            </section>
         </div>
     </Layout>
 </template>
