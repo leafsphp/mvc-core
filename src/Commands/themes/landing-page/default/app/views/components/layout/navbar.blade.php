@@ -2,8 +2,8 @@
     // The links in the middle of the bar. Add a page by adding it to this list.
     $links = [
         ['href' => '/#features', 'label' => 'Features'],
+        ['href' => '/#customers', 'label' => 'Customers'],
         ['href' => '/pricing', 'label' => 'Pricing'],
-        ['href' => '/#faq', 'label' => 'FAQ'],
     ];
 @endphp
 
