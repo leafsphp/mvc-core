@@ -26,7 +26,7 @@
         ],
     ];
 
-    $card = 'rounded-xl border bg-card p-6 dark:bg-sidebar sm:p-8';
+    $card = 'rounded-xl border bg-card p-6 dark:bg-white/[0.04] sm:p-8';
 @endphp
 
 @section('content')
@@ -44,9 +44,9 @@
             <p class="text-sm font-medium text-link">{{ date('l, j F') }}</p>
 
             <div>
-                <h1 class="text-4xl font-semibold sm:text-5xl">
+                <h2 class="text-4xl font-semibold sm:text-5xl">
                     <span x-text="greeting">Welcome</span>, {{ $firstName }}.
-                </h1>
+                </h2>
                 <p class="mt-3 max-w-lg text-muted-foreground">
                     You're signed in. Everything on this page is yours to change.
                 </p>
@@ -120,7 +120,7 @@
         </section>
 
         {{-- How this page is protected --}}
-        <section class="flex flex-col rounded-xl bg-[#120e0b] p-6 text-[#f7f4ef] dark:border sm:p-8 lg:col-span-3"
+        <section class="flex flex-col rounded-xl bg-[#120e0b] p-6 text-[#f7f4ef] dark:border dark:bg-background sm:p-8 lg:col-span-3"
             aria-labelledby="protected">
             <h2 id="protected" class="text-xl font-semibold">Only signed-in visitors get here</h2>
             <p class="mt-2 text-sm text-[#b5aba0]">

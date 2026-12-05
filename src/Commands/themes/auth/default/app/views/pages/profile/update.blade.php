@@ -22,7 +22,7 @@
                 @endif
             </section>
 
-            <section class="flex items-center justify-between gap-4 rounded-xl border bg-card p-6 dark:bg-sidebar sm:px-8"
+            <section class="flex items-center justify-between gap-4 rounded-xl border bg-card p-6 dark:bg-white/[0.04] sm:px-8"
                 aria-label="Session">
                 <p class="text-sm text-muted-foreground">Done for now?</p>
                 <form action="/auth/logout" method="post">
@@ -35,9 +35,9 @@
         </div>
 
         {{-- The form --}}
-        <section class="flex flex-col rounded-xl border bg-card dark:bg-sidebar lg:col-span-4" aria-labelledby="profile">
+        <section class="flex flex-col rounded-xl border bg-card dark:bg-white/[0.04] lg:col-span-4" aria-labelledby="profile">
             <div class="p-6 sm:p-8">
-                <h1 id="profile" class="text-2xl font-semibold">Profile settings</h1>
+                <h2 id="profile" class="text-2xl font-semibold">Your details</h2>
                 <p class="mt-1 text-sm text-muted-foreground">Change the name and email on your account.</p>
 
                 @if ($saved ?? false)

@@ -1,6 +1,5 @@
 @php
-    // 'sidebar' puts a bar across the top and the menu down the left side.
-    // 'header' puts the menu in a pill across the top and has no side menu.
+    // 'sidebar' puts the menu down the left side. 'header' puts it in a bar across the top.
     // A page picks one with @extends('layouts.app-layout', ['variant' => 'header']).
     $variant = $variant ?? 'sidebar';
 
@@ -30,10 +29,9 @@
     <title>{{ $title }} - {{ _env('APP_NAME', 'Leaf MVC') }}</title>
     <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 
-    {{-- Before the page paints: follow the visitor's light or dark setting, and keep the side menu as they left it --}}
+    {{-- Follow the visitor's light or dark setting before the page paints --}}
     <script>
         document.documentElement.classList.toggle('dark', window.matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.classList.toggle('sidebar-closed', localStorage.getItem('sidebar') === 'closed');
     </script>
 
     @vite('css/app.css')
@@ -41,28 +39,38 @@
     @alpine
 </head>
 
-<body class="bg-sidebar dark:bg-background">
+<body class="bg-sidebar">
     @if ($variant === 'header')
         @include('components.layout.topbar')
 
-        <main class="mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6 sm:pt-8">
+        <main class="mx-auto w-full max-w-7xl px-4 pb-24 pt-8 sm:px-6 md:pb-16">
+            <h1 class="sr-only">{{ $title }}</h1>
+
             @yield('content')
         </main>
     @else
-        <div class="flex min-h-svh flex-col">
-            @include('components.layout.appbar')
+        @include('components.layout.sidebar')
 
-            <div class="flex flex-1">
-                @include('components.layout.sidebar')
-
-                <main class="min-w-0 flex-1">
-                    <div class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8 sm:py-10">
-                        @yield('content')
+        <div class="lg:pl-60">
+            <main class="mx-auto w-full max-w-6xl px-4 pb-24 pt-6 sm:px-8 lg:pb-12 lg:pt-10">
+                <div class="mb-8 flex items-center justify-between gap-4">
+                    <div class="flex min-w-0 items-center gap-3">
+                        <a href="/dashboard" class="shrink-0 lg:hidden" aria-label="Dashboard">
+                            <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-9">
+                        </a>
+                        <h1 class="truncate text-3xl font-semibold lg:text-4xl">{{ $title }}</h1>
                     </div>
-                </main>
-            </div>
+
+                    @include('components.layout.account-menu', ['withName' => true])
+                </div>
+
+                @yield('content')
+            </main>
         </div>
     @endif
+
+    {{-- Phones get the menu as a bar along the bottom, whichever variant is in use --}}
+    @include('components.layout.bottom-nav')
 
     @toastContainer
 </body>
