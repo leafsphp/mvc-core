@@ -8,7 +8,8 @@ class ScaffoldContactCommand extends Command
 {
     protected $signature = 'scaffold:contact
         {--s|scaffold=default : Which scaffold to use for your contact form (default/react/vue/svelte)}
-        {--corporate? : Scaffold the corporate form, which also asks for a job title and company}';
+        {--corporate? : Scaffold the corporate form, which also asks for a job title and company}
+        {--force? : Replace contact files that already exist in your app}';
     protected $description = 'Scaffold a contact form wired to leaf mail';
     protected $help = 'Create a contact page, controller and mailer';
 
@@ -64,6 +65,17 @@ class ScaffoldContactCommand extends Command
             );
         }
 
+        // files this scaffold ships that the app already has
+        $existing = $this->existingFiles($theme, $directory);
+
+        if ($this->option('force')) {
+            foreach ($existing as $file) {
+                unlink("$directory/$file");
+            }
+
+            $existing = [];
+        }
+
         \Leaf\FS\Directory::copy(
             $theme,
             getcwd(),
@@ -78,9 +90,47 @@ class ScaffoldContactCommand extends Command
             }
         }
 
+        if ($existing) {
+            $this->comment('These files already exist and were left as they are:');
+
+            foreach ($existing as $file) {
+                $this->writeln("  $file");
+            }
+
+            $this->writeln('Run the command again with <comment>--force</comment> to replace them.');
+
+            return 0;
+        }
+
         $this->info('Contact form generated successfully.');
         $this->writeln('👉  Set CONTACT_EMAIL (and your MAIL_ config) in .env, then visit <comment>/contact</comment>');
 
         return 0;
+    }
+
+    /**
+     * The scaffold's files that are already present in the app, as paths relative to the app
+     *
+     * @return array<int, string>
+     */
+    protected function existingFiles(string $theme, string $directory): array
+    {
+        $existing = [];
+
+        $files = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($theme, \FilesystemIterator::SKIP_DOTS)
+        );
+
+        foreach ($files as $file) {
+            $relative = ltrim(substr($file->getPathname(), strlen($theme)), '/\\');
+
+            if (is_file("$directory/$relative")) {
+                $existing[] = $relative;
+            }
+        }
+
+        sort($existing);
+
+        return $existing;
     }
 }
