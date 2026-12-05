@@ -18,7 +18,7 @@ const appName = import.meta.env.VITE_APP_NAME || 'Leaf MVC';
         <main class="flex flex-col px-6 py-6 sm:px-10 lg:border-r">
             <Link href="/" class="inline-flex items-center gap-2.5 self-start">
                 <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-7" />
-                <span class="font-display text-lg font-semibold tracking-tight">{{ appName }}</span>
+                <span class="font-display text-xl font-semibold tracking-tight">{{ appName }}</span>
             </Link>
 
             <div class="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
@@ -35,7 +35,7 @@ const appName = import.meta.env.VITE_APP_NAME || 'Leaf MVC';
         <aside class="hidden flex-col bg-sidebar px-10 py-6 lg:flex">
             <div class="flex justify-end">
                 <a href="https://leafphp.dev/docs/auth/" target="_blank" rel="noreferrer"
-                    class="inline-flex h-8 items-center gap-2 rounded-md border bg-background px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground">
+                    class="inline-flex h-8 items-center gap-2 rounded-md border bg-background px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
                     <BookOpen class="size-3.5" />
                     Documentation
                 </a>

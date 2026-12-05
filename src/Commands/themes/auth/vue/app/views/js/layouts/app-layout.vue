@@ -44,7 +44,7 @@ defineProps({
                             <Link href="/dashboard" class="shrink-0 lg:hidden" aria-label="Dashboard">
                                 <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-9" />
                             </Link>
-                            <h1 class="truncate text-3xl font-semibold lg:text-4xl">{{ title }}</h1>
+                            <h1 class="truncate text-3xl font-semibold">{{ title }}</h1>
                         </div>
 
                         <AccountMenu with-name />

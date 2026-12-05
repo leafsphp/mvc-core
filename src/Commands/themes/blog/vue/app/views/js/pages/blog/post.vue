@@ -41,23 +41,23 @@ const neighbour =
                     <span aria-hidden="true">&middot;</span>
                     {{ post.minutes }} min read
                 </p>
-                <h1 class="mt-3.5 text-4xl font-semibold leading-[1.15] sm:text-5xl">{{ post.title }}</h1>
+                <h1 class="mt-3.5 text-4xl font-semibold leading-[1.1] sm:text-5xl">{{ post.title }}</h1>
                 <p v-if="post.description" class="mt-3 text-lg text-muted-foreground">{{ post.description }}</p>
             </header>
 
             <!-- post.html is made on the server from the markdown file (Parsedown, safe mode) -->
-            <div class="content mt-10 px-1 text-[17px] sm:px-10" v-html="post.html"></div>
+            <div class="content mt-10 px-1 text-lg leading-[1.75] sm:px-10" v-html="post.html"></div>
         </article>
 
         <nav v-if="newer || older" class="mt-16 grid gap-4 border-t border-input pt-8 dark:border-border sm:grid-cols-2"
             aria-label="More posts">
             <Link v-if="older" :href="`/blog/${older.slug}`" :class="neighbour">
                 <span class="text-sm text-muted-foreground">Previous post</span>
-                <strong class="font-display text-lg font-semibold leading-[1.3] tracking-[-0.01em]">{{ older.title }}</strong>
+                <strong class="font-display text-xl font-semibold leading-[1.3] tracking-tight">{{ older.title }}</strong>
             </Link>
             <Link v-if="newer" :href="`/blog/${newer.slug}`" :class="[neighbour, 'sm:col-start-2 sm:text-right']">
                 <span class="text-sm text-muted-foreground">Next post</span>
-                <strong class="font-display text-lg font-semibold leading-[1.3] tracking-[-0.01em]">{{ newer.title }}</strong>
+                <strong class="font-display text-xl font-semibold leading-[1.3] tracking-tight">{{ newer.title }}</strong>
             </Link>
         </nav>
     </Layout>
@@ -75,18 +75,18 @@ const neighbour =
 .content :deep(h2),
 .content :deep(h3) {
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     line-height: 1.15;
 }
 
 .content :deep(h2) {
     margin-top: 44px;
-    font-size: 28px;
+    font-size: 30px;
 }
 
 .content :deep(h3) {
     margin-top: 36px;
-    font-size: 21px;
+    font-size: 20px;
 }
 
 .content :deep(a) {

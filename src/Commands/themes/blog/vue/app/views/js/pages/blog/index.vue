@@ -15,7 +15,7 @@ const appName = import.meta.env.VITE_APP_NAME || 'Leaf MVC';
 
 <template>
     <Layout title="Blog">
-        <h1 class="text-[44px] font-semibold leading-[1.15] sm:text-[56px]">Blog</h1>
+        <h1 class="text-5xl font-semibold leading-none sm:text-6xl">Blog</h1>
         <p class="mt-3 text-lg text-muted-foreground">News and notes from the {{ appName }} team.</p>
 
         <p v-if="posts.length === 0"
@@ -28,7 +28,7 @@ const appName = import.meta.env.VITE_APP_NAME || 'Leaf MVC';
                 <Link :href="`/blog/${post.slug}`"
                     class="group block rounded-[18px] border border-input bg-card p-7 transition-colors hover:border-primary dark:border-border dark:bg-white/[0.04] dark:hover:border-primary">
                     <time class="text-sm text-muted-foreground" :datetime="post.date">{{ formatPostDate(post.date) }}</time>
-                    <h2 class="mt-2 text-[26px] font-semibold leading-[1.15]">{{ post.title }}</h2>
+                    <h2 class="mt-2 text-2xl font-semibold leading-[1.15]">{{ post.title }}</h2>
                     <p v-if="post.description" class="mt-2 text-muted-foreground">{{ post.description }}</p>
                     <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-link">
                         Read post

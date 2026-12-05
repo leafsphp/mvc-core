@@ -29,12 +29,12 @@ const currentPath = computed(() => page.url.split(/[?#]/)[0]);
         The legal pages are set to look like the landing page: the same bar, colours and footer.
         The colours come from the app theme in app/views/css/app.css.
     -->
-    <div class="min-h-svh bg-background leading-[1.75] text-foreground">
+    <div class="min-h-svh bg-background leading-[1.6] text-foreground">
         <Head :title="title" />
 
         <header class="sticky top-0 z-10 border-b bg-background/85 backdrop-blur-md">
             <div class="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:gap-8 sm:px-6">
-                <a href="/" class="flex items-center gap-2.5 font-display text-xl font-semibold tracking-[-0.02em]">
+                <a href="/" class="flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight">
                     <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-8" />
                     <span>{{ appName }}</span>
                 </a>
@@ -56,25 +56,25 @@ const currentPath = computed(() => page.url.split(/[?#]/)[0]);
 
         <div class="border-b pb-16 pt-10">
             <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
-                <p class="flex gap-2.5 text-[15px] text-muted-foreground">
+                <p class="flex gap-2.5 text-sm text-muted-foreground">
                     <span>Legal</span>
                     <span class="opacity-50" aria-hidden="true">/</span>
                     <span>{{ title }}</span>
                 </p>
-                <h1 class="mt-6 text-[40px] font-medium leading-[1.15] tracking-[-0.02em] sm:text-[56px]">{{ title }}</h1>
+                <h1 class="mt-6 text-5xl font-semibold leading-none tracking-tight sm:text-6xl">{{ title }}</h1>
             </div>
         </div>
 
         <main class="pb-28 pt-16">
             <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
-                <p class="inline-flex h-10 items-center rounded-md border px-4 text-[15px]">Last updated {{ updated }}</p>
+                <p class="inline-flex h-10 items-center rounded-md border px-4 text-sm">Last updated {{ updated }}</p>
 
                 <div>
                     <p class="mt-8 text-lg leading-[1.75]">{{ lead }}</p>
 
                     <section v-for="(section, index) in sections" :id="section.id" :key="section.id"
                         class="mt-16 scroll-mt-[88px]">
-                        <h2 class="text-[30px] font-normal leading-[1.15] tracking-[-0.02em]">{{ index + 1 }}. {{ section.title }}</h2>
+                        <h2 class="text-3xl font-semibold leading-[1.15] tracking-tight">{{ index + 1 }}. {{ section.title }}</h2>
 
                         <!-- The text can hold HTML, such as a link -->
                         <p class="mt-5 text-lg leading-[1.75] text-foreground/80 [&_a]:underline [&_a]:underline-offset-[3px]" v-html="section.text"></p>
@@ -85,8 +85,8 @@ const currentPath = computed(() => page.url.split(/[?#]/)[0]);
 
         <footer class="border-t">
             <div
-                class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 py-8 text-sm leading-[1.75] text-muted-foreground sm:px-6">
-                <a href="/" class="flex items-center gap-2.5 font-display text-base font-semibold tracking-[-0.02em] text-foreground">
+                class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 py-8 text-sm leading-[1.6] text-muted-foreground sm:px-6">
+                <a href="/" class="flex items-center gap-2.5 font-display text-base font-semibold tracking-tight text-foreground">
                     <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-6" />
                     <span>{{ appName }}</span>
                 </a>

@@ -34,7 +34,7 @@ const submit = () => {
                 v-model="form.email"
                 :aria-invalid="form.errors.email ? 'true' : undefined"
                 :aria-describedby="form.errors.email ? 'email-error' : undefined"
-                class="h-10 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground/70" />
+                class="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/70" />
 
             <button type="submit" :disabled="form.processing"
                 class="inline-flex h-10 shrink-0 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-60">

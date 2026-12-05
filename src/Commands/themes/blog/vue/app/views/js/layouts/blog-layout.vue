@@ -18,14 +18,14 @@ const year = new Date().getFullYear();
 
 <template>
     <!-- The colours come from the app theme in app/views/css/app.css -->
-    <div class="min-h-svh bg-sidebar leading-[1.7]">
+    <div class="min-h-svh bg-sidebar leading-[1.6]">
         <Head :title="title">
             <meta v-if="description" head-key="description" name="description" :content="description" />
         </Head>
 
         <div class="mx-auto flex min-h-svh max-w-[760px] flex-col px-6">
             <header class="flex items-center justify-between gap-4 py-6">
-                <a href="/" class="flex items-center gap-2.5 font-display text-xl font-semibold tracking-[-0.02em]">
+                <a href="/" class="flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight">
                     <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-8" />
                     <span>{{ appName }}</span>
                 </a>
