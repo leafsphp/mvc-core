@@ -1,31 +1,194 @@
 <script>
-    const { post } = $props();
+    import { Link } from "@inertiajs/svelte";
+
+    import BlogLayout from "@/layouts/blog-layout.svelte";
+    import { formatDate } from "@/utils/format-date";
+
+    const { post, newer = null, older = null } = $props();
+
+    const neighbour =
+        "grid gap-1 rounded-lg border border-input bg-card px-[22px] py-5 transition-colors hover:border-primary dark:border-border dark:bg-white/[0.04] dark:hover:border-primary";
 </script>
 
-<svelte:head>
-    <title>{post.title}</title>
-</svelte:head>
-
-<div class="min-h-screen bg-stone-50 text-stone-950 dark:bg-stone-950 dark:text-stone-50">
-    <div class="max-w-2xl mx-auto px-6 py-14 leading-relaxed">
-        <a
-            href="/blog"
-            class="inline-block mb-7 text-sm text-stone-600 dark:text-stone-400 no-underline hover:text-[#E8753A] dark:hover:text-[#E8753A] transition-colors"
+<BlogLayout title={post.title} description={post.description}>
+    <Link
+        href="/blog"
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+    >
+        <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
         >
-            &larr; All posts
-        </a>
-        <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-stone-600 dark:text-stone-400">
-            <span class="opacity-50">//</span> blog
-        </p>
-        <h1 class="text-3xl font-bold mt-2 mb-1.5 tracking-tight">{post.title}</h1>
-        <span class="font-mono text-xs text-stone-600 dark:text-stone-400">
-            {post.date}
-        </span>
+            <path d="M19 12H5"></path>
+            <path d="m11 18-6-6 6-6"></path>
+        </svg>
+        All posts
+    </Link>
 
-        <div
-            class="post-content mt-9 [&_h2]:text-[22px] [&_h2]:font-bold [&_h2]:mt-8 [&_h2]:mb-3 [&_p]:my-4 [&_code]:font-mono [&_code]:text-[0.85em] [&_code]:bg-[#E8753A]/10 [&_code]:px-1.5 [&_code]:py-0.5 [&_pre]:bg-stone-900 [&_pre]:text-stone-100 [&_pre]:p-4 [&_pre]:overflow-x-auto [&_pre]:my-5 [&_pre_code]:bg-transparent [&_pre_code]:p-0"
+    <article>
+        <header
+            class="mt-6 rounded-xl bg-primary/10 px-7 py-8 dark:bg-primary/[0.14] sm:px-10 sm:py-11"
         >
+            <p class="flex flex-wrap gap-2 text-sm font-medium text-link">
+                <time datetime={post.date}>{formatDate(post.date)}</time>
+                <span aria-hidden="true">&middot;</span>
+                {post.minutes} min read
+            </p>
+            <h1
+                class="mt-3.5 text-4xl font-semibold leading-[1.15] sm:text-5xl sm:leading-[1.15]"
+            >
+                {post.title}
+            </h1>
+            {#if post.description}
+                <p class="mt-3 text-lg text-muted-foreground">
+                    {post.description}
+                </p>
+            {/if}
+        </header>
+
+        <div class="content mt-10 px-1 text-[17px] sm:px-10">
             {@html post.html}
         </div>
-    </div>
-</div>
+    </article>
+
+    {#if newer || older}
+        <nav
+            class="mt-16 grid gap-4 border-t border-input pt-8 dark:border-border sm:grid-cols-2"
+            aria-label="More posts"
+        >
+            {#if older}
+                <Link class={neighbour} href={`/blog/${older.slug}`}>
+                    <span class="text-sm text-muted-foreground"
+                        >Previous post</span
+                    >
+                    <strong
+                        class="font-display text-lg font-semibold leading-[1.3] tracking-[-0.01em]"
+                        >{older.title}</strong
+                    >
+                </Link>
+            {/if}
+            {#if newer}
+                <Link
+                    class="{neighbour} sm:col-start-2 sm:text-right"
+                    href={`/blog/${newer.slug}`}
+                >
+                    <span class="text-sm text-muted-foreground">Next post</span>
+                    <strong
+                        class="font-display text-lg font-semibold leading-[1.3] tracking-[-0.01em]"
+                        >{newer.title}</strong
+                    >
+                </Link>
+            {/if}
+        </nav>
+    {/if}
+</BlogLayout>
+
+<!--
+    The post body is HTML made from your markdown, so it is styled here by tag.
+    The colours are the theme variables from app/views/css/app.css.
+-->
+<style>
+    .content {
+        --tint: color-mix(in srgb, var(--primary) 10%, transparent);
+        --line: var(--input);
+    }
+
+    :global(.dark) .content {
+        --tint: color-mix(in srgb, var(--primary) 14%, transparent);
+        --line: var(--border);
+    }
+
+    .content > :global(* + *) {
+        margin-top: 20px;
+    }
+
+    .content :global(h2) {
+        margin-top: 44px;
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.15;
+    }
+
+    .content :global(h3) {
+        margin-top: 36px;
+        font-size: 21px;
+        font-weight: 600;
+        line-height: 1.15;
+    }
+
+    .content :global(a) {
+        color: var(--link);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .content :global(ul),
+    .content :global(ol) {
+        padding-left: 24px;
+    }
+
+    .content :global(ul) {
+        list-style: disc;
+    }
+
+    .content :global(ol) {
+        list-style: decimal;
+    }
+
+    .content :global(li + li) {
+        margin-top: 6px;
+    }
+
+    .content :global(img) {
+        max-width: 100%;
+        height: auto;
+        border-radius: 14px;
+    }
+
+    .content :global(blockquote) {
+        padding-left: 20px;
+        border-left: 3px solid var(--primary);
+        color: var(--muted-foreground);
+    }
+
+    .content :global(hr) {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 40px 0;
+    }
+
+    .content :global(code) {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+            monospace;
+        font-size: 0.86em;
+        background: var(--tint);
+        color: var(--link);
+        padding: 2px 6px;
+        border-radius: 6px;
+    }
+
+    .content :global(pre) {
+        background: #120e0b;
+        color: #f7f4ef;
+        padding: 20px 22px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        overflow-x: auto;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .content :global(pre code) {
+        background: none;
+        color: inherit;
+        padding: 0;
+        font-size: inherit;
+    }
+</style>
