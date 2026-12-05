@@ -45,7 +45,7 @@
                                 class="size-9"
                             />
                         </Link>
-                        <h1 class="truncate text-3xl font-semibold lg:text-4xl">
+                        <h1 class="truncate text-3xl font-semibold">
                             {title}
                         </h1>
                     </div>

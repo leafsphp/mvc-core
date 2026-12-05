@@ -42,7 +42,7 @@
                 {post.minutes} min read
             </p>
             <h1
-                class="mt-3.5 text-4xl font-semibold leading-[1.15] sm:text-5xl sm:leading-[1.15]"
+                class="mt-3.5 text-4xl font-semibold leading-[1.1] sm:text-5xl sm:leading-[1.1]"
             >
                 {post.title}
             </h1>
@@ -53,7 +53,7 @@
             {/if}
         </header>
 
-        <div class="content mt-10 px-1 text-[17px] sm:px-10">
+        <div class="content mt-10 px-1 text-lg leading-[1.75] sm:px-10">
             {@html post.html}
         </div>
     </article>
@@ -69,7 +69,7 @@
                         >Previous post</span
                     >
                     <strong
-                        class="font-display text-lg font-semibold leading-[1.3] tracking-[-0.01em]"
+                        class="font-display text-xl font-semibold leading-[1.3] tracking-tight"
                         >{older.title}</strong
                     >
                 </Link>
@@ -81,7 +81,7 @@
                 >
                     <span class="text-sm text-muted-foreground">Next post</span>
                     <strong
-                        class="font-display text-lg font-semibold leading-[1.3] tracking-[-0.01em]"
+                        class="font-display text-xl font-semibold leading-[1.3] tracking-tight"
                         >{newer.title}</strong
                     >
                 </Link>
@@ -111,14 +111,14 @@
 
     .content :global(h2) {
         margin-top: 44px;
-        font-size: 28px;
+        font-size: 30px;
         font-weight: 600;
         line-height: 1.15;
     }
 
     .content :global(h3) {
         margin-top: 36px;
-        font-size: 21px;
+        font-size: 20px;
         font-weight: 600;
         line-height: 1.15;
     }

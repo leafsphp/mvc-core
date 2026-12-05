@@ -114,7 +114,7 @@
                 >
                 <Link
                     href="/settings/profile"
-                    class="inline-flex h-8 items-center rounded-md border border-input px-3 text-[13px] font-medium transition-colors hover:border-foreground/30"
+                    class="inline-flex h-8 items-center rounded-md border border-input px-3 text-sm font-medium transition-colors hover:border-foreground/30"
                 >
                     Edit profile
                 </Link>

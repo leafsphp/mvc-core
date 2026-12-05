@@ -19,7 +19,7 @@
                 alt=""
                 class="size-7"
             />
-            <span class="font-display text-lg font-semibold tracking-tight"
+            <span class="font-display text-xl font-semibold tracking-tight"
                 >{appName}</span
             >
         </Link>
@@ -43,7 +43,7 @@
                 href="https://leafphp.dev/docs/auth/"
                 target="_blank"
                 rel="noreferrer"
-                class="inline-flex h-8 items-center gap-2 rounded-md border bg-background px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                class="inline-flex h-8 items-center gap-2 rounded-md border bg-background px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
                 <BookOpen class="size-3.5" />
                 Documentation

@@ -32,12 +32,12 @@
 
     // The look of the form controls. The colours come from the app theme in app/views/css/app.css.
     const control =
-        "w-full rounded-md border border-input bg-card px-3 text-[15px] transition-colors hover:border-muted-foreground focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary/10 aria-invalid:border-destructive dark:bg-white/[0.04] dark:focus-visible:outline-primary/[0.14]";
+        "w-full rounded-md border border-input bg-card px-3 text-sm transition-colors hover:border-muted-foreground focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary/10 aria-invalid:border-destructive dark:bg-white/[0.04] dark:focus-visible:outline-primary/[0.14]";
     const input = `${control} h-[46px]`;
     const textarea = `${control} min-h-[140px] resize-y py-3`;
     const label = "flex items-baseline justify-between gap-2 text-sm font-medium";
-    const errorText = "text-[13px] text-destructive";
-    const hint = "text-[13px] text-muted-foreground";
+    const errorText = "text-sm text-destructive";
+    const hint = "text-sm text-muted-foreground";
 </script>
 
 <svelte:head>
@@ -68,7 +68,7 @@
             >
                 <div>
                     <h1
-                        class="text-5xl font-semibold leading-[1.1] sm:text-[64px] sm:leading-[1.1]"
+                        class="text-5xl font-semibold leading-none sm:text-6xl sm:leading-none"
                     >
                         Talk to our team
                     </h1>
@@ -85,7 +85,7 @@
                         >
                         <a
                             href={`mailto:${contactEmail}`}
-                            class="group mt-1.5 inline-flex items-center gap-2 font-display text-[22px] font-semibold tracking-[-0.01em] [overflow-wrap:anywhere]"
+                            class="group mt-1.5 inline-flex items-center gap-2 font-display text-2xl font-semibold tracking-tight [overflow-wrap:anywhere]"
                         >
                             {contactEmail}
                             <svg
@@ -132,7 +132,7 @@
                                 <path d="M20 6 9 17l-5-5"></path>
                             </svg>
                         </span>
-                        <h2 class="mt-5 text-[28px] font-semibold leading-[1.1]">
+                        <h2 class="mt-5 text-3xl font-semibold leading-[1.15]">
                             Message sent
                         </h2>
                         <p class="mx-auto mb-6 mt-2 max-w-[22rem] text-muted-foreground">
@@ -141,7 +141,7 @@
                         </p>
                         <Link
                             href="/contact"
-                            class="inline-flex h-[46px] items-center justify-center rounded-md border border-input px-[22px] text-[15px] font-semibold transition-colors hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link dark:hover:bg-primary/[0.14]"
+                            class="inline-flex h-[46px] items-center justify-center rounded-md border border-input px-[22px] text-sm font-semibold transition-colors hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link dark:hover:bg-primary/[0.14]"
                         >
                             Send another message
                         </Link>
@@ -218,7 +218,7 @@
                                 <div class="grid content-start gap-2">
                                     <label for="job_title" class={label}>
                                         Job title
-                                        <span class="text-[13px] font-normal text-muted-foreground">Optional</span>
+                                        <span class="text-sm font-normal text-muted-foreground">Optional</span>
                                     </label>
                                     <input
                                         id="job_title"
@@ -289,7 +289,7 @@
                             <button
                                 type="submit"
                                 disabled={$form.processing}
-                                class="inline-flex h-[46px] cursor-pointer items-center justify-center rounded-md bg-primary px-[22px] text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-[#d4652e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:pointer-events-none disabled:opacity-50"
+                                class="inline-flex h-[46px] cursor-pointer items-center justify-center rounded-md bg-primary px-[22px] text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#d4652e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link disabled:pointer-events-none disabled:opacity-50"
                             >
                                 Send message
                             </button>

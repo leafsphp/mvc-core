@@ -18,7 +18,7 @@
     The blog's header and footer. The colours come from the app theme
     in app/views/css/app.css, so the blog follows the rest of your app.
 -->
-<div class="bg-sidebar leading-[1.7] text-foreground">
+<div class="bg-sidebar leading-[1.6] text-foreground">
     <div class="mx-auto flex min-h-svh max-w-[760px] flex-col px-6">
         <header class="flex items-center justify-between gap-4 py-6">
             <Link

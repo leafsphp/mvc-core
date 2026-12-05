@@ -5,7 +5,7 @@
 </script>
 
 {#if message}
-    <p class={cn("text-[13px] text-destructive", className)} {...props}>
+    <p class={cn("text-sm text-destructive", className)} {...props}>
         {message}
     </p>
 {/if}

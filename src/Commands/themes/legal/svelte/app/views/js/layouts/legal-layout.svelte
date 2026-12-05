@@ -22,14 +22,14 @@
     The legal pages are set to look like the landing page: the same bar, colours and footer.
     The colours come from the app theme in app/views/css/app.css, so these pages follow the rest of your app.
 -->
-<div class="bg-background leading-[1.75] text-foreground">
+<div class="bg-background leading-[1.6] text-foreground">
     <header
         class="sticky top-0 z-10 border-b border-border bg-background/85 backdrop-blur-md"
     >
         <div class="{wrap} flex h-16 items-center gap-3 sm:gap-8">
             <Link
                 href="/"
-                class="flex items-center gap-2.5 font-display text-xl font-semibold tracking-[-0.02em]"
+                class="flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight"
             >
                 <img
                     src="https://leafphp.dev/logo-circle.png"
@@ -67,13 +67,13 @@
 
     <div class="border-b border-border pb-16 pt-10">
         <div class={wrap}>
-            <p class="flex gap-2.5 text-[15px] text-muted-foreground">
+            <p class="flex gap-2.5 text-sm text-muted-foreground">
                 <span>Legal</span>
                 <span class="opacity-50" aria-hidden="true">/</span>
                 <span>{title}</span>
             </p>
             <h1
-                class="mt-6 text-[40px] font-medium leading-[1.15] tracking-[-0.02em] sm:text-[56px]"
+                class="mt-6 text-[48px] font-semibold leading-none tracking-tight sm:text-[60px]"
             >
                 {title}
             </h1>
@@ -83,7 +83,7 @@
     <main class="pb-28 pt-16">
         <div class={wrap}>
             <p
-                class="inline-flex h-10 items-center rounded-[10px] border border-border px-4 text-[15px]"
+                class="inline-flex h-10 items-center rounded-[10px] border border-border px-4 text-sm"
             >
                 Last updated {updated}
             </p>
@@ -94,7 +94,7 @@
                 <div>
                     {#each sections as section, index (section.id)}
                         <section id={section.id} class="mt-16 scroll-mt-[88px]">
-                            <h2 class="text-[30px] font-normal leading-[1.15] tracking-[-0.02em]">
+                            <h2 class="text-3xl font-semibold leading-[1.15] tracking-tight">
                                 {index + 1}. {section.title}
                             </h2>
                             <p class="mt-5 text-lg leading-[1.75] text-foreground/80 [&_a]:underline [&_a]:underline-offset-[3px]">
@@ -113,7 +113,7 @@
         >
             <Link
                 href="/"
-                class="flex items-center gap-2.5 font-display text-base font-semibold tracking-[-0.02em] text-foreground"
+                class="flex items-center gap-2.5 font-display text-base font-semibold tracking-tight text-foreground"
             >
                 <img
                     src="https://leafphp.dev/logo-circle.png"

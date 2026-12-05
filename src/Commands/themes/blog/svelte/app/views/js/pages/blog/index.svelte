@@ -10,7 +10,7 @@
 </script>
 
 <BlogLayout title="Blog">
-    <h1 class="text-[44px] font-semibold leading-[1.15] sm:text-[56px]">Blog</h1>
+    <h1 class="text-[48px] font-semibold leading-none sm:text-[60px]">Blog</h1>
     <p class="mt-3 text-lg text-muted-foreground">
         News and notes from the {appName} team.
     </p>
@@ -33,7 +33,7 @@
                             class="text-sm text-muted-foreground"
                             datetime={post.date}>{formatDate(post.date)}</time
                         >
-                        <h2 class="mt-2 text-[26px] font-semibold leading-[1.15]">
+                        <h2 class="mt-2 text-2xl font-semibold leading-[1.15]">
                             {post.title}
                         </h2>
                         {#if post.description}
