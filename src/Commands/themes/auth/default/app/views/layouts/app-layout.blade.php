@@ -17,20 +17,12 @@
     @alpine
 </head>
 
-<body>
-    {{-- The sidebar is a slim rail of icons that opens to show labels. The choice is remembered. --}}
-    <div class="flex min-h-svh flex-col" x-data="{ expanded: localStorage.getItem('sidebar') === 'open' }"
-        x-init="$watch('expanded', (value) => localStorage.setItem('sidebar', value ? 'open' : 'closed'))">
-        @include('components.layout.topbar')
+<body class="bg-sidebar dark:bg-background">
+    @include('components.layout.topbar')
 
-        <div class="flex flex-1">
-            @include('components.layout.sidebar')
-
-            <main class="min-w-0 flex-1">
-                @yield('content')
-            </main>
-        </div>
-    </div>
+    <main class="mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6 sm:pt-8">
+        @yield('content')
+    </main>
 
     @toastContainer
 </body>

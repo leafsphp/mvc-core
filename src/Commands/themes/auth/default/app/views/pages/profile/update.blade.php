@@ -1,21 +1,13 @@
 @extends('layouts.app-layout', [
     'title' => 'Profile settings',
-    'breadcrumbs' => [
-        [
-            'title' => 'Profile settings',
-            'href' => '/settings/profile',
-        ],
-    ],
 ])
 
 @section('content')
-    <div class="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 md:px-8 md:py-12">
-        @include('components.shared.heading-small', [
-            'title' => 'Update profile',
-            'description' => 'Update your account information.',
-        ])
+    <section class="mx-auto max-w-xl rounded-xl border bg-card p-6 dark:bg-sidebar sm:p-8">
+        <h1 class="text-2xl font-semibold">Profile</h1>
+        <p class="mt-1 text-sm text-muted-foreground">Update your account information.</p>
 
-        <form action="/settings/profile" method="post" class="grid max-w-xl gap-5">
+        <form action="/settings/profile" method="post" class="mt-8 grid gap-5">
             @csrf
             @method('patch')
 
@@ -43,5 +35,5 @@
                 </button>
             </div>
         </form>
-    </div>
+    </section>
 @endsection
