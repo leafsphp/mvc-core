@@ -20,10 +20,10 @@ description: One line that shows on the blog page.
 
 The post then appears at `/blog/my-post`. There is no database and no admin panel. Posts are files you commit with your code.
 
-## What markdown gives you
+## Where things live
 
-- Headings, lists and links
-- `inline code` and fenced code blocks
-- Images and quotes
+- `app/blog` holds the posts
+- `app/views/pages/blog` holds the two pages
+- `app/views/layouts/blog.blade.php` holds the header, footer and styles
 
 > The newest post always sits at the top of the blog page.

@@ -15,7 +15,11 @@
 
     <article>
         <header class="article-head">
-            <time class="muted small" datetime="{{ $post['date'] }}">{{ date('j F Y', strtotime($post['date'])) }}</time>
+            <p class="meta">
+                <time datetime="{{ $post['date'] }}">{{ date('j F Y', strtotime($post['date'])) }}</time>
+                <span aria-hidden="true">&middot;</span>
+                {{ $post['minutes'] }} min read
+            </p>
             <h1 class="title">{{ $post['title'] }}</h1>
             @if ($post['description'])
                 <p class="lead">{{ $post['description'] }}</p>
@@ -24,4 +28,21 @@
 
         <div class="content">{!! $post['html'] !!}</div>
     </article>
+
+    @if ($newer || $older)
+        <nav class="neighbours" aria-label="More posts">
+            @if ($older)
+                <a class="neighbour" href="/blog/{{ $older['slug'] }}">
+                    <span class="muted small">Previous post</span>
+                    <strong>{{ $older['title'] }}</strong>
+                </a>
+            @endif
+            @if ($newer)
+                <a class="neighbour next" href="/blog/{{ $newer['slug'] }}">
+                    <span class="muted small">Next post</span>
+                    <strong>{{ $newer['title'] }}</strong>
+                </a>
+            @endif
+        </nav>
+    @endif
 @endsection

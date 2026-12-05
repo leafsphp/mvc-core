@@ -65,11 +65,14 @@
 
         .back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--muted); transition: color .15s; }
         .back:hover { color: var(--text); }
-        .article-head { margin-top: 32px; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
-        .article-head .title { margin-top: 12px; font-size: 38px; }
+        .article-head { margin-top: 24px; padding: 32px 28px; border-radius: 18px; background: var(--tint); }
+        @media (min-width: 640px) { .article-head { padding: 44px 40px; } }
+        .article-head .meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 500; color: var(--link); }
+        .article-head .title { margin-top: 14px; font-size: 36px; }
         @media (min-width: 640px) { .article-head .title { font-size: 48px; } }
 
-        .content { margin-top: 36px; font-size: 17px; }
+        .content { margin-top: 40px; padding: 0 4px; font-size: 17px; }
+        @media (min-width: 640px) { .content { padding: 0 40px; } }
         .content > * + * { margin-top: 20px; }
         .content h2 { margin-top: 44px; font-size: 28px; font-weight: 600; }
         .content h3 { margin-top: 36px; font-size: 21px; font-weight: 600; }
@@ -82,6 +85,13 @@
         .content code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.86em; background: var(--tint); color: var(--link); padding: 2px 6px; border-radius: 6px; }
         .content pre { background: var(--ink); color: var(--on-ink); padding: 20px 22px; border-radius: 14px; border: 1px solid var(--line); overflow-x: auto; font-size: 14px; line-height: 1.7; }
         .content pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+        .neighbours { display: grid; gap: 16px; margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
+        @media (min-width: 640px) { .neighbours { grid-template-columns: 1fr 1fr; } }
+        .neighbour { display: grid; gap: 4px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); transition: border-color .15s; }
+        .neighbour:hover { border-color: var(--flame); }
+        .neighbour strong { font-family: "Bricolage Grotesque", sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+        @media (min-width: 640px) { .neighbour.next { grid-column: 2; text-align: right; } }
 
         footer { padding: 24px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
     </style>
