@@ -22,78 +22,89 @@ const pages = [
 
 const page = usePage();
 const currentPath = computed(() => page.url.split(/[?#]/)[0]);
-
-// 1 becomes 01
-const number = (index) => String(index + 1).padStart(2, '0');
 </script>
 
 <template>
     <!--
-        The legal pages are plain on purpose: black, white and grey, set like a document.
-        They use their own fixed colours instead of the app theme. Change the values here to restyle them.
+        The legal pages are set to look like the landing page: the same bar, colours and footer.
+        The colours come from the app theme in app/views/css/app.css.
     -->
-    <div
-        class="min-h-svh bg-[var(--page)] leading-[1.75] text-[var(--text)] [--box:#fafafa] [--line:#e7e7e7] [--muted:#6b6b6b] [--page:#ffffff] [--text:#111111] dark:[--box:#161616] dark:[--line:#272727] dark:[--muted:#9b9b9b] dark:[--page:#0f0f0f] dark:[--text:#ededed]">
+    <div class="min-h-svh bg-background leading-[1.75] text-foreground">
         <Head :title="title" />
 
-        <div class="mx-auto flex min-h-svh max-w-[760px] flex-col px-6">
-            <header class="flex items-center justify-between gap-4 border-b border-[var(--line)] py-6">
-                <a href="/" class="flex items-center gap-2.5 font-display text-lg font-semibold tracking-[-0.02em]">
-                    <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-7" />
+        <header class="sticky top-0 z-10 border-b bg-background/85 backdrop-blur-md">
+            <div class="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:gap-8 sm:px-6">
+                <a href="/" class="flex items-center gap-2.5 font-display text-xl font-semibold tracking-[-0.02em]">
+                    <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-8" />
                     <span>{{ appName }}</span>
                 </a>
 
-                <nav class="flex gap-5 text-sm" aria-label="Legal pages">
+                <nav class="flex gap-1" aria-label="Legal pages">
                     <Link v-for="item in pages" :key="item.href" :href="item.href"
                         :aria-current="currentPath === item.href ? 'page' : undefined"
-                        class="border-b border-transparent py-1 text-[var(--muted)] transition-colors hover:text-[var(--text)] aria-[current=page]:border-[var(--text)] aria-[current=page]:text-[var(--text)]">
+                        class="inline-flex h-9 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:text-foreground">
                         {{ item.label }}
                     </Link>
                 </nav>
-            </header>
 
-            <main class="flex-1 pb-24 pt-16">
-                <p class="text-sm text-[var(--muted)]">Last updated {{ updated }}</p>
-                <h1 class="mt-2.5 text-[44px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[56px]">{{ title }}</h1>
-                <p class="mt-5 text-[19px] leading-[1.6] text-[var(--muted)]">{{ lead }}</p>
+                <a href="/"
+                    class="ml-auto hidden h-9 items-center whitespace-nowrap rounded-md bg-foreground px-4 text-sm font-semibold text-background transition-opacity hover:opacity-85 sm:inline-flex">
+                    Back to home
+                </a>
+            </div>
+        </header>
 
-                <nav class="mt-12 border-y border-[var(--line)] py-6" aria-label="On this page">
-                    <ol class="grid gap-x-8 gap-y-1.5 text-[15px] sm:grid-cols-2">
-                        <li v-for="(section, index) in sections" :key="section.id">
-                            <a :href="`#${section.id}`" class="flex gap-3 text-[var(--muted)] transition-colors hover:text-[var(--text)]">
-                                <span class="tabular-nums" aria-hidden="true">{{ number(index) }}</span>
-                                {{ section.title }}
-                            </a>
-                        </li>
-                    </ol>
-                </nav>
+        <div class="border-b pb-16 pt-10">
+            <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+                <p class="flex gap-2.5 text-[15px] text-muted-foreground">
+                    <span>Legal</span>
+                    <span class="opacity-50" aria-hidden="true">/</span>
+                    <span>{{ title }}</span>
+                </p>
+                <h1 class="mt-6 text-[40px] font-medium leading-[1.15] tracking-[-0.02em] sm:text-[56px]">{{ title }}</h1>
+            </div>
+        </div>
 
-                <div class="mt-14 grid gap-12">
-                    <section v-for="(section, index) in sections" :id="section.id" :key="section.id" class="scroll-mt-6">
-                        <h2 class="flex gap-3.5 text-2xl font-semibold leading-[1.15] tracking-[-0.02em]">
-                            <span class="font-normal tabular-nums text-[var(--muted)]" aria-hidden="true">{{ number(index) }}</span>
-                            {{ section.title }}
-                        </h2>
+        <main class="pb-28 pt-16">
+            <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+                <p class="inline-flex h-10 items-center rounded-md border px-4 text-[15px]">Last updated {{ updated }}</p>
+
+                <div class="max-w-4xl">
+                    <p class="mt-8 text-lg leading-[1.75]">{{ lead }}</p>
+
+                    <section v-for="section in sections" :id="section.id" :key="section.id" class="mt-12 scroll-mt-[88px]">
+                        <h2 class="text-[26px] font-medium leading-[1.15] tracking-[-0.02em]">{{ section.title }}</h2>
 
                         <!-- A section you still need to write. Remove todo: true from the section once you have. -->
-                        <div v-if="section.todo" class="mt-3.5 rounded-lg border border-dashed border-[var(--muted)] bg-[var(--box)] px-[18px] py-4">
-                            <strong class="block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--muted)]">To write</strong>
+                        <div v-if="section.todo" class="mt-3.5 rounded-md border border-dashed border-muted-foreground px-[18px] py-4">
+                            <strong class="block text-xs font-semibold uppercase leading-[1.75] tracking-[0.06em] text-muted-foreground">
+                                To write
+                            </strong>
                             <p class="mt-1.5">{{ section.text }}</p>
                         </div>
 
                         <!-- A written section can hold HTML, such as a link -->
-                        <p v-else class="mt-3 text-[17px] [&_a]:underline [&_a]:underline-offset-[3px]" v-html="section.text"></p>
+                        <p v-else
+                            class="mt-3 text-[17px] text-muted-foreground [&_a]:text-link [&_a]:underline [&_a]:underline-offset-[3px]"
+                            v-html="section.text"></p>
                     </section>
                 </div>
-            </main>
+            </div>
+        </main>
 
-            <footer class="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-[var(--line)] py-6 text-sm text-[var(--muted)]">
-                <span>&copy; {{ year }} {{ appName }}</span>
-                <nav class="flex gap-5" aria-label="Legal">
-                    <Link href="/privacy" class="transition-colors hover:text-[var(--text)]">Privacy</Link>
-                    <Link href="/terms" class="transition-colors hover:text-[var(--text)]">Terms</Link>
+        <footer class="border-t">
+            <div
+                class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 py-8 text-sm leading-[1.75] text-muted-foreground sm:px-6">
+                <a href="/" class="flex items-center gap-2.5 font-display text-base font-semibold tracking-[-0.02em] text-foreground">
+                    <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-6" />
+                    <span>{{ appName }}</span>
+                </a>
+                <nav class="flex gap-6" aria-label="Legal">
+                    <Link href="/privacy" class="transition-colors hover:text-foreground">Privacy</Link>
+                    <Link href="/terms" class="transition-colors hover:text-foreground">Terms</Link>
                 </nav>
-            </footer>
-        </div>
+                <span>&copy; {{ year }} {{ appName }}</span>
+            </div>
+        </footer>
     </div>
 </template>
