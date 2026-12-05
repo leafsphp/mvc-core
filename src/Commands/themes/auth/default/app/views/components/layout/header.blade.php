@@ -3,7 +3,7 @@
         [
             'link' => '/dashboard',
             'name' => 'Dashboard',
-            'icon' => '<svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            'icon' => '<svg class="size-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path>
@@ -14,7 +14,7 @@
         [
             'link' => '#',
             'name' => 'Pages',
-            'icon' => '<svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            'icon' => '<svg class="size-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M17 14v6m-3-3h6M6 10h2a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v2a2 2 0 002 2zm10 0h2a2 2 0 002-2V6a2 2 0 00-2-2h-2a2 2 0 00-2 2v2a2 2 0 002 2zM6 20h2a2 2 0 002-2v-2a2 2 0 00-2-2H6a2 2 0 00-2 2v2a2 2 0 002 2z">
@@ -22,6 +22,8 @@
                     </svg>',
         ],
     ];
+
+    $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 @endphp
 
 <div class="group peer hidden md:block" :data-state="sidebar.open ? 'expanded' : 'collapsed'" :data-collapsible="sidebar.open ? '' : 'icon'"
@@ -40,7 +42,8 @@
                             data-size="lg" data-active="false"
                             class="peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left outline-none ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:!size-8 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground h-12 text-sm group-data-[collapsible=icon]:!p-0"
                             href="/dashboard">
-                            LOGO
+                            <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-8 shrink-0">
+                            <span class="font-display text-base font-semibold">{{ _env('APP_NAME', 'Leaf MVC') }}</span>
                         </a></li>
                 </ul>
             </div>
@@ -53,7 +56,8 @@
                     <ul data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-1">
                         @foreach ($sidebarLinks as $sidebarLink)
                             <li data-sidebar="menu-item" class="group/menu-item relative">
-                                <a data-sidebar="menu-button" data-size="default" data-active="true"
+                                <a data-sidebar="menu-button" data-size="default"
+                                    data-active="{{ $currentPath === $sidebarLink['link'] ? 'true' : 'false' }}"
                                     class="peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left outline-none ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:!size-8 group-data-[collapsible=icon]:!p-2 [&>span:last-child]:truncate ![&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground h-8 text-sm"
                                     href="{{ $sidebarLink['link'] }}">
                                     {!! $sidebarLink['icon'] !!}
@@ -82,7 +86,7 @@
                                         <path
                                             d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z">
                                         </path>
-                                    </svg><span>Github Repo</span></a></li>
+                                    </svg><span>GitHub</span></a></li>
                             <li data-sidebar="menu-item" class="group/menu-item relative"><a
                                     href="https://leafphp.dev" target="_blank"
                                     rel="noopener noreferrer" data-sidebar="menu-button" data-size="default"
@@ -108,8 +112,7 @@
                             class="peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left ring-sidebar-ring transition-[width,height,padding] focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:!size-8 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground h-12 text-sm group-data-[collapsible=icon]:!p-0 outline-none data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                             type="button" aria-haspopup="menu" aria-expanded="false" data-state="closed">
                             <span
-                                class="inline-flex items-center justify-center font-normal text-foreground select-none shrink-0 bg-secondary text-xs h-8 w-8 overflow-hidden rounded-lg"><!--v-if--><span
-                                    class="rounded-lg text-black dark:text-white">
+                                class="inline-flex items-center justify-center font-normal text-foreground select-none shrink-0 bg-sidebar-accent text-xs font-medium h-8 w-8 overflow-hidden rounded-md"><span>
                                     {{ strtoupper(auth()->user()->name[0]) }}
                                 </span>
                             </span>

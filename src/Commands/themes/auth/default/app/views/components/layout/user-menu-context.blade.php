@@ -1,13 +1,12 @@
 <template x-if="showUserMenu">
     <div role="menu" aria-orientation="vertical" data-radix-menu-content="" data-state="open" dir="ltr" tabindex="-1"
         data-orientation="vertical" data-dismissable-layer="" aria-labelledby="user-menu-context"
-        class="absolute bottom-14 left-0 z-50 overflow-hidden border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+        class="absolute bottom-14 left-0 z-50 w-56 overflow-hidden rounded-lg border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
         data-side="top" data-align="end"
         style="outline: none;pointer-events: auto;">
         <div class="text-sm p-0 font-normal">
             <div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm"><span
-                    class="inline-flex items-center justify-center font-normal text-foreground select-none shrink-0 bg-secondary text-xs h-8 w-8 overflow-hidden rounded-lg"><!--v-if--><span
-                        class="rounded-lg text-black dark:text-white">
+                    class="inline-flex items-center justify-center font-normal text-foreground select-none shrink-0 bg-secondary text-xs font-medium h-8 w-8 overflow-hidden rounded-md"><span>
                         {{ strtoupper(auth()->user()->name[0]) }}
                     </span></span>
                 <div class="grid flex-1 text-left text-sm leading-tight">
@@ -16,10 +15,10 @@
                 </div>
             </div>
         </div>
-        <div role="separator" aria-orientation="horizontal" class="-mx-1 my-1 h-px bg-muted"></div>
+        <div role="separator" aria-orientation="horizontal" class="-mx-1 my-1 h-px bg-border"></div>
         <div role="group">
             <a role="menuitem" tabindex="-1"
-                class="relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0 block w-full"
+                class="relative flex cursor-default select-none items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0 block w-full"
                 href="/settings/profile" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="24"
                     height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings-icon mr-2 h-4 w-4">
@@ -30,10 +29,10 @@
                 </svg> Settings
             </a>
         </div>
-        <div role="separator" aria-orientation="horizontal" class="-mx-1 my-1 h-px bg-muted"></div>
+        <div role="separator" aria-orientation="horizontal" class="-mx-1 my-1 h-px bg-border"></div>
         <form action="/auth/logout" method="post">
             <button type="submit" role="menuitem" tabindex="-1"
-                class="relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0 block w-full"
+                class="relative flex cursor-default select-none items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0 block w-full"
                 data-radix-vue-collection-item="" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="24"
                     height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out-icon mr-2 h-4 w-4">

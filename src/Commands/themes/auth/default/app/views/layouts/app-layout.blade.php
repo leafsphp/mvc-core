@@ -7,10 +7,12 @@
     <title>{{ $title }} - {{ _env('APP_NAME', 'Leaf MVC') }}</title>
     <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 
-    @vite('css/app.css')
+    {{-- Follow the visitor's light or dark setting before the page paints --}}
+    <script>
+        document.documentElement.classList.toggle('dark', window.matchMedia('(prefers-color-scheme: dark)').matches);
+    </script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
-        rel="stylesheet">
+    @vite('css/app.css')
 
     @alpine
 </head>
@@ -18,15 +20,9 @@
 <body>
     <div x-data="{
         sidebar: {
-            open: false,
+            open: true,
             toggle() {
                 this.open = !this.open;
-            },
-            open() {
-                this.open = true;
-            },
-            close() {
-                this.open = false;
             },
         },
     }"
@@ -40,7 +36,7 @@
                 class="flex h-16 shrink-0 items-center gap-2 border-b border-sidebar-border/70 px-6 transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12 md:px-4">
                 <div class="flex items-center gap-2">
                     <button @click="sidebar.toggle()"
-                        class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-7 w-7 -ml-1"
+                        class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-7 w-7 -ml-1"
                         data-sidebar="trigger">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -50,24 +46,22 @@
                         </svg>
                         <span class="sr-only">Toggle Sidebar</span>
                     </button>
-                    <nav aria-label="breadcrumb" class="">
+                    <nav aria-label="breadcrumb">
                         <ol
                             class="flex flex-wrap items-center gap-1.5 break-words text-sm text-muted-foreground sm:gap-2.5">
                             @foreach ($breadcrumbs as $breadcrumb)
                                 @if ($loop->last)
-                                    <li class="inline-flex items-center gap-1.5"><span role="link"
-                                            aria-disabled="true" aria-current="page"
-                                            class="font-normal text-foreground">Dashboard</span></li>
+                                    <li class="inline-flex items-center gap-1.5">
+                                        <span aria-current="page" class="font-normal text-foreground">{{ $breadcrumb['title'] }}</span>
+                                    </li>
                                 @else
-                                    <li class="inline-flex items-center gap-1.5"><a
-                                            class="transition-colors hover:text-foreground"><a
-                                                href="/dashboard">Dashboard</a></a></li>
-                                    <li role="presentation" aria-hidden="true"
-                                        class="[&>svg]:h-3.5 [&>svg]:w-3.5">
+                                    <li class="inline-flex items-center gap-1.5">
+                                        <a class="transition-colors hover:text-foreground" href="{{ $breadcrumb['href'] }}">{{ $breadcrumb['title'] }}</a>
+                                    </li>
+                                    <li role="presentation" aria-hidden="true" class="[&>svg]:h-3.5 [&>svg]:w-3.5">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round"
-                                            class="lucide lucide-chevron-right-icon">
+                                            stroke-linecap="round" stroke-linejoin="round">
                                             <path d="m9 18 6-6-6-6"></path>
                                         </svg>
                                     </li>
