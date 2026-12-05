@@ -144,7 +144,8 @@
                         <div class="row">
                             <div class="field">
                                 <label for="name">Name</label>
-                                <input id="name" name="name" value="{{ $old['name'] ?? '' }}" autocomplete="name" required
+                                <input id="name" name="name" value="{{ $old['name'] ?? '' }}" autocomplete="name"
+                                    placeholder="Ada Mensah" required
                                     @if ($firstError('name')) aria-invalid="true" aria-describedby="name-error" @endif>
                                 @if ($firstError('name'))
                                     <p class="error" id="name-error">{{ $firstError('name') }}</p>
@@ -164,7 +165,7 @@
 
                         <div class="field">
                             <label for="message">Message</label>
-                            <textarea id="message" name="message" required
+                            <textarea id="message" name="message" placeholder="How can we help?" required
                                 @if ($firstError('message')) aria-invalid="true" aria-describedby="message-error" @endif>{{ $old['message'] ?? '' }}</textarea>
                             @if ($firstError('message'))
                                 <p class="error" id="message-error">{{ $firstError('message') }}</p>
