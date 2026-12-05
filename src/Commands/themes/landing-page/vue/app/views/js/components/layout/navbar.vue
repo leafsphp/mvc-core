@@ -1,114 +1,55 @@
 <script setup>
-import { Link } from '@inertiajs/vue3';
-import { NavigationMenu, NavigationMenuList } from "./navigation-menu";
-import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle } from "./sheet";
-import MenuItem from "./navbar/menu-item.vue";
-import { Button } from "@/components/form/button";
+import { computed } from 'vue';
+import { Link, usePage } from '@inertiajs/vue3';
 
-defineProps({
-    logo: {
-        type: Object,
-        default: () => ({
-            url: '/',
-            src: '#',
-            alt: 'logo',
-            title: 'LOGO',
-        }),
-    },
-    menu: {
-        type: Array,
-        default: () => [
-            {
-                title: 'Pricing',
-                url: '/pricing',
-            },
-            {
-                title: 'FAQs',
-                url: '#',
-            },
-        ],
-    },
-    auth: Object,
-});
+const appName = import.meta.env.VITE_APP_NAME || 'Leaf MVC';
+
+// The links in the middle of the bar. Add a page by adding it to this list.
+const links = [
+    { href: '/#features', label: 'Features' },
+    { href: '/#customers', label: 'Customers' },
+    { href: '/pricing', label: 'Pricing' },
+];
+
+const page = usePage();
+
+// The sign-in links only show when the auth scaffold is installed.
+// Leaf only shares auth.permissions when leafs/auth is installed, which the auth scaffold does.
+const hasAuth = computed(() => 'permissions' in (page.props.auth ?? {}));
+const signedIn = computed(() => Boolean(page.props.auth?.user));
+
+const ink =
+    'inline-flex h-9 items-center rounded-md bg-foreground px-4 text-sm font-semibold text-background transition-colors hover:bg-foreground/85';
 </script>
 
 <template>
-    <header
-        class="py-4 fixed top-0 left-0 w-full bg-background shadow-xs dark:shadow-primary-orange/20 z-50 backdrop-blur-2xl backdrop-opacity-20 flex justify-center items-center">
-        <div class="container">
-            <!-- Desktop Menu -->
-            <nav class="hidden justify-between lg:flex">
-                <div class="flex items-center gap-6">
-                    <a :href="logo.url" class="flex items-center gap-2">
-                        <!-- <img :src="logo.src" class="size-5" :alt="logo.alt" /> -->
-                        <span class="text-lg font-semibold">
-                            {{ logo.title }}
-                        </span>
-                    </a>
-                    <div class="flex items-center">
-                        <NavigationMenu>
-                            <NavigationMenuList>
-                                <MenuItem v-for="item in menu" :key="item.title" :item="item" />
-                            </NavigationMenuList>
-                        </NavigationMenu>
-                    </div>
-                </div>
-                <div class="flex gap-2">
-                    <Button asChild variant="outline" size="sm" v-if="auth.user">
-                        <Link href="/dashboard">Dashboard</Link>
-                    </Button>
-                    <Button asChild variant="outline" size="sm" v-if="!auth.user">
-                        <Link href="/auth/login">Login</Link>
-                    </Button>
-                    <Button asChild size="sm" class="bg-primary-red hover:bg-primary-red/80 text-white"
-                        v-if="!auth.user">
-                        <Link href="/auth/register">Sign up</Link>
-                    </Button>
-                </div>
+    <header class="sticky top-0 z-30 border-b bg-background/85 backdrop-blur-md">
+        <div class="mx-auto flex h-16 w-full max-w-6xl items-center gap-8 px-4 sm:px-6">
+            <Link href="/" class="flex shrink-0 items-center gap-2.5">
+                <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-8" />
+                <span class="font-display text-xl font-semibold tracking-tight">{{ appName }}</span>
+            </Link>
+
+            <nav aria-label="Main" class="hidden items-center gap-1 md:flex">
+                <!-- A link to a section of a page is a plain link, so the browser scrolls to it -->
+                <component :is="link.href.includes('#') ? 'a' : Link" v-for="link in links" :key="link.href" :href="link.href"
+                    class="inline-flex h-9 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
+                    {{ link.label }}
+                </component>
             </nav>
-            <!-- Mobile Menu -->
-            <div class="block lg:hidden">
-                <div class="flex items-center justify-between">
-                    <a :href="logo.url" class="flex items-center gap-2">
-                        <img :src="logo.src" class="w-8" :alt="logo.alt" />
-                        <span class="text-lg font-semibold">
-                            {{ logo.title }}
-                        </span>
-                    </a>
-                    <Sheet>
-                        <SheetTrigger asChild>
-                            <Button variant="outline" size="icon">
-                                <Menu class="size-4" />
-                            </Button>
-                        </SheetTrigger>
-                        <SheetContent class="overflow-y-auto">
-                            <SheetHeader>
-                                <SheetTitle>
-                                    <a :href="logo.url" class="flex items-center gap-2">
-                                        <img :src="logo.src" class="w-8" :alt="logo.alt" />
-                                        <span class="text-lg font-semibold">
-                                            {{ logo.title }}
-                                        </span>
-                                    </a>
-                                </SheetTitle>
-                            </SheetHeader>
-                            <div class="flex flex-col gap-6 p-4">
-                                <div class="flex flex-col gap-3">
-                                    <Button asChild variant="outline">
-                                        <Link href="/auth/login">
-                                        Login
-                                        </Link>
-                                    </Button>
-                                    <Button asChild>
-                                        <Link href="/auth/register">
-                                        Sign up
-                                        </Link>
-                                    </Button>
-                                </div>
-                            </div>
-                        </SheetContent>
-                    </Sheet>
-                </div>
+
+            <div class="ml-auto flex items-center gap-2">
+                <Link v-if="signedIn" href="/dashboard" :class="ink">Dashboard</Link>
+
+                <template v-else-if="hasAuth">
+                    <Link href="/auth/login"
+                        class="hidden h-9 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:inline-flex">
+                        Log in
+                    </Link>
+                    <Link href="/auth/register" :class="ink">Get started</Link>
+                </template>
+
+                <Link v-else href="/pricing" :class="ink">See pricing</Link>
             </div>
         </div>
     </header>

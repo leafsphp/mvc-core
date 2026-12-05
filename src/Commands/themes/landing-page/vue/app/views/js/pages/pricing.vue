@@ -1,182 +1,97 @@
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
-import { Check } from 'lucide-vue-next';
+import { computed, ref } from 'vue';
+import { usePage } from '@inertiajs/vue3';
 
-import Navbar from '@/components/layout/navbar.vue';
-import { Button } from '@/components/form/button';
+import Layout from '@/layouts/site-layout.vue';
 
-defineProps({
-    auth: Object,
-});
+// The plan buttons go to sign-up when the auth scaffold is installed.
+// Leaf only shares auth.permissions when leafs/auth is installed, which the auth scaffold does.
+const page = usePage();
+const hasAuth = computed(() => 'permissions' in (page.props.auth ?? {}));
+const startHref = computed(() => (hasAuth.value ? '/auth/register' : '#'));
+
+// Sample plans so the page has a shape. Replace the names, prices and lists with your own.
+// 'yearly' is the price per month when billed for a year.
+const plans = [
+    {
+        name: 'Free',
+        text: 'Say who this plan is for.',
+        monthly: 0,
+        yearly: 0,
+        features: ['What the free plan includes', 'A limit worth stating', 'How to get help'],
+    },
+    {
+        name: 'Pro',
+        text: 'Say who this plan is for.',
+        monthly: 19,
+        yearly: 15,
+        featured: true,
+        features: ['Everything in Free', 'The feature people upgrade for', 'A higher limit', 'Faster help'],
+    },
+    {
+        name: 'Team',
+        text: 'Say who this plan is for.',
+        monthly: 49,
+        yearly: 39,
+        features: ['Everything in Pro', 'What teams need', 'Controls for an admin', 'A named contact'],
+    },
+];
+
+const yearly = ref(false);
+
+const period =
+    'inline-flex h-9 cursor-pointer items-center rounded-full px-4 text-sm font-medium text-muted-foreground transition-colors aria-pressed:bg-foreground aria-pressed:text-background';
 </script>
 
 <template>
+    <Layout title="Pricing" description="Replace this with one sentence about your pricing.">
+        <section class="mx-auto w-full max-w-6xl px-4 pb-24 pt-16 sm:px-6 sm:pt-24">
+            <div class="mx-auto max-w-2xl text-center">
+                <h1 class="text-5xl font-semibold sm:text-6xl">Say what it costs, plainly.</h1>
+                <p class="mt-5 text-lg text-muted-foreground">One line on how pricing works. Name the free option if you have one.</p>
 
-    <Head title="Pricing" />
-
-    <Navbar :auth="auth" />
-
-    <section class="mt-36 mb-16 flex items-center px-6">
-        <div class="mx-auto grid w-full container gap-y-8 lg:grid-cols-2">
-            <div class="max-w-xl space-y-8">
-                <h1 class="text-4xl !leading-[1.2] text-strong sm:text-5xl">
-                    Start doing this and that fast
-                </h1>
-
-                <p class="max-w-lg text-base leading-normal sm:text-xl">
-                    Do this and that with minal effort and maximum
-                    results. Start for free, upgrade only when you're
-                    ready, and do more with powerful tools from my-app
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <div class="px-6 lg:pb-16">
-            <div class="mx-auto w-full max-w-xl lg:container">
-                <div
-                    class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-x-px lg:gap-y-0 lg:border-b lg:border-t lg:border-chart-2/20 lg:bg-chart-2/20">
-                    <div
-                        class="grid grid-cols-1 grid-rows-[auto,1fr] gap-px divide-y divide-chart-2/20 rounded-xl border border-chart-2/20 lg:divide-none lg:rounded-none lg:border-0 lg:bg-chart-3/20">
-                        <div class="p-5 lg:bg-default xl:p-8 lg:!pb-0">
-                            <h3 class="text-3xl font-normal tracking-tight text-strong xl:text-[32px]">
-                                Starter
-                            </h3>
-                            <p class="mt-2 font-medium">
-                                <span class="text-semibold text-xl">
-                                    $0/month
-                                </span>
-                                <br />
-                                <small class="dark:text-chart-2">
-                                    +extra fees or not
-                                </small>
-                            </p>
-                        </div>
-                        <div class="flex flex-col items-stretch p-5 lg:bg-default xl:p-8">
-                            <p class="font-medium text-strong">
-                                Everything you need to do this and that
-                            </p>
-                            <ul class="mt-4 flex-1 space-y-2.5">
-                                <li class="flex items-center gap-2 text-sm font-medium">
-                                    <Check class="size-4" />
-                                    <span>Feature</span>
-                                </li>
-                                <li class="flex items-center gap-2 text-sm font-medium">
-                                    <Check class="size-4" />
-                                    <span>Feature</span>
-                                </li>
-                                <li class="flex items-center gap-2 text-sm font-medium">
-                                    <Check class="size-4" />
-                                    <span>Feature</span>
-                                </li>
-                                <li class="flex items-center gap-2 text-sm font-medium">
-                                    <Check class="size-4" />
-                                    <span>Feature</span>
-                                </li>
-                                <li class="flex items-center gap-2 text-sm font-medium">
-                                    <Check class="size-4" />
-                                    <span>Feature</span>
-                                </li>
-                                <li class="flex items-center gap-2 text-sm font-medium">
-                                    <Check class="size-4" />
-                                    <span>Feature</span>
-                                </li>
-                            </ul>
-
-                            <Button :as="Link" class="relative isolate mt-6" href="/auth/register">
-                                {{ auth.user
-                                    ? "Go to dashboard"
-                                    : "Do this and that for free" }}
-                            </Button>
-                        </div>
-                    </div>
-                    <div
-                        class="grid grid-cols-1 grid-rows-[auto,1fr] gap-px divide-y divide-chart-2/20 rounded-xl border border-chart-2/20 lg:divide-none lg:rounded-none lg:border-0 lg:bg-chart-2/20">
-                        <div class="p-5 lg:bg-default xl:p-8 lg:!pb-0">
-                            <h3 class="text-3xl font-normal tracking-tight text-strong xl:text-[32px]">
-                                Pro
-                            </h3>
-                            <p class="mt-2 font-medium">
-                                <span class="text-semibold text-xl">
-                                    $20/month
-                                </span>
-                                <br />
-                                <small class="dark:text-chart-2">
-                                    +extra fees or not
-                                </small>
-                            </p>
-                        </div>
-                        <div class="flex flex-col items-stretch p-5 lg:bg-default xl:p-8">
-                            <p class="font-medium text-strong">
-                                Do this and that with better precision
-                            </p>
-                            <ul class="mt-4 flex-1 space-y-2.5">
-                                <li class="flex items-center gap-2 text-sm font-medium">
-                                    <Check class="size-4" />
-                                    <span>Everything in Free</span>
-                                </li>
-                                <li class="flex items-center gap-2 text-sm font-medium">
-                                    <Check class="size-4" />
-                                    <span>Feature</span>
-                                </li>
-                                <li class="flex items-center gap-2 text-sm font-medium">
-                                    <Check class="size-4" />
-                                    <span>Feature</span>
-                                </li>
-                                <li class="flex items-center gap-2 text-sm font-medium">
-                                    <Check class="size-4" />
-                                    <span>Feature</span>
-                                </li>
-                                <li class="flex items-center gap-2 text-sm font-medium">
-                                    <Check class="size-4" />
-                                    <span>Feature</span>
-                                </li>
-                                <li class="flex items-center gap-2 text-sm font-medium">
-                                    <Check class="size-4" />
-                                    <span>Feature</span>
-                                </li>
-                            </ul>
-
-                            <Button disabled class="relative isolate mt-6">
-                                Coming soon
-                            </Button>
-                        </div>
-                    </div>
+                <div class="mt-10 inline-flex items-center gap-1 rounded-full border bg-card p-1 dark:bg-white/[0.04]" role="group"
+                    aria-label="Billing period">
+                    <button type="button" :aria-pressed="!yearly" :class="period" @click="yearly = false">Monthly</button>
+                    <button type="button" :aria-pressed="yearly" :class="period" @click="yearly = true">Yearly</button>
                 </div>
-                <div class="mx-auto max-w-2xl py-20 text-xl font-medium">
-                    <blockquote class="relative">
-                        <span class="absolute -left-2 top-0">
-                            “
+            </div>
+
+            <ul class="mt-12 grid gap-4 lg:grid-cols-3">
+                <li v-for="plan in plans" :key="plan.name" class="flex flex-col rounded-xl border p-6 sm:p-8"
+                    :class="plan.featured ? 'border-foreground bg-foreground text-background' : 'bg-card dark:bg-white/[0.04]'">
+                    <h2 class="text-2xl font-semibold">{{ plan.name }}</h2>
+                    <p class="mt-1" :class="plan.featured ? 'opacity-70' : 'text-muted-foreground'">{{ plan.text }}</p>
+
+                    <p class="mt-8 flex items-baseline gap-2">
+                        <span class="font-display text-5xl font-semibold tracking-tight tabular-nums">
+                            ${{ yearly ? plan.yearly : plan.monthly }}
                         </span>
-                        <p>
-                            <i class="font-light">
-                                Doing this and that was super difficult
-                                until I found my-app. Now I can do this
-                                and that with ease and precision. I
-                                recommend my-app to everyone who wants to
-                                do this and that
-                            </i>
-                            ”
-                        </p>
+                        <span class="text-sm" :class="plan.featured ? 'opacity-70' : 'text-muted-foreground'">
+                            a month<span v-if="yearly && plan.yearly > 0">, billed yearly</span>
+                        </span>
+                    </p>
 
-                        <div class="mt-6 flex items-center gap-3 text-base">
-                            <div class="size-12 overflow-hidden rounded shadow-inner">
-                                <img src="#" alt="my-app user" class="size-full" />
-                            </div>
+                    <a :href="startHref"
+                        class="mt-8 inline-flex h-11 items-center justify-center rounded-md px-5 text-sm font-semibold transition-colors"
+                        :class="plan.featured ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border hover:bg-accent'">
+                        Choose {{ plan.name }}
+                    </a>
 
-                            <div>
-                                <p class="text-strong">
-                                    my-app user"
-                                </p>
-                                <p class="text-default">
-                                    CEO at Company X
-                                </p>
-                            </div>
-                        </div>
-                    </blockquote>
-                </div>
-            </div>
-        </div>
-    </section>
+                    <ul class="mt-8 grid gap-3 border-t pt-8 text-sm" :class="{ 'border-background/20': plan.featured }">
+                        <li v-for="feature in plan.features" :key="feature" class="flex items-start gap-3">
+                            <svg class="mt-0.5 size-4 shrink-0" :class="plan.featured ? 'text-primary' : 'text-link'"
+                                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 6 9 17l-5-5"></path>
+                            </svg>
+                            {{ feature }}
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+
+            <p class="mt-10 text-center text-sm text-muted-foreground">Add the small print here: currency, taxes and how to cancel.</p>
+        </section>
+    </Layout>
 </template>
