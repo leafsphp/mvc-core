@@ -45,7 +45,7 @@ class ScaffoldLegalCommand extends Command
             $this->info('Legal pages generated successfully.');
         }
 
-        $this->writeln('👉  Write the sections marked todo in <comment>app/views/pages/legal</comment>, then visit <comment>/privacy</comment> and <comment>/terms</comment>');
+        $this->writeln('👉  Write the sections marked todo in the two legal pages, then visit <comment>/privacy</comment> and <comment>/terms</comment>');
         $this->writeln('⚠️  These templates are a starting point, not legal advice.');
 
         return 0;

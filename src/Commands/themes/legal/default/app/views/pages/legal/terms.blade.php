@@ -1,6 +1,7 @@
 @php
     $appName = _env('APP_NAME', 'Leaf MVC');
-    $contactEmail = _env('CONTACT_EMAIL', 'support@example.com');
+    // CONTACT_EMAIL can be set but empty, so fall back when it has no value
+    $contactEmail = _env('CONTACT_EMAIL') ?: 'support@example.com';
 
     // A section marked 'todo' shows as a box asking you to write it.
     // Replace its text with your own and remove the 'todo' line.
