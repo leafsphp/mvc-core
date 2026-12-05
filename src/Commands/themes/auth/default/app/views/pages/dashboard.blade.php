@@ -59,7 +59,7 @@
                 <span class="flex size-14 items-center justify-center rounded-full bg-primary font-display text-2xl font-semibold text-primary-foreground"
                     aria-hidden="true">{{ strtoupper(substr($user->name ?? '?', 0, 1)) }}</span>
                 <a href="/settings/profile"
-                    class="inline-flex h-8 items-center rounded-md border border-input px-3 text-[13px] font-medium transition-colors hover:border-foreground/30">
+                    class="inline-flex h-8 items-center rounded-md border border-input px-3 text-sm font-medium transition-colors hover:border-foreground/30">
                     Edit profile
                 </a>
             </div>

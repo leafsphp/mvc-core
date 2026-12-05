@@ -24,7 +24,7 @@
             <label for="email" class="sr-only">Email address</label>
             <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email"
                 @if ($errors['email'] ?? null) aria-invalid="true" aria-describedby="email-error" @endif
-                class="h-10 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground/70">
+                class="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/70">
 
             <button type="submit"
                 class="inline-flex h-10 shrink-0 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">

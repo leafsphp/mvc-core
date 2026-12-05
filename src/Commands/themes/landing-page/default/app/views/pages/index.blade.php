@@ -113,7 +113,7 @@
         <h1 class="mx-auto mt-6 max-w-3xl text-5xl font-semibold sm:text-7xl">
             Say what {{ $appName }} does in one line.
         </h1>
-        <p class="mx-auto mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
+        <p class="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
             Follow the headline with who it is for and what they get. Keep it short enough to read in one breath.
         </p>
 
@@ -143,7 +143,7 @@
     {{-- Features --}}
     <section id="features" class="mx-auto w-full max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6 sm:py-28">
         <div class="flex flex-wrap items-end justify-between gap-6">
-            <h2 class="text-4xl font-medium sm:text-5xl">
+            <h2 class="text-4xl font-semibold sm:text-5xl">
                 <span class="text-muted-foreground">Lead with the reasons</span><br>
                 to choose {{ $appName }}
             </h2>
@@ -156,7 +156,7 @@
             @foreach ($highlights as $highlight)
                 <li class="flex flex-col overflow-hidden rounded-xl border bg-card dark:bg-white/[0.03]">
                     <div class="p-6 sm:p-8">
-                        <h3 class="font-sans text-lg font-medium tracking-normal">{{ $highlight['title'] }}</h3>
+                        <h3 class="font-sans text-lg font-semibold tracking-normal">{{ $highlight['title'] }}</h3>
                         <p class="mt-2 max-w-md text-muted-foreground">{{ $highlight['text'] }}</p>
                     </div>
 
@@ -206,7 +206,7 @@
                         aria-hidden="true">
                         {!! $feature['icon'] !!}
                     </svg>
-                    <h3 class="mt-5 font-sans text-lg font-medium tracking-normal">{{ $feature['title'] }}</h3>
+                    <h3 class="mt-5 font-sans text-lg font-semibold tracking-normal">{{ $feature['title'] }}</h3>
                     <p class="mt-1 text-muted-foreground">{{ $feature['text'] }}</p>
                 </li>
             @endforeach
@@ -216,7 +216,7 @@
     {{-- Customer stories --}}
     <section id="customers" class="mx-auto w-full max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6 sm:py-28">
         <div class="flex flex-wrap items-end justify-between gap-6">
-            <h2 class="text-4xl font-medium sm:text-5xl">
+            <h2 class="text-4xl font-semibold sm:text-5xl">
                 <span class="text-muted-foreground">Show who already</span><br>
                 relies on {{ $appName }}
             </h2>
@@ -244,12 +244,12 @@
                         <div>
                             <span class="flex size-10 items-center justify-center rounded-md bg-white font-display text-lg font-semibold text-[#8a3414]"
                                 aria-hidden="true">{{ strtoupper(substr($story['name'], 0, 1)) }}</span>
-                            <h3 class="mt-6 font-sans text-lg font-medium tracking-normal">{{ $story['name'] }}</h3>
+                            <h3 class="mt-6 font-sans text-lg font-semibold tracking-normal">{{ $story['name'] }}</h3>
                             <p class="mt-1 text-white/80">{{ $story['summary'] }}</p>
                         </div>
 
                         <div>
-                            <blockquote class="max-w-2xl font-display text-2xl leading-snug tracking-tight sm:text-3xl">
+                            <blockquote class="max-w-2xl font-display text-2xl font-medium leading-snug tracking-tight sm:text-3xl">
                                 {{ $story['quote'] }}
                             </blockquote>
                             <p class="mt-5 text-white/80">{{ $story['person'] }}</p>
@@ -272,7 +272,7 @@
     {{-- What people say --}}
     <section class="overflow-hidden py-20 sm:py-28">
         <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
-            <h2 class="text-4xl font-medium sm:text-5xl">Let your users do the talking</h2>
+            <h2 class="text-4xl font-semibold sm:text-5xl">Let your users do the talking</h2>
             <p class="mt-4 text-lg text-muted-foreground">Collect what people say about {{ $appName }} and show it here.</p>
             <a href="#"
                 class="mt-6 inline-flex h-10 items-center rounded-md border px-4 text-sm font-medium transition-colors hover:bg-accent">
@@ -298,7 +298,7 @@
     <section class="border-y">
         <div class="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 md:grid-cols-2">
             <div>
-                <h2 class="text-4xl font-medium sm:text-5xl">{{ $stat['title'] }}</h2>
+                <h2 class="text-4xl font-semibold sm:text-5xl">{{ $stat['title'] }}</h2>
                 <p class="mt-4 max-w-md text-muted-foreground">{{ $stat['text'] }}</p>
                 <a href="{{ $stat['link']['href'] }}"
                     class="mt-6 inline-flex h-10 items-center rounded-md border px-4 text-sm font-medium transition-colors hover:bg-accent">
@@ -314,7 +314,7 @@
 
     {{-- Closing call to action --}}
     <section class="mx-auto w-full max-w-6xl px-4 py-24 text-center sm:px-6 sm:py-32">
-        <h2 class="text-4xl font-medium sm:text-5xl">
+        <h2 class="text-4xl font-semibold sm:text-5xl">
             <span class="text-muted-foreground">Make the offer,</span> one more time
         </h2>
 

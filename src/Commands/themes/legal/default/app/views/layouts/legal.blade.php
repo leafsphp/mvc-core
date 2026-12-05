@@ -37,8 +37,8 @@
         }
         *, *::before, *::after { box-sizing: border-box; margin: 0; }
         html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-        body { background: var(--page); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
-        h1, h2 { font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+        body { background: var(--page); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        h1, h2 { font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.025em; line-height: 1.15; text-wrap: balance; }
         p { text-wrap: pretty; }
         a { color: inherit; text-decoration: none; }
         .wrap { width: 100%; max-width: 1152px; margin: 0 auto; padding: 0 16px; }
@@ -47,7 +47,7 @@
         .bar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--page) 85%, transparent); backdrop-filter: blur(12px); }
         .bar .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
         @media (min-width: 640px) { .bar .wrap { gap: 32px; } }
-        .brand { display: flex; align-items: center; gap: 10px; font-family: "Bricolage Grotesque", sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+        .brand { display: flex; align-items: center; gap: 10px; font-family: "Bricolage Grotesque", sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.025em; }
         .brand img { width: 32px; height: 32px; }
         .bar nav { display: flex; gap: 4px; }
         .bar nav a { display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--muted); transition: background .15s, color .15s; }
@@ -58,17 +58,17 @@
         @media (min-width: 640px) { .home { display: inline-flex; } }
 
         .head { border-bottom: 1px solid var(--line); padding: 40px 0 64px; }
-        .crumbs { display: flex; gap: 10px; font-size: 15px; color: var(--muted); }
+        .crumbs { display: flex; gap: 10px; font-size: 14px; color: var(--muted); }
         .crumbs span[aria-hidden] { opacity: 0.5; }
-        .head h1 { margin-top: 24px; font-size: 40px; font-weight: 500; }
-        @media (min-width: 640px) { .head h1 { font-size: 56px; } }
+        .head h1 { margin-top: 24px; font-size: 48px; font-weight: 600; line-height: 1; }
+        @media (min-width: 640px) { .head h1 { font-size: 60px; } }
 
         main { padding: 64px 0 112px; }
-        .updated { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; }
-        .lead { margin-top: 32px; font-size: 18px; }
+        .updated { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+        .lead { margin-top: 32px; font-size: 18px; line-height: 1.75; }
         .sections section { margin-top: 64px; }
-        .sections h2 { font-size: 30px; font-weight: 400; }
-        .sections section > p { margin-top: 20px; font-size: 18px; color: color-mix(in srgb, var(--text) 82%, transparent); }
+        .sections h2 { font-size: 30px; font-weight: 600; }
+        .sections section > p { margin-top: 20px; font-size: 18px; line-height: 1.75; color: color-mix(in srgb, var(--text) 82%, transparent); }
         .sections a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
         footer { border-top: 1px solid var(--line); }

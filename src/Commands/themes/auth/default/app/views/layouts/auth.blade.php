@@ -20,7 +20,7 @@
         <main class="flex flex-col px-6 py-6 sm:px-10 lg:border-r">
             <a href="/" class="inline-flex items-center gap-2.5 self-start">
                 <img src="https://leafphp.dev/logo-circle.png" alt="" class="size-7">
-                <span class="font-display text-lg font-semibold tracking-tight">{{ _env('APP_NAME', 'Leaf MVC') }}</span>
+                <span class="font-display text-xl font-semibold tracking-tight">{{ _env('APP_NAME', 'Leaf MVC') }}</span>
             </a>
 
             <div class="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
@@ -37,7 +37,7 @@
         <aside class="hidden flex-col bg-sidebar px-10 py-6 lg:flex">
             <div class="flex justify-end">
                 <a href="https://leafphp.dev/docs/auth/" target="_blank" rel="noreferrer"
-                    class="inline-flex h-8 items-center gap-2 rounded-md border bg-background px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground">
+                    class="inline-flex h-8 items-center gap-2 rounded-md border bg-background px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
                     <svg class="size-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 7v14"></path>
