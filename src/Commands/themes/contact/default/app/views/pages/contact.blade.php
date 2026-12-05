@@ -50,15 +50,18 @@
         .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; }
         .brand { display: flex; align-items: center; gap: 10px; font-family: "Bricolage Grotesque", sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
         .brand img { width: 32px; height: 32px; }
-        main { flex: 1; display: grid; gap: 40px; align-content: center; padding: 40px 0 72px; }
-        @media (min-width: 900px) { main { grid-template-columns: 5fr 6fr; gap: 72px; align-items: start; padding-top: 72px; } }
+        main { flex: 1; display: grid; gap: 16px; align-content: center; padding: 24px 0 64px; }
+        @media (min-width: 900px) { main { grid-template-columns: 5fr 6fr; } }
 
+        .intro { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: 28px; border-radius: 18px; background: var(--tint); }
+        @media (min-width: 640px) { .intro { padding: 40px; } }
         .title { font-size: 48px; font-weight: 600; }
-        @media (min-width: 640px) { .title { font-size: 60px; } }
-        .lead { margin-top: 16px; max-width: 26rem; font-size: 18px; color: var(--muted); }
-        .direct { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
-        .direct span { display: block; font-size: 14px; color: var(--muted); }
-        .direct a { display: inline-block; margin-top: 4px; font-size: 18px; font-weight: 500; color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
+        @media (min-width: 640px) { .title { font-size: 64px; } }
+        .lead { margin-top: 16px; max-width: 24rem; font-size: 18px; color: var(--muted); }
+        .direct span { display: block; font-size: 14px; font-weight: 500; color: var(--link); }
+        .direct a { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-family: "Bricolage Grotesque", sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+        .direct a svg { flex-shrink: 0; transition: transform .15s; }
+        .direct a:hover svg { transform: translate(2px, -2px); }
 
         .card { padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
         @media (min-width: 640px) { .card { padding: 36px; } }
@@ -68,18 +71,21 @@
         .field { display: grid; gap: 8px; align-content: start; }
         label { font-size: 14px; font-weight: 500; }
         input, textarea { width: 100%; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); color: var(--text); font: inherit; font-size: 15px; transition: border-color .15s; }
-        input { height: 42px; }
-        textarea { min-height: 160px; padding: 10px 12px; resize: vertical; }
+        input { height: 46px; }
+        textarea { min-height: 180px; padding: 12px; resize: vertical; }
         input:hover, textarea:hover { border-color: var(--muted); }
         input:focus-visible, textarea:focus-visible { border-color: var(--flame); outline: 2px solid var(--tint); outline-offset: 0; }
         input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--danger); }
         .error { font-size: 13px; color: var(--danger); }
-        .button { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--flame); color: var(--on-flame); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .15s; }
+        .hint { font-size: 13px; color: var(--muted); }
+        .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 4px; }
+        .button { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--flame); color: var(--on-flame); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .15s; }
         .button:hover { background: var(--flame-hover); }
         .button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
         .button.quiet { background: transparent; color: var(--text); border: 1px solid var(--line); }
         .button.quiet:hover { background: var(--tint); }
 
+        .card:has(.sent) { display: grid; align-content: center; }
         .sent { text-align: center; padding: 20px 0; }
         .sent .tick { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 999px; background: var(--success-tint); color: var(--success); }
         .sent h2 { margin-top: 20px; font-size: 28px; font-weight: 600; }
@@ -99,14 +105,23 @@
         </header>
 
         <main>
-            <section>
-                <h1 class="title">Talk to us</h1>
-                <p class="lead">Send a question, some feedback or an idea, and we will write back.</p>
+            <section class="intro">
+                <div>
+                    <h1 class="title">Talk to us</h1>
+                    <p class="lead">Send a question, some feedback or an idea, and we will write back.</p>
+                </div>
 
                 @if ($contactEmail)
                     <p class="direct">
-                        <span>Prefer your own email app?</span>
-                        <a href="mailto:{{ $contactEmail }}">{{ $contactEmail }}</a>
+                        <span>Or write to us directly</span>
+                        <a href="mailto:{{ $contactEmail }}">
+                            {{ $contactEmail }}
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7"></path>
+                                <path d="M8 7h9v9"></path>
+                            </svg>
+                        </a>
                     </p>
                 @endif
             </section>
@@ -153,10 +168,13 @@
                                 @if ($firstError('message')) aria-invalid="true" aria-describedby="message-error" @endif>{{ $old['message'] ?? '' }}</textarea>
                             @if ($firstError('message'))
                                 <p class="error" id="message-error">{{ $firstError('message') }}</p>
+                            @else
+                                <p class="hint">At least 10 characters.</p>
                             @endif
                         </div>
 
-                        <div>
+                        <div class="actions">
+                            <p class="hint">We reply to the email you give us.</p>
                             <button class="button" type="submit">Send message</button>
                         </div>
                     </form>
