@@ -18,9 +18,9 @@ class ChatController extends Controller
         $apiKey = _env('ANTHROPIC_API_KEY');
 
         if (!$apiKey) {
-            return response()->status(500)->json([
+            return response()->json([
                 'error' => 'ANTHROPIC_API_KEY is not set. Add it to your .env file.',
-            ]);
+            ], 500);
         }
 
         $data = request()->validate([
@@ -28,7 +28,7 @@ class ChatController extends Controller
         ]);
 
         if (!$data) {
-            return response()->status(400)->json(['error' => 'messages array is required']);
+            return response()->json(['error' => 'messages array is required'], 400);
         }
 
         // only keep the fields the API expects
