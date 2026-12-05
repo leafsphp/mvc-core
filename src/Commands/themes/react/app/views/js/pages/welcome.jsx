@@ -37,29 +37,19 @@ export default function Welcome({ auth, phpVersion }) {
                     -webkit-background-clip: text;
                     -webkit-text-fill-color: transparent;
                 }
-                .corner-marks::before,
-                .corner-marks::after {
-                    content: '';
-                    position: absolute;
-                    width: 5px;
-                    height: 5px;
-                    background: #E8753A;
-                }
-                .corner-marks::before { top: -1px; left: -1px; }
-                .corner-marks::after { bottom: -1px; right: -1px; }
             `}</style>
 
-            <div className="min-h-screen bg-stone-50 font-sans text-sm text-stone-950 antialiased dark:bg-stone-950 dark:text-stone-50">
-                <div className="mx-auto flex min-h-screen w-full max-w-[1120px] flex-col border-x border-stone-950/10 px-8 dark:border-stone-50/10">
-                    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-950/10 py-5 dark:border-stone-50/10">
+            <div className="min-h-screen bg-sidebar font-sans text-sm text-foreground antialiased">
+                <div className="mx-auto flex min-h-screen w-full max-w-[1120px] flex-col border-x border-foreground/10 px-8">
+                    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-foreground/10 py-5">
                         <a
                             href="https://leafphp.dev"
                             className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight"
                             aria-label="Leaf PHP"
                         >
-                            <img src="/favicon.ico" alt="" className="h-7 w-7" />
+                            <img src="https://leafphp.dev/logo-circle.png" alt="" className="h-7 w-7" />
                             <span>Leaf MVC</span>
-                            <span className="font-mono-ds border border-stone-950/10 px-1.5 py-0.5 text-[11px] font-semibold text-stone-500 dark:border-stone-50/10 dark:text-stone-400">
+                            <span className="font-mono-ds rounded-sm border border-foreground/10 px-1.5 py-0.5 text-[11px] font-semibold text-muted-foreground">
                                 v5
                             </span>
                         </a>
@@ -69,7 +59,7 @@ export default function Welcome({ auth, phpVersion }) {
                                 href="https://github.com/leafsphp/leaf"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="flex items-center gap-2 px-3 py-2 text-[13px] font-medium text-stone-600 transition hover:bg-black/5 hover:text-stone-950 dark:text-stone-400 dark:hover:bg-white/5 dark:hover:text-stone-50"
+                                className="flex items-center gap-2 rounded-md px-3 py-2 text-[13px] font-medium text-muted-foreground transition hover:bg-foreground/5 hover:text-foreground"
                             >
                                 <svg className="size-4 shrink-0" viewBox="0 0 16 16" fill="currentColor">
                                     <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
@@ -80,7 +70,7 @@ export default function Welcome({ auth, phpVersion }) {
                                 href="https://leafphp.dev/docs/"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="px-3 py-2 text-[13px] font-medium text-stone-600 transition hover:bg-black/5 hover:text-stone-950 dark:text-stone-400 dark:hover:bg-white/5 dark:hover:text-stone-50"
+                                className="rounded-md px-3 py-2 text-[13px] font-medium text-muted-foreground transition hover:bg-foreground/5 hover:text-foreground"
                             >
                                 Docs
                             </a>
@@ -88,7 +78,7 @@ export default function Welcome({ auth, phpVersion }) {
                                 href="https://leafphp.dev/support"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="px-3 py-2 text-[13px] font-medium text-stone-600 transition hover:bg-black/5 hover:text-stone-950 dark:text-stone-400 dark:hover:bg-white/5 dark:hover:text-stone-50"
+                                className="rounded-md px-3 py-2 text-[13px] font-medium text-muted-foreground transition hover:bg-foreground/5 hover:text-foreground"
                             >
                                 🧡 SUPPORT LEAF
                             </a>
@@ -100,7 +90,7 @@ export default function Welcome({ auth, phpVersion }) {
                             className="flex flex-col items-center pb-16 pt-[72px] text-center"
                             aria-labelledby="welcome-title"
                         >
-                            <p className="eyebrow text-stone-500 dark:text-stone-400">leaf mvc v5</p>
+                            <p className="eyebrow text-muted-foreground">leaf mvc v5</p>
                             <h1
                                 id="welcome-title"
                                 className="font-display mt-4 text-[42px] font-bold leading-[1.08] tracking-tight sm:text-[54px]"
@@ -109,12 +99,12 @@ export default function Welcome({ auth, phpVersion }) {
                                 <br />
                                 <span className="text-gradient">and your AI agents ⚡️</span>
                             </h1>
-                            <p className="mx-auto mt-[18px] max-w-[30rem] text-base leading-[1.65] text-stone-600 dark:text-stone-400">
+                            <p className="mx-auto mt-[18px] max-w-[30rem] text-base leading-[1.65] text-muted-foreground">
                                 Full MVC structure, a console that scaffolds it, and a project map your AI assistant reads so it builds in your patterns, not invented ones.
                             </p>
 
                             <div
-                                className="corner-marks font-mono-ds relative mx-auto mt-10 w-full max-w-[620px] border border-white/[.08] bg-[#171412] px-7 py-[26px] text-left text-[12.5px] leading-[1.9] text-stone-100"
+                                className="font-mono-ds relative mx-auto rounded-lg mt-10 w-full max-w-[620px] border border-white/[.08] bg-[#1a1613] px-7 py-[26px] text-left text-[12.5px] leading-[1.9] text-stone-100"
                                 aria-label="Console preview"
                             >
                                 <span className="font-medium text-[#E8753A]">$</span> leaf g:controller Posts -m
@@ -135,7 +125,7 @@ export default function Welcome({ auth, phpVersion }) {
                                     href="https://leafphp.dev/learn/mvc"
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="inline-flex items-center gap-2 bg-stone-900 px-[18px] py-[11px] text-sm font-medium text-stone-50 transition hover:bg-stone-800 dark:bg-stone-50 dark:text-stone-900 dark:hover:bg-stone-200"
+                                    className="inline-flex items-center gap-2 rounded-md bg-primary px-[18px] py-[11px] text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
                                 >
                                     Quick Start
                                     <svg
@@ -150,24 +140,24 @@ export default function Welcome({ auth, phpVersion }) {
                                     href="https://leafphp.dev/docs/mvc/"
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="inline-flex items-center border border-stone-950/10 bg-white px-[18px] py-[11px] text-sm font-medium transition hover:bg-stone-50 dark:border-stone-50/10 dark:bg-stone-950 dark:hover:bg-stone-900"
+                                    className="inline-flex items-center rounded-md border border-foreground/10 bg-card px-[18px] py-[11px] text-sm font-semibold transition hover:bg-accent"
                                 >
                                     Documentation
                                 </a>
                             </div>
                         </section>
 
-                        <section className="border-t border-stone-950/10 py-14 dark:border-stone-50/10" aria-labelledby="essentials">
+                        <section className="border-t border-foreground/10 py-14" aria-labelledby="essentials">
                             <h2 id="essentials" className="sr-only">
                                 The essentials, one function away
                             </h2>
-                            <p className="eyebrow text-stone-500 dark:text-stone-400">Ship features, not boilerplate</p>
+                            <p className="eyebrow text-muted-foreground">Ship features, not boilerplate</p>
 
-                            <div className="mt-6 grid grid-cols-1 gap-px border border-stone-950/10 bg-stone-950/10 dark:border-stone-50/10 dark:bg-stone-50/10 md:grid-cols-3">
-                                <article className="min-w-0 bg-white p-[26px] transition hover:bg-stone-50 dark:bg-stone-950 dark:hover:bg-stone-900">
-                                    <p className="font-mono-ds mb-2.5 text-[11px] text-stone-500 dark:text-stone-400">app/routes/_auth.php</p>
+                            <div className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-foreground/10 bg-foreground/10 md:grid-cols-3">
+                                <article className="min-w-0 bg-card p-[26px] transition hover:bg-accent">
+                                    <p className="font-mono-ds mb-2.5 text-[11px] text-muted-foreground">app/routes/_auth.php</p>
                                     <h3 className="font-display text-base font-semibold tracking-tight">Auth in one line</h3>
-                                    <p className="mt-1.5 text-[13px] leading-[1.55] text-stone-600 dark:text-stone-400">
+                                    <p className="mt-1.5 text-[13px] leading-[1.55] text-muted-foreground">
                                         Login, signup, sessions and tokens, from one function.
                                     </p>
                                     <pre className="font-mono-ds mt-3.5 overflow-x-auto text-[12.5px] leading-[1.7]">
@@ -180,10 +170,10 @@ export default function Welcome({ auth, phpVersion }) {
                                         ]);
                                     </pre>
                                 </article>
-                                <article className="min-w-0 bg-white p-[26px] transition hover:bg-stone-50 dark:bg-stone-950 dark:hover:bg-stone-900">
-                                    <p className="font-mono-ds mb-2.5 text-[11px] text-stone-500 dark:text-stone-400">app/database/users.yml</p>
+                                <article className="min-w-0 bg-card p-[26px] transition hover:bg-accent">
+                                    <p className="font-mono-ds mb-2.5 text-[11px] text-muted-foreground">app/database/users.yml</p>
                                     <h3 className="font-display text-base font-semibold tracking-tight">Your database is a YAML file</h3>
-                                    <p className="mt-1.5 text-[13px] leading-[1.55] text-stone-600 dark:text-stone-400">
+                                    <p className="mt-1.5 text-[13px] leading-[1.55] text-muted-foreground">
                                         Edit it, run <code className="font-mono-ds">leaf db:migrate</code>, and Leaf diffs the changes in. Seeds included.
                                     </p>
                                     <pre className="font-mono-ds mt-3.5 overflow-x-auto text-[12.5px] leading-[1.7]">
@@ -196,10 +186,10 @@ export default function Welcome({ auth, phpVersion }) {
                                         {"    "}<span className="text-[#D4542B]">email</span>: <span className="text-[#7c8a4d]">'@faker.unique.safeEmail'</span>
                                     </pre>
                                 </article>
-                                <article className="min-w-0 bg-white p-[26px] transition hover:bg-stone-50 dark:bg-stone-950 dark:hover:bg-stone-900">
-                                    <p className="font-mono-ds mb-2.5 text-[11px] text-stone-500 dark:text-stone-400">app/controllers/SignupController.php</p>
+                                <article className="min-w-0 bg-card p-[26px] transition hover:bg-accent">
+                                    <p className="font-mono-ds mb-2.5 text-[11px] text-muted-foreground">app/controllers/SignupController.php</p>
                                     <h3 className="font-display text-base font-semibold tracking-tight">Heavy work leaves the request</h3>
-                                    <p className="mt-1.5 text-[13px] leading-[1.55] text-stone-600 dark:text-stone-400">
+                                    <p className="mt-1.5 text-[13px] leading-[1.55] text-muted-foreground">
                                         Queue the slow part, respond instantly. A worker picks it up in the background.
                                     </p>
                                     <pre className="font-mono-ds mt-3.5 overflow-x-auto text-[12.5px] leading-[1.7]">
@@ -211,9 +201,9 @@ export default function Welcome({ auth, phpVersion }) {
                                     </pre>
                                 </article>
                             </div>
-                            <p className="mt-5 text-[13px] text-stone-500 dark:text-stone-400">
+                            <p className="mt-5 text-[13px] text-muted-foreground">
                                 Need more?{" "}
-                                <code className="font-mono-ds border border-stone-950/10 px-2 py-[3px] text-stone-950 dark:border-stone-50/10 dark:text-stone-200">
+                                <code className="font-mono-ds rounded-sm border border-foreground/10 px-2 py-[3px] text-foreground">
                                     leaf install auth db mail billing queue
                                 </code>{" "}
                                 and each module wires itself up.
@@ -221,7 +211,7 @@ export default function Welcome({ auth, phpVersion }) {
                         </section>
                     </main>
 
-                    <footer className="font-mono-ds flex flex-wrap items-center justify-between gap-2 border-t border-stone-950/10 py-[18px] text-[13px] text-stone-500 dark:border-stone-50/10">
+                    <footer className="font-mono-ds flex flex-wrap items-center justify-between gap-2 border-t border-foreground/10 py-[18px] text-[13px] text-muted-foreground">
                         <span>php v{phpVersion || "8.2"}</span>
                         <span>simple · elegant · fast · leaf 5</span>
                     </footer>
