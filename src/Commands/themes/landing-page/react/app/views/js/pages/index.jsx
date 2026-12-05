@@ -227,7 +227,7 @@ export default function Index() {
                 <h1 className="mx-auto mt-6 max-w-3xl text-5xl font-semibold sm:text-7xl">
                     Say what {appName} does in one line.
                 </h1>
-                <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
+                <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
                     Follow the headline with who it is for and what they get.
                     Keep it short enough to read in one breath.
                 </p>
@@ -262,7 +262,7 @@ export default function Index() {
                 className="mx-auto w-full max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6 sm:py-28"
             >
                 <div className="flex flex-wrap items-end justify-between gap-6">
-                    <h2 className="text-4xl font-medium sm:text-5xl">
+                    <h2 className="text-4xl font-semibold sm:text-5xl">
                         <span className="text-muted-foreground">
                             Lead with the reasons
                         </span>
@@ -284,7 +284,7 @@ export default function Index() {
                             className="flex flex-col overflow-hidden rounded-xl border bg-card dark:bg-white/[0.03]"
                         >
                             <div className="p-6 sm:p-8">
-                                <h3 className="font-sans text-lg font-medium tracking-normal">
+                                <h3 className="font-sans text-lg font-semibold tracking-normal">
                                     {highlight.title}
                                 </h3>
                                 <p className="mt-2 max-w-md text-muted-foreground">
@@ -321,7 +321,7 @@ export default function Index() {
                             >
                                 {feature.icon}
                             </svg>
-                            <h3 className="mt-5 font-sans text-lg font-medium tracking-normal">
+                            <h3 className="mt-5 font-sans text-lg font-semibold tracking-normal">
                                 {feature.title}
                             </h3>
                             <p className="mt-1 text-muted-foreground">
@@ -338,7 +338,7 @@ export default function Index() {
                 className="mx-auto w-full max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6 sm:py-28"
             >
                 <div className="flex flex-wrap items-end justify-between gap-6">
-                    <h2 className="text-4xl font-medium sm:text-5xl">
+                    <h2 className="text-4xl font-semibold sm:text-5xl">
                         <span className="text-muted-foreground">
                             Show who already
                         </span>
@@ -369,7 +369,7 @@ export default function Index() {
                                         >
                                             {initial(story.name)}
                                         </span>
-                                        <h3 className="mt-6 font-sans text-lg font-medium tracking-normal">
+                                        <h3 className="mt-6 font-sans text-lg font-semibold tracking-normal">
                                             {story.name}
                                         </h3>
                                         <p className="mt-1 text-white/80">
@@ -378,7 +378,7 @@ export default function Index() {
                                     </div>
 
                                     <div>
-                                        <blockquote className="max-w-2xl font-display text-2xl leading-snug tracking-tight sm:text-3xl">
+                                        <blockquote className="max-w-2xl font-display text-2xl font-medium leading-snug tracking-tight sm:text-3xl">
                                             {story.quote}
                                         </blockquote>
                                         <p className="mt-5 text-white/80">
@@ -419,7 +419,7 @@ export default function Index() {
             {/* What people say */}
             <section className="overflow-hidden py-20 sm:py-28">
                 <div className="mx-auto max-w-2xl px-4 text-center sm:px-6">
-                    <h2 className="text-4xl font-medium sm:text-5xl">
+                    <h2 className="text-4xl font-semibold sm:text-5xl">
                         Let your users do the talking
                     </h2>
                     <p className="mt-4 text-lg text-muted-foreground">
@@ -463,7 +463,7 @@ export default function Index() {
             <section className="border-y">
                 <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 md:grid-cols-2">
                     <div>
-                        <h2 className="text-4xl font-medium sm:text-5xl">
+                        <h2 className="text-4xl font-semibold sm:text-5xl">
                             {stat.title}
                         </h2>
                         <p className="mt-4 max-w-md text-muted-foreground">
@@ -489,7 +489,7 @@ export default function Index() {
 
             {/* Closing call to action */}
             <section className="mx-auto w-full max-w-6xl px-4 py-24 text-center sm:px-6 sm:py-32">
-                <h2 className="text-4xl font-medium sm:text-5xl">
+                <h2 className="text-4xl font-semibold sm:text-5xl">
                     <span className="text-muted-foreground">
                         Make the offer,
                     </span>{" "}

@@ -20,7 +20,7 @@ export default function LegalLayout({
     const currentPath = usePage().url.split(/[?#]/)[0];
 
     return (
-        <div className="min-h-svh bg-background leading-[1.75] text-foreground">
+        <div className="min-h-svh bg-background leading-[1.6] text-foreground">
             <Head title={title} />
 
             <header className="sticky top-0 z-10 border-b border-border bg-background/85 backdrop-blur-md">
@@ -29,7 +29,7 @@ export default function LegalLayout({
                 >
                     <Link
                         href="/"
-                        className="flex items-center gap-2.5 font-display text-xl font-semibold tracking-[-0.02em]"
+                        className="flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight"
                     >
                         <img
                             src="https://leafphp.dev/logo-circle.png"
@@ -67,14 +67,14 @@ export default function LegalLayout({
 
             <div className="border-b border-border pb-16 pt-10">
                 <div className={wrap}>
-                    <p className="flex gap-2.5 text-[15px] text-muted-foreground">
+                    <p className="flex gap-2.5 text-sm text-muted-foreground">
                         <span>Legal</span>
                         <span className="opacity-50" aria-hidden="true">
                             /
                         </span>
                         <span>{title}</span>
                     </p>
-                    <h1 className="mt-6 text-[40px] font-medium leading-[1.15] tracking-[-0.02em] sm:text-[56px]">
+                    <h1 className="mt-6 text-5xl font-semibold leading-none tracking-tight sm:text-6xl">
                         {title}
                     </h1>
                 </div>
@@ -82,12 +82,12 @@ export default function LegalLayout({
 
             <main className="pb-28 pt-16">
                 <div className={wrap}>
-                    <p className="inline-flex h-10 items-center rounded-[10px] border border-border px-4 text-[15px]">
+                    <p className="inline-flex h-10 items-center rounded-[10px] border border-border px-4 text-sm">
                         Last updated {updated}
                     </p>
 
                     <div>
-                        <p className="mt-8 text-lg">{lead}</p>
+                        <p className="mt-8 text-lg leading-[1.75]">{lead}</p>
 
                         <div>
                             {sections.map((section, index) => (
@@ -96,7 +96,7 @@ export default function LegalLayout({
                                     id={section.id}
                                     className="mt-16 scroll-mt-[88px]"
                                 >
-                                    <h2 className="text-[30px] font-normal leading-[1.15] tracking-[-0.02em]">
+                                    <h2 className="text-3xl font-semibold leading-[1.15] tracking-tight">
                                         {index + 1}. {section.title}
                                     </h2>
                                     <p className="mt-5 text-lg leading-[1.75] text-foreground/80 [&_a]:underline [&_a]:underline-offset-[3px]">
@@ -115,7 +115,7 @@ export default function LegalLayout({
                 >
                     <Link
                         href="/"
-                        className="flex items-center gap-2.5 font-display text-base font-semibold tracking-[-0.02em] text-foreground"
+                        className="flex items-center gap-2.5 font-display text-base font-semibold tracking-tight text-foreground"
                     >
                         <img
                             src="https://leafphp.dev/logo-circle.png"

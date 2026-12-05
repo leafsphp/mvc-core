@@ -128,7 +128,7 @@ export default function Dashboard() {
                         </span>
                         <Link
                             href="/settings/profile"
-                            className="inline-flex h-8 items-center rounded-md border border-input px-3 text-[13px] font-medium transition-colors hover:border-foreground/30"
+                            className="inline-flex h-8 items-center rounded-md border border-input px-3 text-sm font-medium transition-colors hover:border-foreground/30"
                         >
                             Edit profile
                         </Link>

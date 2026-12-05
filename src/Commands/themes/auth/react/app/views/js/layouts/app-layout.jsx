@@ -42,7 +42,7 @@ export default function AppLayout({ variant = "sidebar", title, children }) {
                                             className="size-9"
                                         />
                                     </Link>
-                                    <h1 className="truncate text-3xl font-semibold lg:text-4xl">
+                                    <h1 className="truncate text-3xl font-semibold">
                                         {title}
                                     </h1>
                                 </div>

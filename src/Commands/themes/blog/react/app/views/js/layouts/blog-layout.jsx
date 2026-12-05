@@ -30,7 +30,7 @@ export function formatDate(date) {
 // Change them there to restyle the blog along with the rest of the app.
 export default function BlogLayout({ title = "Blog", description, children }) {
     return (
-        <div className="min-h-svh bg-sidebar leading-[1.7] text-foreground">
+        <div className="min-h-svh bg-sidebar leading-[1.6] text-foreground">
             <Head title={title}>
                 {description && (
                     <meta
@@ -45,7 +45,7 @@ export default function BlogLayout({ title = "Blog", description, children }) {
                 <header className="flex items-center justify-between gap-4 py-6">
                     <Link
                         href="/"
-                        className="flex items-center gap-2.5 font-display text-xl font-semibold tracking-[-0.02em]"
+                        className="flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight"
                     >
                         <img
                             src="https://leafphp.dev/logo-circle.png"

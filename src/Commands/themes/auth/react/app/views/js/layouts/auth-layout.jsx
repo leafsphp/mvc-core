@@ -18,7 +18,7 @@ export default function AuthLayout({ title, heading, description, children }) {
                         alt=""
                         className="size-7"
                     />
-                    <span className="font-display text-lg font-semibold tracking-tight">
+                    <span className="font-display text-xl font-semibold tracking-tight">
                         {appName}
                     </span>
                 </Link>
@@ -40,7 +40,7 @@ export default function AuthLayout({ title, heading, description, children }) {
                         href="https://leafphp.dev/docs/auth/"
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex h-8 items-center gap-2 rounded-md border bg-background px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                        className="inline-flex h-8 items-center gap-2 rounded-md border bg-background px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                     >
                         <BookOpen className="size-3.5" />
                         Documentation

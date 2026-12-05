@@ -7,7 +7,7 @@ const appName = import.meta.env.VITE_APP_NAME || "Leaf MVC";
 export default function BlogIndex({ posts = [] }) {
     return (
         <BlogLayout title="Blog">
-            <h1 className="text-[44px] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[56px]">
+            <h1 className="text-5xl font-semibold leading-none tracking-tight sm:text-6xl">
                 Blog
             </h1>
             <p className="mt-3 text-lg text-muted-foreground">
@@ -33,7 +33,7 @@ export default function BlogIndex({ posts = [] }) {
                                 >
                                     {formatDate(post.date)}
                                 </time>
-                                <h2 className="mt-2 text-[26px] font-semibold leading-[1.15] tracking-[-0.02em]">
+                                <h2 className="mt-2 text-2xl font-semibold leading-[1.15] tracking-tight">
                                     {post.title}
                                 </h2>
                                 {post.description && (

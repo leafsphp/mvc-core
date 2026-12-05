@@ -5,10 +5,10 @@ import BlogLayout, { formatDate } from "@/layouts/blog-layout";
 // The typography of the post body. The body arrives as HTML, so each rule
 // names the tag it styles: headings, links, lists, images, quotes and code.
 const content = [
-    "mt-10 px-1 text-[17px] sm:px-10",
+    "mt-10 px-1 text-lg leading-[1.75] sm:px-10",
     "[&>*+*]:mt-5",
-    "[&_h2]:mt-11 [&_h2]:text-[28px] [&_h2]:font-semibold [&_h2]:leading-[1.15] [&_h2]:tracking-[-0.02em]",
-    "[&_h3]:mt-9 [&_h3]:text-[21px] [&_h3]:font-semibold [&_h3]:leading-[1.15] [&_h3]:tracking-[-0.02em]",
+    "[&_h2]:mt-11 [&_h2]:text-3xl [&_h2]:font-semibold [&_h2]:leading-[1.15] [&_h2]:tracking-tight",
+    "[&_h3]:mt-9 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:leading-[1.15] [&_h3]:tracking-tight",
     "[&_a]:text-link [&_a]:underline [&_a]:underline-offset-[3px]",
     "[&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li+li]:mt-1.5",
     "[&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-[14px]",
@@ -55,7 +55,7 @@ export default function BlogPost({ post, newer = null, older = null }) {
                         <span aria-hidden="true">&middot;</span>
                         {post.minutes} min read
                     </p>
-                    <h1 className="mt-3.5 text-4xl font-semibold leading-[1.15] tracking-[-0.02em] sm:text-5xl sm:leading-[1.15]">
+                    <h1 className="mt-3.5 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
                         {post.title}
                     </h1>
                     {post.description && (
@@ -85,7 +85,7 @@ export default function BlogPost({ post, newer = null, older = null }) {
                             <span className="text-sm text-muted-foreground">
                                 Previous post
                             </span>
-                            <strong className="font-display text-lg font-semibold leading-[1.3] tracking-[-0.01em]">
+                            <strong className="font-display text-xl font-semibold leading-[1.3] tracking-tight">
                                 {older.title}
                             </strong>
                         </Link>
@@ -98,7 +98,7 @@ export default function BlogPost({ post, newer = null, older = null }) {
                             <span className="text-sm text-muted-foreground">
                                 Next post
                             </span>
-                            <strong className="font-display text-lg font-semibold leading-[1.3] tracking-[-0.01em]">
+                            <strong className="font-display text-xl font-semibold leading-[1.3] tracking-tight">
                                 {newer.title}
                             </strong>
                         </Link>

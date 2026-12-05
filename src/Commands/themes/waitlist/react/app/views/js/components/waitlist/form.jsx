@@ -58,7 +58,7 @@ export default function WaitlistForm() {
                     onChange={(e) => setData("email", e.target.value)}
                     aria-invalid={errors.email ? "true" : undefined}
                     aria-describedby={errors.email ? "email-error" : undefined}
-                    className="h-10 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground/70"
+                    className="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/70"
                 />
 
                 <button
