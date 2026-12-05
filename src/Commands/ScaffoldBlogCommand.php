@@ -2,12 +2,16 @@
 
 namespace Leaf\Commands;
 
+use Leaf\Commands\Concerns\CopiesScaffold;
 use Leaf\Sprout\Command;
 
 class ScaffoldBlogCommand extends Command
 {
+    use CopiesScaffold;
+
     protected $signature = 'scaffold:blog
-        {--s|scaffold=default : Which scaffold to use for your blog (default/react/vue/svelte)}';
+        {--s|scaffold=default : Which scaffold to use for your blog (default/react/vue/svelte)}
+        {--force? : Replace files that already exist in your app}';
     protected $description = 'Scaffold a markdown blog for your app';
     protected $help = 'Create blog routes, controller, views and a sample post';
 
@@ -41,13 +45,14 @@ class ScaffoldBlogCommand extends Command
             return 1;
         }
 
-        \Leaf\FS\Directory::copy(
-            __DIR__ . '/themes/blog/' . $scaffold,
-            getcwd(),
-            ['recursive' => true]
-        );
+        $kept = $this->copyScaffold(__DIR__ . '/themes/blog/' . $scaffold, getcwd());
 
-        $this->info('Blog generated successfully.');
+        if ($kept) {
+            $this->reportKeptFiles($kept);
+        } else {
+            $this->info('Blog generated successfully.');
+        }
+
         $this->writeln('👉  Posts live in <comment>app/blog</comment> as markdown files. Visit <comment>/blog</comment> to see the sample post.');
 
         return 0;

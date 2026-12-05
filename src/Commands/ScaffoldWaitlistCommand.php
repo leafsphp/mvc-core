@@ -2,12 +2,16 @@
 
 namespace Leaf\Commands;
 
+use Leaf\Commands\Concerns\CopiesScaffold;
 use Leaf\Sprout\Command;
 
 class ScaffoldWaitlistCommand extends Command
 {
+    use CopiesScaffold;
+
     protected $signature = 'scaffold:waitlist
-        {--s|scaffold=default : Which scaffold to use for your waitlist (default/react/vue/svelte)}';
+        {--s|scaffold=default : Which scaffold to use for your waitlist (default/react/vue/svelte)}
+        {--force? : Replace files that already exist in your app}';
     protected $description = 'Scaffold waitlist for your app';
     protected $help = 'Create basic views, components and assets for your waitlist';
 
@@ -35,11 +39,7 @@ class ScaffoldWaitlistCommand extends Command
 
         $this->comment("Scaffolding Waitlist using $scaffold scaffold...");
 
-        \Leaf\FS\Directory::copy(
-            __DIR__ . '/themes/waitlist/' . $scaffold,
-            getcwd(),
-            ['recursive' => true]
-        );
+        $kept = $this->copyScaffold(__DIR__ . '/themes/waitlist/' . $scaffold, getcwd());
 
         if (\Leaf\FS\File::exists("$directory/app/views/js/pages/welcome.jsx")) {
             \Leaf\FS\File::delete("$directory/app/views/js/pages/welcome.jsx");
@@ -129,7 +129,11 @@ class ScaffoldWaitlistCommand extends Command
         sprout()->process('php leaf db:migrate waitlist_emails')->run();
         sprout()->process('php leaf db:migrate waitlist_invites')->run();
 
-        $this->info('Waitlist generated successfully.');
+        if ($kept) {
+            $this->reportKeptFiles($kept);
+        } else {
+            $this->info('Waitlist generated successfully.');
+        }
 
         return 0;
     }

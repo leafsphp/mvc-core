@@ -2,12 +2,16 @@
 
 namespace Leaf\Commands;
 
+use Leaf\Commands\Concerns\CopiesScaffold;
 use Leaf\Sprout\Command;
 
 class ScaffoldAiCommand extends Command
 {
+    use CopiesScaffold;
+
     protected $signature = 'scaffold:ai
-        {--s|scaffold=default : Which scaffold to use for your AI chat (default/react/vue/svelte)}';
+        {--s|scaffold=default : Which scaffold to use for your AI chat (default/react/vue/svelte)}
+        {--force? : Replace files that already exist in your app}';
     protected $description = 'Scaffold a streaming AI chat powered by Claude';
     protected $help = 'Create a chat page, streaming endpoint and Anthropic SDK setup';
 
@@ -41,11 +45,7 @@ class ScaffoldAiCommand extends Command
             return 1;
         }
 
-        \Leaf\FS\Directory::copy(
-            __DIR__ . '/themes/ai/' . $scaffold,
-            getcwd(),
-            ['recursive' => true]
-        );
+        $kept = $this->copyScaffold(__DIR__ . '/themes/ai/' . $scaffold, getcwd());
 
         foreach (['.env', '.env.example'] as $envFile) {
             $path = getcwd() . "/$envFile";
@@ -55,7 +55,12 @@ class ScaffoldAiCommand extends Command
             }
         }
 
-        $this->info('AI chat generated successfully.');
+        if ($kept) {
+            $this->reportKeptFiles($kept);
+        } else {
+            $this->info('AI chat generated successfully.');
+        }
+
         $this->writeln('👉  Add your ANTHROPIC_API_KEY to .env, then visit <comment>/ai</comment>');
 
         return 0;

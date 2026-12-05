@@ -2,12 +2,16 @@
 
 namespace Leaf\Commands;
 
+use Leaf\Commands\Concerns\CopiesScaffold;
 use Leaf\Sprout\Command;
 
 class ScaffoldAuthCommand extends Command
 {
+    use CopiesScaffold;
+
     protected $signature = 'scaffold:auth
-        {--s|scaffold=default : Which scaffold to use for authentication (default/api/react/vue/svelte)}';
+        {--s|scaffold=default : Which scaffold to use for authentication (default/api/react/vue/svelte)}
+        {--force? : Replace files that already exist in your app}';
     protected $description = 'Scaffold basic app authentication';
     protected $help = 'Create basic views, routes and controllers for authentication';
 
@@ -42,11 +46,7 @@ class ScaffoldAuthCommand extends Command
             return 1;
         }
 
-        \Leaf\FS\Directory::copy(
-            __DIR__ . '/themes/auth/' . $scaffold,
-            getcwd(),
-            ['recursive' => true]
-        );
+        $kept = $this->copyScaffold(__DIR__ . '/themes/auth/' . $scaffold, getcwd());
 
         if (\Leaf\FS\File::exists("$directory/app/views/js/pages/welcome.jsx")) {
             sprout()->npm()->install('class-variance-authority clsx tailwind-merge lucide-react');
@@ -80,7 +80,11 @@ class ScaffoldAuthCommand extends Command
             });
         }
 
-        $this->info('Authentication generated successfully.');
+        if ($kept) {
+            $this->reportKeptFiles($kept);
+        } else {
+            $this->info('Authentication generated successfully.');
+        }
 
         return 0;
     }

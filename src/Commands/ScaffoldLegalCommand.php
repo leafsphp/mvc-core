@@ -2,12 +2,16 @@
 
 namespace Leaf\Commands;
 
+use Leaf\Commands\Concerns\CopiesScaffold;
 use Leaf\Sprout\Command;
 
 class ScaffoldLegalCommand extends Command
 {
+    use CopiesScaffold;
+
     protected $signature = 'scaffold:legal
-        {--s|scaffold=default : Which scaffold to use for your legal pages (default/react/vue/svelte)}';
+        {--s|scaffold=default : Which scaffold to use for your legal pages (default/react/vue/svelte)}
+        {--force? : Replace files that already exist in your app}';
     protected $description = 'Scaffold privacy policy and terms of service pages';
     protected $help = 'Create editable privacy and terms pages';
 
@@ -33,13 +37,14 @@ class ScaffoldLegalCommand extends Command
             }
         }
 
-        \Leaf\FS\Directory::copy(
-            __DIR__ . '/themes/legal/' . $scaffold,
-            getcwd(),
-            ['recursive' => true]
-        );
+        $kept = $this->copyScaffold(__DIR__ . '/themes/legal/' . $scaffold, getcwd());
 
-        $this->info('Legal pages generated successfully.');
+        if ($kept) {
+            $this->reportKeptFiles($kept);
+        } else {
+            $this->info('Legal pages generated successfully.');
+        }
+
         $this->writeln('👉  Edit the EDIT ME sections in <comment>app/views/pages/legal</comment>, then visit <comment>/privacy</comment> and <comment>/terms</comment>');
         $this->writeln('⚠️  These templates are a starting point, not legal advice.');
 

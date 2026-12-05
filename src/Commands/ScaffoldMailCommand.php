@@ -2,11 +2,15 @@
 
 namespace Leaf\Commands;
 
+use Leaf\Commands\Concerns\CopiesScaffold;
 use Leaf\Sprout\Command;
 
 class ScaffoldMailCommand extends Command
 {
-    protected $signature = 'scaffold:mail';
+    use CopiesScaffold;
+
+    protected $signature = 'scaffold:mail
+        {--force? : Replace files that already exist in your app}';
     protected $description = 'Install leaf mail and setup mail config';
     protected $help = 'Install leaf mail and setup mail config';
 
@@ -22,13 +26,13 @@ class ScaffoldMailCommand extends Command
 
         $this->comment('Setting up leaf mail...');
 
-        \Leaf\FS\Directory::copy(
-            __DIR__ . '/themes/mail',
-            getcwd(),
-            ['recursive' => true]
-        );
+        $kept = $this->copyScaffold(__DIR__ . '/themes/mail', getcwd());
 
-        $this->info('Leaf mail installed successfully!');
+        if ($kept) {
+            $this->reportKeptFiles($kept);
+        } else {
+            $this->info('Leaf mail installed successfully!');
+        }
 
         return 0;
     }

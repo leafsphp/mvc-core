@@ -2,12 +2,16 @@
 
 namespace Leaf\Commands;
 
+use Leaf\Commands\Concerns\CopiesScaffold;
 use Leaf\Sprout\Command;
 
 class ScaffoldLandingPageCommand extends Command
 {
+    use CopiesScaffold;
+
     protected $signature = 'scaffold:landing-page
-        {--s|scaffold=default : Which scaffold to use for your landing page (default/react/vue/svelte)}';
+        {--s|scaffold=default : Which scaffold to use for your landing page (default/react/vue/svelte)}
+        {--force? : Replace files that already exist in your app}';
     protected $description = 'Scaffold landing page for your app';
     protected $help = 'Create basic views, components and assets for your landing page';
 
@@ -39,11 +43,7 @@ class ScaffoldLandingPageCommand extends Command
             sprout()->run('php leaf view:install --tailwind');
         }
 
-        \Leaf\FS\Directory::copy(
-            __DIR__ . '/themes/landing-page/' . $scaffold,
-            getcwd(),
-            ['recursive' => true]
-        );
+        $kept = $this->copyScaffold(__DIR__ . '/themes/landing-page/' . $scaffold, getcwd());
 
         if (\Leaf\FS\File::exists("$directory/app/views/js/pages/welcome.jsx")) {
             \Leaf\FS\File::delete("$directory/app/views/js/pages/welcome.jsx");
@@ -79,7 +79,11 @@ app()->view('/pricing', 'pages.pricing');",
             );
         });
 
-        $this->info('Landing page generated successfully.');
+        if ($kept) {
+            $this->reportKeptFiles($kept);
+        } else {
+            $this->info('Landing page generated successfully.');
+        }
 
         return 0;
     }
