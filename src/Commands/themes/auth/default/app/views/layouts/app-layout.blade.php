@@ -1,5 +1,6 @@
 @php
-    // 'sidebar' puts the menu in a panel on the left, 'header' puts it in a bar across the top.
+    // 'sidebar' puts a bar across the top and the menu down the left side.
+    // 'header' puts the menu in a pill across the top and has no side menu.
     // A page picks one with @extends('layouts.app-layout', ['variant' => 'header']).
     $variant = $variant ?? 'sidebar';
 
@@ -29,9 +30,10 @@
     <title>{{ $title }} - {{ _env('APP_NAME', 'Leaf MVC') }}</title>
     <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 
-    {{-- Follow the visitor's light or dark setting before the page paints --}}
+    {{-- Before the page paints: follow the visitor's light or dark setting, and keep the side menu as they left it --}}
     <script>
         document.documentElement.classList.toggle('dark', window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('sidebar-closed', localStorage.getItem('sidebar') === 'closed');
     </script>
 
     @vite('css/app.css')
@@ -47,17 +49,18 @@
             @yield('content')
         </main>
     @else
-        {{-- Small screens have no room for a side panel, so they get the top bar --}}
-        <div class="lg:hidden">
-            @include('components.layout.topbar')
-        </div>
+        <div class="flex min-h-svh flex-col">
+            @include('components.layout.appbar')
 
-        <div class="mx-auto flex w-full max-w-7xl gap-4 px-4 pb-16 pt-4 sm:px-6 sm:pt-8 lg:pb-6 lg:pt-6">
-            @include('components.layout.sidebar')
+            <div class="flex flex-1">
+                @include('components.layout.sidebar')
 
-            <main class="min-w-0 flex-1">
-                @yield('content')
-            </main>
+                <main class="min-w-0 flex-1">
+                    <div class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8 sm:py-10">
+                        @yield('content')
+                    </div>
+                </main>
+            </div>
         </div>
     @endif
 
