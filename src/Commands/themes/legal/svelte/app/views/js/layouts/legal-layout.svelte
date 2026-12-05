@@ -88,38 +88,18 @@
                 Last updated {updated}
             </p>
 
-            <div class="max-w-4xl">
+            <div>
                 <p class="mt-8 text-lg leading-[1.75]">{lead}</p>
 
                 <div>
-                    {#each sections as section (section.id)}
-                        <section id={section.id} class="mt-12 scroll-mt-[88px]">
-                            <h2
-                                class="text-[26px] font-medium leading-[1.15] tracking-[-0.02em]"
-                            >
-                                {section.title}
+                    {#each sections as section, index (section.id)}
+                        <section id={section.id} class="mt-16 scroll-mt-[88px]">
+                            <h2 class="text-[30px] font-normal leading-[1.15] tracking-[-0.02em]">
+                                {index + 1}. {section.title}
                             </h2>
-
-                            {#if section.todo}
-                                <!-- A section you still need to write. Remove `todo: true` from the section once you have. -->
-                                <div
-                                    class="mt-3.5 rounded-[10px] border border-dashed border-muted-foreground px-[18px] py-4"
-                                >
-                                    <strong
-                                        class="block text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground"
-                                        >To write</strong
-                                    >
-                                    <p class="mt-1.5 text-base leading-[1.75]">
-                                        {section.text}
-                                    </p>
-                                </div>
-                            {:else}
-                                <p
-                                    class="mt-3 text-[17px] leading-[1.75] text-muted-foreground [&_a]:text-link [&_a]:underline [&_a]:underline-offset-[3px]"
-                                >
-                                    {@html section.text}
-                                </p>
-                            {/if}
+                            <p class="mt-5 text-lg leading-[1.75] text-foreground/80 [&_a]:underline [&_a]:underline-offset-[3px]">
+                                {@html section.text}
+                            </p>
                         </section>
                     {/each}
                 </div>
