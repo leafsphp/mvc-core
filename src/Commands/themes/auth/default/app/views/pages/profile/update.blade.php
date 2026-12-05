@@ -9,7 +9,7 @@
 ])
 
 @section('content')
-    <div class="space-y-6 p-4 md:p-6">
+    <div class="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 md:px-8 md:py-12">
         @include('components.shared.heading-small', [
             'title' => 'Update profile',
             'description' => 'Update your account information.',
