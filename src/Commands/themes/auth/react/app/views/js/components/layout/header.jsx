@@ -80,7 +80,7 @@ const rightNavItems = [
 ];
 
 const activeItemStyles =
-    "text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100";
+    "bg-accent text-accent-foreground";
 
 export function AppHeader({ breadcrumbs = [], variant = "header" }) {
     const page = usePage();
@@ -109,7 +109,7 @@ export function AppHeader({ breadcrumbs = [], variant = "header" }) {
                             </SheetTrigger>
                             <SheetContent
                                 side="left"
-                                className="flex h-full w-64 flex-col items-stretch justify-between bg-neutral-50"
+                                className="flex h-full w-64 flex-col items-stretch justify-between bg-sidebar"
                             >
                                 <SheetTitle className="sr-only">
                                     Navigation Menu
@@ -169,9 +169,11 @@ export function AppHeader({ breadcrumbs = [], variant = "header" }) {
                         prefetch
                         className="flex items-center space-x-2"
                     >
-                        <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-md">
-                            LOGO
-                        </div>
+                        <img
+                            src="https://leafphp.dev/logo-circle.png"
+                            alt=""
+                            className="size-8 shrink-0"
+                        />
                         <div className="ml-1 grid flex-1 text-left text-sm">
                             <span className="mb-0.5 truncate leading-none font-semibold">
                                 {import.meta.env.VITE_APP_NAME ?? "Leaf MVC"}
@@ -206,7 +208,7 @@ export function AppHeader({ breadcrumbs = [], variant = "header" }) {
                                             {item.title}
                                         </Link>
                                         {page.url === item.url && (
-                                            <div className="absolute bottom-0 left-0 h-0.5 w-full translate-y-px bg-black dark:bg-white"></div>
+                                            <div className="absolute bottom-0 left-0 h-0.5 w-full translate-y-px bg-primary"></div>
                                         )}
                                     </NavigationMenuItem>
                                 ))}
@@ -269,7 +271,7 @@ export function AppHeader({ breadcrumbs = [], variant = "header" }) {
                                                 src={auth.user.avatar}
                                                 alt={auth.user.name}
                                             />
-                                            <AvatarFallback className="rounded-lg bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white">
+                                            <AvatarFallback className="rounded-md bg-secondary text-xs font-medium text-foreground">
                                                 {getInitials(auth.user.name)}
                                             </AvatarFallback>
                                         </Avatar>
@@ -288,7 +290,7 @@ export function AppHeader({ breadcrumbs = [], variant = "header" }) {
             </div>
             {breadcrumbs.length > 1 && (
                 <div className="border-sidebar-border/70 flex w-full border-b">
-                    <div className="mx-auto flex h-12 w-full items-center justify-start px-4 text-neutral-500 md:max-w-7xl">
+                    <div className="mx-auto flex h-12 w-full items-center justify-start px-4 text-muted-foreground md:max-w-7xl">
                         <Breadcrumbs breadcrumbs={breadcrumbs} />
                     </div>
                 </div>
@@ -313,7 +315,14 @@ export function AppSidebar({ showEmail }) {
                             href="/dashboard"
                             prefetch
                         >
-                            LOGO
+                            <img
+                                src="https://leafphp.dev/logo-circle.png"
+                                alt=""
+                                className="size-8 shrink-0"
+                            />
+                            <span className="font-display text-base font-semibold">
+                                {import.meta.env.VITE_APP_NAME || "Leaf MVC"}
+                            </span>
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                 </SidebarMenu>
@@ -353,7 +362,7 @@ export function AppSidebar({ showEmail }) {
                                         href={item.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-neutral-600 hover:text-neutral-800 dark:text-neutral-300 dark:hover:text-neutral-100"
+                                        className="text-muted-foreground hover:text-foreground"
                                     >
                                         {item.icon && (
                                             <Icon
@@ -385,7 +394,7 @@ export function AppSidebar({ showEmail }) {
                                                 }
                                                 alt={page.props.auth.user.name}
                                             />
-                                            <AvatarFallback className="rounded-lg bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white">
+                                            <AvatarFallback className="rounded-md bg-secondary text-xs font-medium text-foreground">
                                                 {getInitials(
                                                     page.props.auth.user.name,
                                                 )}

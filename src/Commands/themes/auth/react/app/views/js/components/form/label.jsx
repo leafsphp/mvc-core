@@ -9,7 +9,7 @@ const labelVariants = cva(
 
 const Label = React.forwardRef(({ className, ...props }, ref) => {
     return (
-        <label {...props} ref={ref} className={cn(labelVariants, className)} />
+        <label {...props} ref={ref} className={cn(labelVariants(), className)} />
     );
 });
 

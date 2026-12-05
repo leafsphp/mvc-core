@@ -30,48 +30,44 @@ export default function Profile({ name, email }) {
         >
             <Head title="Profile settings" />
 
-            <div className="space-y-6 px-4 py-4">
+            <div className="space-y-6 p-4 md:p-6">
                 <HeadingSmall
-                    title="Profile information"
-                    description="Update your name and email address"
+                    title="Update profile"
+                    description="Update your account information."
                 />
 
-                <form onSubmit={submit} className="space-y-6 max-w-xl">
+                <form onSubmit={submit} className="grid max-w-xl gap-5">
                     <div className="grid gap-2">
                         <Label htmlFor="name">Name</Label>
 
                         <Input
                             id="name"
-                            className="mt-1 block w-full"
                             value={data.name}
                             onChange={(e) => setData("name", e.target.value)}
                             required
                             autoComplete="name"
-                            placeholder="Full name"
                         />
 
-                        <InputError className="mt-2" message={errors.name} />
+                        <InputError message={errors.name} />
                     </div>
 
                     <div className="grid gap-2">
-                        <Label htmlFor="email">Email address</Label>
+                        <Label htmlFor="email">Email</Label>
 
                         <Input
                             id="email"
                             type="email"
-                            className="mt-1 block w-full"
                             value={data.email}
                             onChange={(e) => setData("email", e.target.value)}
                             required
-                            autoComplete="username"
-                            placeholder="Email address"
+                            autoComplete="email"
                         />
 
-                        <InputError className="mt-2" message={errors.email} />
+                        <InputError message={errors.email} />
                     </div>
 
                     <div className="flex items-center gap-4">
-                        <Button disabled={processing}>Save</Button>
+                        <Button disabled={processing}>Update account</Button>
                     </div>
                 </form>
             </div>

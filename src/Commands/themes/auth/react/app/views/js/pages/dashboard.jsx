@@ -1,7 +1,9 @@
 import Layout from "@/layouts/app-layout";
-import { Head } from "@inertiajs/react";
+import { Head, usePage } from "@inertiajs/react";
 
 export default function Dashboard() {
+    const { auth } = usePage().props;
+
     return (
         <Layout
             variant="sidebar"
@@ -14,9 +16,14 @@ export default function Dashboard() {
         >
             <Head title="Dashboard" />
 
-            <div className="py-4 px-4">
-                <div className="overflow-hidden shadow-sm sm:rounded-lg bg-black">
-                    <div className="p-6 text-gray-100">You're logged in!</div>
+            <div className="p-4 md:p-6">
+                <div className="rounded-lg border bg-card p-6">
+                    <h1 className="text-xl font-semibold">
+                        Welcome{auth?.user?.name ? `, ${auth.user.name}` : ""}
+                    </h1>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                        You're signed in.
+                    </p>
                 </div>
             </div>
         </Layout>
