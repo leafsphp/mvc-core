@@ -49,7 +49,7 @@ class ScaffoldAuthCommand extends Command
         );
 
         if (\Leaf\FS\File::exists("$directory/app/views/js/pages/welcome.jsx")) {
-            sprout()->npm()->install('class-variance-authority clsx tailwind-merge lucide-react @radix-ui/react-separator @radix-ui/react-tooltip @radix-ui/react-dialog @radix-ui/react-avatar @radix-ui/react-dropdown-menu @radix-ui/react-navigation-menu');
+            sprout()->npm()->install('class-variance-authority clsx tailwind-merge lucide-react');
 
             \Leaf\FS\File::write("$directory/app/views/js/pages/welcome.jsx", function ($content) {
                 return str_replace(
@@ -59,7 +59,7 @@ class ScaffoldAuthCommand extends Command
                 );
             });
         } elseif (\Leaf\FS\File::exists("$directory/app/views/js/pages/welcome.svelte")) {
-            sprout()->npm()->install('class-variance-authority clsx tailwind-merge lucide-svelte @tailwindcss/forms');
+            sprout()->npm()->install('class-variance-authority clsx tailwind-merge lucide-svelte');
 
             \Leaf\FS\File::write("$directory/app/views/js/pages/welcome.svelte", function ($content) {
                 return str_replace(
@@ -69,7 +69,7 @@ class ScaffoldAuthCommand extends Command
                 );
             });
         } elseif (\Leaf\FS\File::exists("$directory/app/views/js/pages/welcome.vue")) {
-            sprout()->npm()->install('class-variance-authority clsx tailwind-merge lucide-vue-next @headlessui/vue @tailwindcss/forms @vueuse/core radix-vue');
+            sprout()->npm()->install('class-variance-authority clsx tailwind-merge lucide-vue-next @vueuse/core radix-vue');
 
             \Leaf\FS\File::write("$directory/app/views/js/pages/welcome.vue", function ($content) {
                 return str_replace(
