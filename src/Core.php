@@ -518,8 +518,8 @@ class Core
                 $externalCommands[] = \Leaf\Commands\DatabaseCommands::commands();
             }
 
-            if (class_exists('\Shop\Core')) {
-                $externalCommands[] = \Shop\Core::commands();
+            if (class_exists('\Leaf\Shop\Core')) {
+                $externalCommands[] = \Leaf\Shop\Core::commands();
             }
 
             foreach ($externalCommands as $command) {
@@ -604,8 +604,8 @@ class Core
                 \Craftly\Core::setup();
             }
 
-            if (class_exists('\Shop\Core')) {
-                \Shop\Core::setup();
+            if (class_exists('\Leaf\Shop\Core')) {
+                \Leaf\Shop\Core::setup();
             }
 
             if (class_exists('\Leaf\Sitemap')) {
