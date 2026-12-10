@@ -265,7 +265,7 @@ class Core
 
             $csrfEnabled = (
                 $config['csrf'] &&
-                $config['auth']['session'] ?? false
+                ($config['auth']['session'] ?? false)
             );
 
             if (($config['csrf']['enabled'] ?? null) !== null) {
