@@ -15,7 +15,7 @@ class Guard
 {
     /** What to use instead, by rule */
     protected const ADVICE = [
-        'database' => 'Leaf already connects to the database in .env. Use a model (`php leaf g:model Name`) or db() for queries, and define tables in app/database schema files (`php leaf g:schema name`, then `php leaf db:migrate`). Guide: vendor/leafs/mvc-core/ai/references/database.md',
+        'database' => 'Leaf already connects to the database in .env. Use a model (`php leaf g:model Name`) or db() for queries, and define tables in app/database schema files (`php leaf g:schema name`, then `php leaf db:migrate`). Need a second database? Add it under `connections` in config/database.php (`php leaf config:publish database`). Guide: vendor/leafs/mvc-core/ai/references/database.md',
         'cookie' => 'Read cookies with request()->cookies(\'name\') and set them with response()->withCookie(\'name\', $value, $expires). For full options run `php leaf install cookie` and use cookie()->set(). Guide: vendor/leafs/mvc-core/ai/references/security.md',
         'session' => 'Use session()->get(\'key\') and session()->set(\'key\', $value). Run `php leaf install session` if the module is missing. Guide: vendor/leafs/mvc-core/ai/references/security.md',
         'request' => 'Read input through request(): request()->get(\'key\'), request()->body(), request()->files(\'key\'). Guide: vendor/leafs/mvc-core/ai/references/request.md',
