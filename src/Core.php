@@ -445,6 +445,7 @@ class Core
                 \Leaf\Commands\ServeCommand::class,
                 \Leaf\Commands\InstallCommand::class,
                 \Leaf\Commands\ContextCommand::class,
+                \Leaf\Commands\GuardCommand::class,
 
                 // Aloe Commands
                 \Leaf\Commands\DevToolsCommand::class,
@@ -580,6 +581,10 @@ class Core
 
         try {
             static::loadApplicationConfig();
+
+            // in debug mode, stop on app code that rebuilds what Leaf ships
+            // (raw PDO, hand-rolled cookies and sessions, request superglobals)
+            \Leaf\Guard::enforce((string) realpath(dirname(static::$paths['controllers'])));
 
             $routePath = static::$paths['routes'];
             $routeFiles = glob("$routePath/*.php");
