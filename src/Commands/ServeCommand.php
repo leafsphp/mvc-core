@@ -12,8 +12,9 @@ class ServeCommand extends Command
         {--s|host=localhost : Your application host}
         {--c|clean? : Run PHP server without Vite/Redis/queue processes}
         {--w|no-env-watch? : Run PHP server without automatic .env file watching}
-        {--no-eien? : Use the built-in PHP server even when Eien is installed}
-        {--prod? : With Eien installed, serve the way production does}';
+        {--classic? : Use the built-in PHP server instead of Eien}
+        {--no-eien? : Same as --classic}
+        {--prod? : Serve with Eien the way production does}';
     protected $description = 'Start the leaf development server';
     protected $help = 'Run your Leaf app on PHP\'s local development server';
 
@@ -303,13 +304,13 @@ class ServeCommand extends Command
     }
 
     /**
-     * Eien takes over as the server once it is installed in the app
-     * (leaf install eien), unless --no-eien asks for PHP's built-in one.
+     * Eien serves the app once it is installed (leaf create --eien or
+     * leaf install eien), unless --classic asks for PHP's built-in server.
      * Returns the command to run, or null to stay on the built-in server.
      */
     protected function prepareEien(): ?string
     {
-        if ($this->option('no-eien') || !class_exists('Leaf\Eien\Runner') || !\Leaf\Eien\Runtime::supported()) {
+        if ($this->option('classic') || $this->option('no-eien') || !class_exists('Leaf\Eien\Runner') || !\Leaf\Eien\Runtime::supported()) {
             return null;
         }
 
@@ -329,7 +330,7 @@ class ServeCommand extends Command
             return null;
         }
 
-        $this->writeln('<info> > </info>Eien detected → serving in ' . ($this->option('prod') ? 'production mode' : 'worker mode, restarting on file changes'));
+        $this->writeln('<info> > </info>Serving with Eien in ' . ($this->option('prod') ? 'production mode' : 'worker mode, restarting on file changes') . ' (--classic for PHP\'s built-in server)');
 
         return $command;
     }
