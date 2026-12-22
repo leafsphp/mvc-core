@@ -41,16 +41,22 @@ class ViewInstallCommand extends Command
             ]);
         }
 
+        // the installer's result is the command's result, so a failed
+        // install is never reported as a success to whatever ran it
         if ($engine === 'react') {
-            $this->installReact();
-        } elseif ($engine === 'vue') {
-            $this->installVue();
-        } elseif ($engine === 'svelte') {
-            $this->installSvelte();
+            return $this->installReact();
+        }
+
+        if ($engine === 'vue') {
+            return $this->installVue();
+        }
+
+        if ($engine === 'svelte') {
+            return $this->installSvelte();
         }
 
         if ($engine === 'tailwind') {
-            $this->installTailwind();
+            return $this->installTailwind();
         }
 
         return 0;
@@ -276,7 +282,7 @@ class ViewInstallCommand extends Command
             return 1;
         }
 
-        sprout()->process('npm install -D tailwindcss-animate')->run();
+        sprout()->npm()->install('-D tailwindcss-animate');
 
         $this->writeln("\n✅  <info>Tailwind CSS installed successfully</info>");
         $this->writeln("🧱  <info>Setting up Leaf server bridge...</info>\n");
