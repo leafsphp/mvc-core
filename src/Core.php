@@ -553,11 +553,13 @@ class Core
 
     /**
      * Load and force-load application env into app context
-     * @param string $directory Application root directory
+     * @param string|null $directory Application root directory, the current directory if not given
      * @return void
      */
-    public static function loadApplicationEnv(string $directory)
+    public static function loadApplicationEnv(?string $directory = null)
     {
+        $directory ??= getcwd();
+
         \Dotenv\Dotenv::createUnsafeImmutable($directory)->safeLoad();
 
         if (($_ENV['APP_ENV'] ?? getenv('APP_ENV')) !== 'production') {

@@ -29,3 +29,21 @@ test('route() without params returns the pattern', function () {
 
     expect(route('plain'))->toBe('/plain');
 });
+
+test('loadApplicationEnv() reads .env from the current directory when given none', function () {
+    $app = sys_get_temp_dir() . '/mvc-core-env-' . uniqid();
+
+    mkdir($app);
+    file_put_contents("$app/.env", "LEAF_HEADLESS_CHECK=loaded\n");
+
+    $cwd = getcwd();
+    chdir($app);
+
+    \Leaf\Core::loadApplicationEnv();
+
+    chdir($cwd);
+    unlink("$app/.env");
+    rmdir($app);
+
+    expect(getenv('LEAF_HEADLESS_CHECK'))->toBe('loaded');
+});
