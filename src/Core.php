@@ -319,13 +319,18 @@ class Core
             ], $config['queue'] ?? []);
         }
 
-        if (
-            class_exists('Leaf\Billing\Stripe') ||
-            class_exists('Leaf\Billing\PayStack') ||
-            class_exists('Leaf\Billing\LemonSqueezy')
-        ) {
+        // the installed provider is the default, so an app with one
+        // provider needs no BILLING_PROVIDER
+        $billingProviders = array_keys(array_filter([
+            'stripe' => class_exists('Leaf\Billing\Stripe'),
+            'paystack' => class_exists('Leaf\Billing\PayStack'),
+            'paddle' => class_exists('Leaf\Billing\Paddle'),
+            'seev' => class_exists('Leaf\Billing\Seev'),
+        ]));
+
+        if ($billingProviders || class_exists('Leaf\Billing\LemonSqueezy')) {
             $config['billing'] = array_merge([
-                'default' => _env('BILLING_PROVIDER', 'stripe'),
+                'default' => _env('BILLING_PROVIDER', $billingProviders[0] ?? 'stripe'),
                 'connections' => [
                     'stripe' => [
                         'driver' => 'stripe',
@@ -353,10 +358,36 @@ class Core
                             'locale' => _env('PAYSTACK_CURRENCY_LOCALE', 'en_US'),
                         ],
                     ],
+                    'paddle' => [
+                        'driver' => 'paddle',
+                        'secrets.apiKey' => _env('PADDLE_API_KEY'),
+                        'secrets.clientToken' => _env('PADDLE_CLIENT_TOKEN'),
+                        'secrets.webhook' => _env('PADDLE_WEBHOOK_SECRET'),
+                        'version' => _env('PADDLE_API_VERSION', 1),
+                        'currency' => [
+                            'name' => _env('PADDLE_CURRENCY', 'usd'),
+                            'symbol' => _env('PADDLE_CURRENCY_SYMBOL', '$'),
+                            'display' => _env('PADDLE_CURRENCY_DISPLAY', 'USD'),
+                            'locale' => _env('PADDLE_CURRENCY_LOCALE', 'en_US'),
+                        ],
+                    ],
+                    'seev' => [
+                        'driver' => 'seev',
+                        'secrets.secretKey' => _env('SEEV_SECRET_KEY'),
+                        'secrets.webhook' => _env('SEEV_WEBHOOK_SECRET'),
+                        'organization' => _env('SEEV_ORGANIZATION_ID'),
+                        'currency' => [
+                            'name' => 'ghs',
+                            'symbol' => _env('SEEV_CURRENCY_SYMBOL', 'GH₵'),
+                            'display' => _env('SEEV_CURRENCY_DISPLAY', 'GHS'),
+                            'locale' => _env('SEEV_CURRENCY_LOCALE', 'en_GH'),
+                        ],
+                    ],
                 ],
                 'urls' => [
                     'success' => _env('BILLING_SUCCESS_URL', '/billing/callback'),
                     'cancel' => _env('BILLING_CANCEL_URL', '/billing/callback'),
+                    'checkout' => _env('BILLING_CHECKOUT_URL', '/billing/checkout'),
                 ],
                 'tiers' => []
             ], $config['billing'] ?? []);

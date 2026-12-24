@@ -51,6 +51,33 @@ return [
                 'locale' => _env('PAYSTACK_CURRENCY_LOCALE', 'en_US'),
             ],
         ],
+
+        'paddle' => [
+            'driver' => 'paddle',
+            'secrets.apiKey' => _env('PADDLE_API_KEY'),
+            'secrets.clientToken' => _env('PADDLE_CLIENT_TOKEN'),
+            'secrets.webhook' => _env('PADDLE_WEBHOOK_SECRET'),
+            'version' => _env('PADDLE_API_VERSION', 1),
+            'currency' => [
+                'name' => _env('PADDLE_CURRENCY', 'usd'),
+                'symbol' => _env('PADDLE_CURRENCY_SYMBOL', '$'),
+                'display' => _env('PADDLE_CURRENCY_DISPLAY', 'USD'),
+                'locale' => _env('PADDLE_CURRENCY_LOCALE', 'en_US'),
+            ],
+        ],
+
+        'seev' => [
+            'driver' => 'seev',
+            'secrets.secretKey' => _env('SEEV_SECRET_KEY'),
+            'secrets.webhook' => _env('SEEV_WEBHOOK_SECRET'),
+            'organization' => _env('SEEV_ORGANIZATION_ID'),
+            'currency' => [
+                'name' => 'ghs',
+                'symbol' => _env('SEEV_CURRENCY_SYMBOL', 'GH₵'),
+                'display' => _env('SEEV_CURRENCY_DISPLAY', 'GHS'),
+                'locale' => _env('SEEV_CURRENCY_LOCALE', 'en_GH'),
+            ],
+        ],
     ],
 
     /*
@@ -67,6 +94,9 @@ return [
     'urls' => [
         'success' => _env('BILLING_SUCCESS_URL', '/billing/callback'),
         'cancel' => _env('BILLING_CANCEL_URL', '/billing/callback'),
+
+        // Paddle only: the page that loads Paddle.js
+        'checkout' => _env('BILLING_CHECKOUT_URL', '/billing/checkout'),
     ],
 
     /*
